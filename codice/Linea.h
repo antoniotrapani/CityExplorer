@@ -7,7 +7,6 @@
 #include <iostream>
 #include <assert.h>
 
-#include "String.h"
 #include "TipoMezzo.h"
 #include "Array.h"
 #include "PercorsoLinea.h"
@@ -21,9 +20,9 @@
 class Linea
 {
 private:
-	String codice;
+	std::string codice;
 
-	String nome;
+	std::string nome;
 
 	TipoMezzo tipoMezzo;
 
@@ -41,19 +40,19 @@ public:
 
 	void getNumeroCorse();
 
-	void getPercorso(String direzione);
+	void getPercorso(std::string direzione);
 
-	void aggiungiFermata(Fermata f, String direzione, int numeroFermataPrecedente, Intervalli intervalli);
+	void aggiungiFermata(Fermata f, std::string direzione, int numeroFermataPrecedente, Intervalli intervalli);
 
-	void creaCorsa(String direzione, Calendario calendario, Array<Orario> orariFermate);
+	void creaCorsa(std::string direzione, Calendario calendario, Array<Orario> orariFermate);
 
-	void rimuoviFermata(String direzione, String codiceFermata);
+	void rimuoviFermata(std::string direzione, std::string codiceFermata);
 
-	void eliminaCorsa(String direzione, String codiceCorsa);
+	void eliminaCorsa(std::string direzione, std::string codiceCorsa);
 
-	void eliminaPercorsoLinea(String direzione);
+	void eliminaPercorsoLinea(std::string direzione);
 
-	void checkUsoFermata(String codiceFermata, List<PercorsoLinea>& usi);
+	void checkUsoFermata(std::string codiceFermata, List<PercorsoLinea>& usi);
 
 	void accetta(VisitatoreRete v);
 

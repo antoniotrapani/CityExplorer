@@ -6,8 +6,8 @@
 #include <list>
 #include <iostream>
 #include <assert.h>
+#include <unordered_set>
 
-#include "HashTable.h"
 #include "Fermata.h"
 #include "RBTree.h"
 #include "Linea.h"
@@ -23,11 +23,11 @@
 class ControllerRete
 {
 private:
-	HashTable<std::string,Fermata> fermate;
+	std::unordered_set <int,Fermata> fermate;
 
 	RBTree<std::string,Linea> linee;
 
-	HashTable<std::string,Calendario> calendari;
+	std::unordered_set <std::string,Calendario> calendari;
 
 	RBTree<std::string,Luogo> luoghi;
 

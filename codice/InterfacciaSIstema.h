@@ -7,14 +7,13 @@
 #include <iostream>
 #include <assert.h>
 
-#include "String.h"
 
 class InterfacciaSIstema
 {
 public:
 	void visitaLinee();
 
-	void visualizzaPerOrario(String codiceLinea, String direzione);
+	void visualizzaPerOrario(std::string codiceLinea, std::string direzione);
 
 };
 #endif

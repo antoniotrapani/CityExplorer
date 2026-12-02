@@ -7,16 +7,15 @@
 #include <iostream>
 #include <assert.h>
 
-#include "String.h"
 #include "Itinerario.h"
 
 class EsportatoreGJson
 {
 private:
-	String scriviGeoJson();
+	std::string scriviGeoJson();
 
 public:
-	String esporta(Itinerario it);
+	std::string esporta(Itinerario it);
 
 };
 #endif

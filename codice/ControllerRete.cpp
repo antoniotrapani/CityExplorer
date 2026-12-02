@@ -3,13 +3,18 @@
 #include <list>
 #include <iostream>
 #include <assert.h>
+#include <unordered_set>
 
 #include "ControllerRete.h"
 
+using namespace std;
 
-void ControllerRete::creaFermata(std::string nome, Posizione posizione)
+void ControllerRete::creaFermata(string nome, Posizione posizione)
 {
-
+    // DARIO
+    //find fa già l'hashing per conto suo
+    fermate.find(std::hash<std::string>{}(nome));
+    
 }
 
 void ControllerRete::aggiungiFermata(Fermata f)

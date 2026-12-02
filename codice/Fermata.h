@@ -20,7 +20,7 @@ private:
 
 
 public:
-	void Fermata(std::string codice, std::string nome, Posizione posizione);
+	void Fermata::Fermata(std::string codice, std::string nome, Posizione posizione);
 
 	std::string getCodice();
 
@@ -28,5 +28,6 @@ public:
 
 	Posizione getPosizione();
 
-};
+}
 #endif
+

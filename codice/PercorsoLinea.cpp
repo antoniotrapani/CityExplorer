@@ -19,11 +19,11 @@ void PercorsoLinea::creaCorsa(Calendario calendario, Array<Orario> orariFermate)
 {
 }
 
-void PercorsoLinea::rimuoviFermata(String codiceFermata)
+void PercorsoLinea::rimuoviFermata(std::string codiceFermata)
 {
 }
 
-void PercorsoLinea::eliminaCorsa(String codiceCorsa)
+void PercorsoLinea::eliminaCorsa(std::string codiceCorsa)
 {
 }
 
@@ -31,7 +31,7 @@ void PercorsoLinea::eliminaCorse()
 {
 }
 
-void PercorsoLinea::checkUsoFermata(String codiceFermata)
+void PercorsoLinea::checkUsoFermata(std::string codiceFermata)
 {
 }
 

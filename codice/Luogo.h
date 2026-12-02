@@ -8,7 +8,6 @@
 #include <assert.h>
 
 #include "Posizione.h"
-#include "String.h"
 
 class Luogo
 {
@@ -17,9 +16,9 @@ private:
 
 	Posizione posizione;
 
-	String categoria;
+	std::string categoria;
 
-	String -nome;
+	std::string nome;
 
 };
 #endif

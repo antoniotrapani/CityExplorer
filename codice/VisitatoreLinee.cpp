@@ -12,7 +12,7 @@ bool VisitatoreLinee::visita(Linea l)
 	return false;
 }
 
-String VisitatoreLinee::risultato()
+std::string VisitatoreLinee::risultato()
 {
 	return 0;
 }

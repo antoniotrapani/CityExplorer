@@ -7,7 +7,7 @@
 #include "Utente.h"
 
 
-bool Utente::autentica(String password)
+bool Utente::autentica(std::string password)
 {
 	return false;
 }

@@ -7,7 +7,7 @@
 #include "stampaQuadroOrario.h"
 
 
-void stampaQuadroOrario::StampaQuadroOrario(String direzione)
+void stampaQuadroOrario::StampaQuadroOrario(std::string direzione)
 {
 }
 
@@ -31,7 +31,7 @@ bool stampaQuadroOrario::visita(Passaggio pa)
 	return false;
 }
 
-String stampaQuadroOrario::risultato()
+std::string stampaQuadroOrario::risultato()
 {
 	return 0;
 }
