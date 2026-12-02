@@ -13,6 +13,8 @@
 #include "RichiestaViaggio.h"
 #include "Stack.h"
 
+using namespace std;
+
 class Itinerario
 {
 private:
@@ -30,7 +32,7 @@ private:
 
 
 public:
-	Itinerario(RichiestaViaggio richiesta, Stack<Tratta> tratte);
+	Itinerario(/*RichiestaViaggio richiesta,*/ vector<unique_ptr<Tratta>> tratte);
 
 	Array<Tratta> getTratte();
 

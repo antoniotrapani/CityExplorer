@@ -12,7 +12,7 @@ private:
     std::unique_ptr<RichiestaViaggio> richiestaCorrente;  
 public:
     UtenteOspite() = default;
-    RichiestaViaggio& creaRichiesta(const Posizione& partenza, const Posizione& arrivo, Orario orarioPartenza, CriterioOttimizzazione criterio, int distanzaMaxPiedi) override;
+    RichiestaViaggio& creaRichiesta(const Posizione& partenza,const Posizione& arrivo,const Orario & orarioPartenza,const  CriterioOttimizzazione & criterio,const  int distanzaMaxPiedi);
     bool registrato() const override { return false; }
 };
 

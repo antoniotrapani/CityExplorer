@@ -7,9 +7,15 @@
 #include "GrafoRete.h"
 
 
-List<Fermata> GrafoRete::calcolaFermateVicine(Posizione p, int distanzaMax)
+
+vector<FermataArricchita> GrafoRete::calcolaFermateVicine(Posizione p, int distanzaMax)
 {
-	return 0;
+	//dalla posizione vedo tutte le fermate dentro il raggio di distanzaMax e le restituisco in un vettore
+	vector<FermataArricchita> fermate;
+	
+	
+
+	return fermate;
 }
 
 void GrafoRete::invalida()

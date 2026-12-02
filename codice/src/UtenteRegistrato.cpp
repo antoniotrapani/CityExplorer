@@ -7,6 +7,7 @@ UtenteRegistrato::UtenteRegistrato(const std::string& nome, const std::string& c
 	UtenteRegistrato::cognome = cognome;
 	UtenteRegistrato::email = email;
 	UtenteRegistrato::passwordHash = calcolaHash(password);
+
 }
 
 const std::string& UtenteRegistrato::getNome() const {
@@ -26,7 +27,15 @@ bool UtenteRegistrato::autentica(const std::string& password) const
 	return calcolaHash(password) == UtenteRegistrato::passwordHash;
 }
 
-RichiestaViaggio&  UtenteRegistrato::creaRichiesta(const Posizione& partenza,const Posizione& arrivo, Orario orarioPartenza, CriterioOttimizzazione criterio, int distanzaMaxPiedi)
+RichiestaViaggio&  UtenteRegistrato::creaRichiesta(const Posizione& partenza,const Posizione& arrivo,const Orario & orarioPartenza,const  CriterioOttimizzazione & criterio,const  int distanzaMaxPiedi)
 {
-	
+
+	if(richieste.size()>=5){
+		richieste.pop_back();
+	}
+
+
+	//crea un nuovo oggetto RichiestaViaggio direttamente in memoria della coda
+	richieste.emplace_front(partenza,arrivo,orarioPartenza,criterio,distanzaMaxPiedi);
+	return richieste.front();//restituisce il riferimento alla prima istanza
 }

@@ -13,6 +13,9 @@
 #include "Itinerario.h"
 #include "Planner.h"
 
+
+using namespace std;
+
 class RichiestaViaggio
 {
 private:
@@ -26,13 +29,13 @@ private:
 
 	int distanzaMaxPiedi;
 
-	Itinerario itinerario;
+	unique_ptr<Itinerario> itinerario;
 
 
 public:
-	RichiestaViaggio RichiestaViaggio(Posizione partenza, Posizione arrivo, Orario orarioPartenza, CriterioOttimizzazione criterio, int distanzaMaxPiedi);
+	RichiestaViaggio(const Posizione& partenza,const Posizione& arrivo,const Orario & orarioPartenza,const  CriterioOttimizzazione & criterio,const  int distanzaMaxPiedi);
 
-	Itinerario pianificaItinerario( Planner planner);
+	Itinerario& pianificaItinerario( Planner planner);
 
 };
 #endif

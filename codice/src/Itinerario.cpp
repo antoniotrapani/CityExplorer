@@ -6,8 +6,9 @@
 
 #include "Itinerario.h"
 
+using namespace std;
 
-Itinerario::Itinerario(RichiestaViaggio richiesta, Stack<Tratta> tratte)
+Itinerario::Itinerario(vector<unique_ptr<Tratta>> tratte)
 {
 }
 

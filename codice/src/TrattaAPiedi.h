@@ -7,24 +7,40 @@
 #include <iostream>
 #include <assert.h>
 
+#include "Orario.h"
 #include "Posizione.h"
 #include "Tratta.h"
 #include "List.h"
 #include "Proprieta.h"
 
-class TrattaAPiedi
+
+class TrattaAPiedi: public Tratta
 {
 private:
+	Orario orarioInizio;
+
+	Orario orarioFine;
+
 	Posizione partenza;
 
 	Posizione arrivo;
 
-	Tratta tratta;
+	int distanza;
+
 
 public:
+	TrattaAPiedi(const Orario & orarioInizio ,const Orario & orarioFine, const Posizione & partenza,const Posizione & arrivo,const int & distanza);
+
 	List<Posizione> geometria();
 
 	List<Proprieta> proprieta();
+
+	const Orario& getOrarioInizio() const;
+
+	const Orario & getOrarioFine() const;
+
+	const int  getDurata() const;
+
 
 };
 #endif

@@ -7,3 +7,8 @@
 #include "Orario.h"
 
 
+
+int Orario::operator-(const Orario & altro)const{
+    return Orario::minutiDaMezzanotte-altro.getMinuti();
+}
+

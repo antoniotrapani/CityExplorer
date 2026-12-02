@@ -7,6 +7,18 @@
 #include "TrattaMezzo.h"
 
 
+const Orario& TrattaAPiedi::getOrarioInizio() const{
+	return orarioInizio;
+
+}
+
+
+const Orario& TrattaAPiedi::getOrarioFine() const{
+	return orarioFine;
+
+}
+
+
 List<Posizione> TrattaMezzo::geometria()
 {
 	return 0;

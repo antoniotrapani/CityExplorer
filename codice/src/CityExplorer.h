@@ -9,16 +9,13 @@
 
 #include "ControllerRete.h"
 #include "Planner.h"
-#include "B-tree.h"
 #include "Utente.h"
 #include "Amministratore.h"
 #include "Posizione.h"
 #include "Orario.h"
 #include "CriterioOttimizzazione.h"
 #include "Itinerario.h"
-#include "Array.h"
 #include "VisitatoreRete.h"
-#include "List.h"
 #include "PercorsoLinea.h"
 
 class CityExplorer
@@ -45,7 +42,7 @@ public:
 
 	void accedi(std::string email, std::string password);
 
-	void pianificaItinerario(Posizione partenza, Posizione arrivo, Orario orarioPartenza, CriterioOttimizzazione criterio, int distanzaMaxPiedi);
+	void pianificaItinerario(const Posizione &partenza,const Posizione &arrivo,const Orario &orarioPartenza, const CriterioOttimizzazione &criterio,const int distanzaMaxPiedi);
 
 	void esportaItinerario(Itinerario it);
 

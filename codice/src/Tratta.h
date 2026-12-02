@@ -14,16 +14,21 @@
 
 class Tratta
 {
-private:
-	Orario orarioInizio;
-
-	Orario orarioFine;
-
 
 public:
-	List<Posizione> geometria();
+	virtual List<Posizione> geometria();
 
-	List<Proprieta> proprieta();
+	virtual List<Proprieta> proprieta();
+
+	virtual const Orario& getOrarioInizio() const;
+
+	virtual const Orario & getOrarioFine() const;
+
+	virtual const int  getDurata() const;
+
+	virtual ~Tratta() =default;
+
+
 
 };
 #endif

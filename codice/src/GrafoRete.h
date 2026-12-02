@@ -11,6 +11,14 @@
 #include "Fermata.h"
 #include "Posizione.h"
 
+using namespace std;
+
+struct FermataArricchita{
+	int indice;
+	int distanza;
+};
+
+
 class GrafoRete
 {
 private:
@@ -18,7 +26,7 @@ private:
 
 
 public:
-	List<Fermata> calcolaFermateVicine(Posizione p, int distanzaMax);
+	vector<FermataArricchita> calcolaFermateVicine(Posizione p, int distanzaMax);
 
 	void invalida();
 

@@ -15,8 +15,17 @@ void CityExplorer::accedi(std::string email, std::string password)
 {
 }
 
-void CityExplorer::pianificaItinerario(Posizione partenza, Posizione arrivo, Orario orarioPartenza, CriterioOttimizzazione criterio, int distanzaMaxPiedi)
+Itinerario CityExplorer::pianificaItinerario(const Posizione &partenza,const Posizione &arrivo,const Orario &orarioPartenza, const CriterioOttimizzazione &criterio,const int distanzaMaxPiedi)
 {
+	if (!utenteCorrente){
+		throw new _exception("nessun utente\n");
+	}
+	RichiestaViaggio R =utenteCorrente.creaRichiesta(partenza, arrivo,orarioPartenza, criterio, distanzaMaxPiedi);
+
+	Itinerario I = R.pianificaItinerario(planner);
+
+	//quando ritorna I viene cancellato, quindi passo direttamente tutto I per copia
+	return I;
 }
 
 void CityExplorer::esportaItinerario(Itinerario it)

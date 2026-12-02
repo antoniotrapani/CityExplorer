@@ -28,7 +28,7 @@ private:
 	Stack<Tratta> ricostruisciPercorso();
 
 public:
-	Stack<Tratta> creaTratte(Posizione partenza, Posizione arrivo, Orario orarioPartenza, CriterioOttimizzazione criterio, int distanzaMaxPiedi);
+	std::vector<std::unique_ptr<Tratta>> creaTratte(const Posizione & partenza,const Posizione & arrivo,const  Orario & orarioPartenza,const CriterioOttimizzazione&  criterio,const  int distanzaMaxPiedi);
 
 	void invalidaGrafo();
 

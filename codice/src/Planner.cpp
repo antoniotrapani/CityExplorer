@@ -6,10 +6,25 @@
 
 #include "Planner.h"
 
+using namespace std;
 
-Stack<Tratta>  Planner::creaTratte(Posizione partenza, Posizione arrivo, Orario orarioPartenza, CriterioOttimizzazione criterio, int distanzaMaxPiedi)
+struct FermataArricchita{
+	int indice;
+	int distanza;
+};
+
+vector<unique_ptr<Tratta>>  Planner::creaTratte(const Posizione & partenza,const Posizione & arrivo,const  Orario & orarioPartenza,const CriterioOttimizzazione&  criterio,const  int distanzaMaxPiedi)
 {
-	return 0;
+	vector<FermataArricchita>  fermate_origini = grafo.calcolaFermateVicine(partenza,distanzaMaxPiedi);
+
+	//calcola fermate vicine della partenza e destinazione
+
+	//scansiona connessioni
+
+	//ricostruisci
+
+	//creo uno stack
+
 }
 
 void  Planner::invalidaGrafo()

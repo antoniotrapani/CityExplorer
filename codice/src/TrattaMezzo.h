@@ -13,9 +13,13 @@
 #include "Posizione.h"
 #include "Proprieta.h"
 
-class TrattaMezzo
+class TrattaMezzo: public Tratta
 {
 private:
+
+	Orario orarioInizio;
+
+	Orario orarioFine;
 	Corsa corsa;
 
 	Fermata fermataDiscesa;
@@ -24,6 +28,18 @@ private:
 
 
 public:
+
+	const Orario& getOrarioInizio() const;
+
+	const Orario & getOrarioFine() const;
+
+	const Corsa & getCorsa() const;
+
+	const Fermata & getFermataSalita const();
+
+	const Fermata & getFermataDiscesa const();
+
+
 	List<Posizione> geometria();
 
 	List<Proprieta> proprieta();
