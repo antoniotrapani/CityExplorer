@@ -2,3 +2,4 @@ gtfs_milano/
 *.lock
 gtfs_milano/
 *.lock
+.vscode/

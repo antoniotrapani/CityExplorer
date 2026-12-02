@@ -4,7 +4,7 @@
 #include <iostream>
 #include <assert.h>
 
-#include " Planner.h"
+#include "Planner.h"
 
 
 Stack<Tratta>  Planner::creaTratte(Posizione partenza, Posizione arrivo, Orario orarioPartenza, CriterioOttimizzazione criterio, int distanzaMaxPiedi)
