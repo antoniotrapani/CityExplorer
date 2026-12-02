@@ -8,7 +8,6 @@
 #include <assert.h>
 
 #include "HashTable.h"
-#include "String.h"
 #include "Fermata.h"
 #include "RBTree.h"
 #include "Linea.h"
@@ -24,21 +23,21 @@
 class ControllerRete
 {
 private:
-	HashTable<String,Fermata> fermate;
+	HashTable<std::string,Fermata> fermate;
 
-	RBTree<String,Linea> linee;
+	RBTree<std::string,Linea> linee;
 
-	HashTable<String,Calendario> calendari;
+	HashTable<std::string,Calendario> calendari;
 
-	RBTree<String,Luogo> luoghi;
+	RBTree<std::string,Luogo> luoghi;
 
-	String codiceFermataInEliminazione;
+	std::string codiceFermataInEliminazione;
 
 	List<PercorsoLinea> usiInEliminazione;
 
 
 public:
-	void creaFermata(String nome, Posizione posizione);
+	void creaFermata(std::string nome, Posizione posizione);
 
 	void aggiungiFermata(Fermata f);
 
@@ -46,25 +45,25 @@ public:
 
 	void aggiungiCalendario(Calendario c);
 
-	void aggiungiFermataLinea(String codiceFermata, String codiceLinea, String direzione, int numeroFermataPrecedente, int Intervalli);
+	void aggiungiFermataLinea(std::string codiceFermata, std::string codiceLinea, std::string direzione, int numeroFermataPrecedente, int Intervalli);
 
-	void creaCorsa(String codiceLinea, String direzione, String codiceCalendario, Array<Orario> orariFermate);
+	void creaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCalendario, Array<Orario> orariFermate);
 
-	void cercaLinea(String codiceLinea);
+	void cercaLinea(std::string codiceLinea);
 
 	void accetta(VisitatoreRete v);
 
-	void rimuoviFermataPercorso(String codiceLinea, String direzione, String codiceFermata);
+	void rimuoviFermataPercorso(std::string codiceLinea, std::string direzione, std::string codiceFermata);
 
-	void eliminaFermata(String codiceFermata);
+	void eliminaFermata(std::string codiceFermata);
 
 	void confermaEliminazioneFermata();
 
-	void eliminaCorsa(String codiceLinea, String direzione, String codiceCorsa);
+	void eliminaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCorsa);
 
-	void eliminaPercorsoLinea(String codiceLinea, String direzione);
+	void eliminaPercorsoLinea(std::string codiceLinea, std::string direzione);
 
-	void eliminaLinea(String codiceLinea);
+	void eliminaLinea(std::string codiceLinea);
 
 	void validaRete();
 

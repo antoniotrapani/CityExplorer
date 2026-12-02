@@ -7,18 +7,17 @@
 #include <iostream>
 #include <assert.h>
 
-#include "String.h"
 
 class LettoreCSV
 {
 public:
-	void LettoreCSV(String percorsoFile);
+	void LettoreCSV(std::string percorsoFile);
 
 	bool prossimaRiga();
 
-	String campo(String colonna);
+	std::string campo(std::string colonna);
 
-	bool haColonna(String colonna);
+	bool haColonna(std::string colonna);
 
 };
 #endif

@@ -19,7 +19,7 @@ void Corsa::shiftaOrari(int posizione, Intervalli intervalli)
 {
 }
 
-void Corsa::rimuoviFermata(String codiceFermata)
+void Corsa::rimuoviFermata(std::string codiceFermata)
 {
 }
 

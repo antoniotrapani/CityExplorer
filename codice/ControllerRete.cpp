@@ -7,8 +7,9 @@
 #include "ControllerRete.h"
 
 
-void ControllerRete::creaFermata(String nome, Posizione posizione)
+void ControllerRete::creaFermata(std::string nome, Posizione posizione)
 {
+
 }
 
 void ControllerRete::aggiungiFermata(Fermata f)
@@ -23,15 +24,15 @@ void ControllerRete::aggiungiCalendario(Calendario c)
 {
 }
 
-void ControllerRete::aggiungiFermataLinea(String codiceFermata, String codiceLinea, String direzione, int numeroFermataPrecedente, int Intervalli)
+void ControllerRete::aggiungiFermataLinea(std::string codiceFermata, std::string codiceLinea, std::string direzione, int numeroFermataPrecedente, int Intervalli)
 {
 }
 
-void ControllerRete::creaCorsa(String codiceLinea, String direzione, String codiceCalendario, Array<Orario> orariFermate)
+void ControllerRete::creaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCalendario, Array<Orario> orariFermate)
 {
 }
 
-void ControllerRete::cercaLinea(String codiceLinea)
+void ControllerRete::cercaLinea(std::string codiceLinea)
 {
 }
 
@@ -39,11 +40,11 @@ void ControllerRete::accetta(VisitatoreRete v)
 {
 }
 
-void ControllerRete::rimuoviFermataPercorso(String codiceLinea, String direzione, String codiceFermata)
+void ControllerRete::rimuoviFermataPercorso(std::string codiceLinea, std::string direzione, std::string codiceFermata)
 {
 }
 
-void ControllerRete::eliminaFermata(String codiceFermata)
+void ControllerRete::eliminaFermata(std::string codiceFermata)
 {
 }
 
@@ -51,15 +52,15 @@ void ControllerRete::confermaEliminazioneFermata()
 {
 }
 
-void ControllerRete::eliminaCorsa(String codiceLinea, String direzione, String codiceCorsa)
+void ControllerRete::eliminaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCorsa)
 {
 }
 
-void ControllerRete::eliminaPercorsoLinea(String codiceLinea, String direzione)
+void ControllerRete::eliminaPercorsoLinea(std::string codiceLinea, std::string direzione)
 {
 }
 
-void ControllerRete::eliminaLinea(String codiceLinea)
+void ControllerRete::eliminaLinea(std::string codiceLinea)
 {
 }
 

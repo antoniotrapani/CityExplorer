@@ -7,7 +7,6 @@
 #include <iostream>
 #include <assert.h>
 
-#include "String.h"
 #include "Posizione.h"
 
 class Fermata
@@ -15,17 +14,17 @@ class Fermata
 private:
 	int codice;
 
-	String nomeFermata;
+	std::string nomeFermata;
 
 	Posizione posizione;
 
 
 public:
-	void Fermata(String codice, String nome, Posizione posizione);
+	void Fermata(std::string codice, std::string nome, Posizione posizione);
 
-	String getCodice();
+	std::string getCodice();
 
-	String getNome();
+	std::string getNome();
 
 	Posizione getPosizione();
 

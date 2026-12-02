@@ -14,7 +14,7 @@
 class GrafoRete
 {
 private:
-	bool -valido;
+	bool valido;
 
 
 public:

@@ -20,7 +20,7 @@ private:
 
 	Orario orarioPartenza;
 
-	Fermata -fermata;
+	Fermata fermata;
 
 
 public:

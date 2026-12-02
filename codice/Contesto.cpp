@@ -11,6 +11,6 @@ void Contesto::Contesto(ControllerRete rete)
 {
 }
 
-void Contesto::registra(String stopId, Fermata f)
+void Contesto::registra(std::string stopId, Fermata f)
 {
 }

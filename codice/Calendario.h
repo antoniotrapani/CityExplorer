@@ -7,13 +7,12 @@
 #include <iostream>
 #include <assert.h>
 
-#include "String.h"
 #include "Date.h"
 
 class Calendario
 {
 private:
-	String -codice;
+	std::string codice;
 
 	bool giorniSettimana[7];
 

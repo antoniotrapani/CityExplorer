@@ -7,7 +7,6 @@
 #include <iostream>
 #include <assert.h>
 
-#include "String.h"
 #include "Deque.h"
 #include "RichiestaViaggio.h"
 #include "Posizione.h"
@@ -17,19 +16,19 @@
 class Utente
 {
 private:
-	String nome;
+	std::string nome;
 
-	String cognome;
+	std::string cognome;
 
-	String -email;
+	std::string email;
 
-	String -passwordHash;
+	std::string passwordHash;
 
-	Deque<RichiestaViaggio> -richieste;
+	Deque<RichiestaViaggio> richieste;
 
 
 public:
-	bool autentica(String password);
+	bool autentica(std::string password);
 
 	RichiestaViaggio creaRichiesta(Posizione partenza, Posizione arrivo, Orario orarioPartenza, CriterioOttimizzazione criterio, int distanzaMaxPiedi);
 

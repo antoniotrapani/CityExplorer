@@ -10,7 +10,7 @@
 class Orario
 {
 private:
-	int minutiDaMezzabotte;
+	int minutiDaMezzanotte;
 
 };
 #endif

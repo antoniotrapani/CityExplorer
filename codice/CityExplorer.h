@@ -7,7 +7,6 @@
 #include <iostream>
 #include <assert.h>
 
-#include "String.h"
 #include "ControllerRete.h"
 #include " Planner.h"
 #include "B-tree.h"
@@ -25,15 +24,15 @@
 class CityExplorer
 {
 private:
-	String nomeCittà;
+	std::string nomeCittà;
 
 	ControllerRete rete;
 
 	 Planner planner;
 
-	B-tree<String,Utente> utenti;
+	B-tree<std::string,Utente> utenti;
 
-	B-tree<String,Amministratore> amministratori;
+	B-tree<std::string,Amministratore> amministratori;
 
 	Utente utenteCorrente;
 
@@ -42,37 +41,37 @@ private:
 	void sostituisciRete(ControllerRete nuovaRete);
 
 public:
-	void registrazione(String nome, String cognome, String email, String password);
+	void registrazione(std::string nome, std::string cognome, std::string email, std::string password);
 
-	void accedi(String email, String password);
+	void accedi(std::string email, std::string password);
 
 	void pianificaItinerario(Posizione partenza, Posizione arrivo, Orario orarioPartenza, CriterioOttimizzazione criterio, int distanzaMaxPiedi);
 
 	void esportaItinerario(Itinerario it);
 
-	void creaFermata(String nome, Posizione posizione);
+	void creaFermata(std::string nome, Posizione posizione);
 
-	void aggiungiFermataLinea(String codiceFermata, String codiceLinea, String direzione, int numeroFermataPrecedente, int intervalli);
+	void aggiungiFermataLinea(std::string codiceFermata, std::string codiceLinea, std::string direzione, int numeroFermataPrecedente, int intervalli);
 
-	void creaCorsa(String codiceLinea, String direzione, String codiceCalendario, Array<Orario> orariFermate);
+	void creaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCalendario, Array<Orario> orariFermate);
 
-	void importaRete(String cartella);
+	void importaRete(std::string cartella);
 
 	void visitaRete(VisitatoreRete v);
 
-	void visitaLinea(String codiceLinea, VisitatoreRete v);
+	void visitaLinea(std::string codiceLinea, VisitatoreRete v);
 
-	void rimuoviFermataPercorso(String codiceLinea, String direzione, String codiceFermata);
+	void rimuoviFermataPercorso(std::string codiceLinea, std::string direzione, std::string codiceFermata);
 
-	List<PercorsoLinea> eliminaFermata(String codiceFermata);
+	List<PercorsoLinea> eliminaFermata(std::string codiceFermata);
 
 	void confermaEliminazioneFermata();
 
-	void eliminaCorsa(String codiceLinea, String direzione, String codiceCorsa);
+	void eliminaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCorsa);
 
-	void eliminaPercorsoLinea(String codiceLinea, String direzione);
+	void eliminaPercorsoLinea(std::string codiceLinea, std::string direzione);
 
-	void eliminaLinea(String codiceLinea);
+	void eliminaLinea(std::string codiceLinea);
 
 };
 #endif

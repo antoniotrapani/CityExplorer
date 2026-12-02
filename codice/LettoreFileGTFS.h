@@ -7,10 +7,8 @@
 #include <iostream>
 #include <assert.h>
 
-#include "_ void.h"
 #include "LettoreCSV.h"
 #include "Contesto.h"
-#include "String.h"
 
 class LettoreFileGTFS
 {
@@ -20,7 +18,7 @@ protected:
 	void concludi(Contesto ctx);
 
 public:
-	void leggi(String file);
+	void leggi(std::string file);
 
 };
 #endif

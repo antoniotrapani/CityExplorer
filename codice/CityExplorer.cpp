@@ -7,11 +7,11 @@
 #include "CityExplorer.h"
 
 
-void CityExplorer::registrazione(String nome, String cognome, String email, String password)
+void CityExplorer::registrazione(std::string nome, std::string cognome, std::string email, std::string password)
 {
 }
 
-void CityExplorer::accedi(String email, String password)
+void CityExplorer::accedi(std::string email, std::string password)
 {
 }
 
@@ -23,19 +23,20 @@ void CityExplorer::esportaItinerario(Itinerario it)
 {
 }
 
-void CityExplorer::creaFermata(String nome, Posizione posizione)
+void CityExplorer::creaFermata(std::string nome, Posizione posizione)
+{
+	rete.creaFermata(nome,posizione);
+}
+
+void CityExplorer::aggiungiFermataLinea(std::string codiceFermata, std::string codiceLinea, std::string direzione, int numeroFermataPrecedente, int intervalli)
 {
 }
 
-void CityExplorer::aggiungiFermataLinea(String codiceFermata, String codiceLinea, String direzione, int numeroFermataPrecedente, int intervalli)
+void CityExplorer::creaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCalendario, Array<Orario> orariFermate)
 {
 }
 
-void CityExplorer::creaCorsa(String codiceLinea, String direzione, String codiceCalendario, Array<Orario> orariFermate)
-{
-}
-
-void CityExplorer::importaRete(String cartella)
+void CityExplorer::importaRete(std::string cartella)
 {
 }
 
@@ -47,15 +48,15 @@ void CityExplorer::visitaRete(VisitatoreRete v)
 {
 }
 
-void CityExplorer::visitaLinea(String codiceLinea, VisitatoreRete v)
+void CityExplorer::visitaLinea(std::string codiceLinea, VisitatoreRete v)
 {
 }
 
-void CityExplorer::rimuoviFermataPercorso(String codiceLinea, String direzione, String codiceFermata)
+void CityExplorer::rimuoviFermataPercorso(std::string codiceLinea, std::string direzione, std::string codiceFermata)
 {
 }
 
-List<PercorsoLinea> CityExplorer::eliminaFermata(String codiceFermata)
+List<PercorsoLinea> CityExplorer::eliminaFermata(std::string codiceFermata)
 {
 	return 0;
 }
@@ -64,14 +65,14 @@ void CityExplorer::confermaEliminazioneFermata()
 {
 }
 
-void CityExplorer::eliminaCorsa(String codiceLinea, String direzione, String codiceCorsa)
+void CityExplorer::eliminaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCorsa)
 {
 }
 
-void CityExplorer::eliminaPercorsoLinea(String codiceLinea, String direzione)
+void CityExplorer::eliminaPercorsoLinea(std::string codiceLinea, std::string direzione)
 {
 }
 
-void CityExplorer::eliminaLinea(String codiceLinea)
+void CityExplorer::eliminaLinea(std::string codiceLinea)
 {
 }

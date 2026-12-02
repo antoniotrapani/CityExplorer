@@ -11,6 +11,6 @@ void InterfacciaSIstema::visitaLinee()
 {
 }
 
-void InterfacciaSIstema::visualizzaPerOrario(String codiceLinea, String direzione)
+void InterfacciaSIstema::visualizzaPerOrario(std::string codiceLinea, std::string direzione)
 {
 }

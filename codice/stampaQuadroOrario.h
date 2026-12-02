@@ -7,7 +7,6 @@
 #include <iostream>
 #include <assert.h>
 
-#include "String.h"
 #include "Array.h"
 #include "Tabella.h"
 #include "Colonna.h"
@@ -19,17 +18,17 @@
 class stampaQuadroOrario
 {
 private:
-	String -direzione;
+	std::string direzione;
 
-	String -intestazione;
+	std::string intestazione;
 
 	Array<Tabella> tabelle;
 
-	Colonna -colonnaCorrente;
+	Colonna colonnaCorrente;
 
 
 public:
-	void StampaQuadroOrario(String direzione);
+	void StampaQuadroOrario(std::string direzione);
 
 	bool visita(Linea l);
 
@@ -39,7 +38,7 @@ public:
 
 	bool visita(Passaggio pa);
 
-	String risultato();
+	std::string risultato();
 
 };
 #endif

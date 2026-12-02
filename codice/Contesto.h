@@ -9,7 +9,6 @@
 
 #include "ControllerRete.h"
 #include "HashTable.h"
-#include "String.h"
 #include "Fermata.h"
 #include "Linea.h"
 #include "Calendario.h"
@@ -20,23 +19,23 @@
 class Contesto
 {
 private:
-	ControllerRete -rete;
+	ControllerRete rete;
 
-	HashTable<String,Fermata> -fermate;
+	HashTable<std::string,Fermata> fermate;
 
-	HashTable<String,Linea> -linee;
+	HashTable<std::string,Linea> linee;
 
-	HashTable<String,Calendario> -calendari;
+	HashTable<std::string,Calendario> calendari;
 
-	HashTable<String,InfoCorsa> -corse;
+	HashTable<std::string,InfoCorsa> corse;
 
-	HashTable<String,Array<RigaPassaggio>> -passaggi;
+	HashTable<std::string,Array<RigaPassaggio>> passaggi;
 
 
 public:
 	void Contesto(ControllerRete rete);
 
-	void registra(String stopId, Fermata f);
+	void registra(std::string stopId, Fermata f);
 
 };
 #endif
