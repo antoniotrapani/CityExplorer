@@ -11,7 +11,7 @@
 #include "Orario.h"
 #include "CriterioOttimizzazione.h"
 #include "Itinerario.h"
-#include " Planner.h"
+#include "Planner.h"
 
 class RichiestaViaggio
 {
