@@ -7,7 +7,7 @@
 #include "LettoreCSV.h"
 
 
-void LettoreCSV::LettoreCSV(String percorsoFile)
+void LettoreCSV::LettoreCSV(std::string percorsoFile)
 {
 }
 
@@ -16,12 +16,12 @@ bool LettoreCSV::prossimaRiga()
 	return false;
 }
 
-String LettoreCSV::campo(String colonna)
+std::string LettoreCSV::campo(std::string colonna)
 {
 	return 0;
 }
 
-bool LettoreCSV::haColonna(String colonna)
+bool LettoreCSV::haColonna(std::string colonna)
 {
 	return false;
 }

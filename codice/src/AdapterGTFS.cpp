@@ -7,7 +7,7 @@
 #include "AdapterGTFS.h"
 
 
-void AdapterGTFS::AdapterGTFS(String cartella)
+void AdapterGTFS::AdapterGTFS(std::string cartella)
 {
 }
 

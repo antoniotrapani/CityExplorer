@@ -16,11 +16,11 @@
 class TrattaMezzo
 {
 private:
-	Corsa -corsa;
+	Corsa corsa;
 
-	Fermata -fermataDiscesa;
+	Fermata fermataDiscesa;
 
-	Fermata -fermataSalita;
+	Fermata fermataSalita;
 
 
 public:

@@ -7,7 +7,6 @@
 #include <iostream>
 #include <assert.h>
 
-#include "String.h"
 #include "Calendario.h"
 #include "Array.h"
 #include "Passaggio.h"
@@ -19,7 +18,7 @@
 class Corsa
 {
 private:
-	String codice;
+	std::string codice;
 
 	Calendario calendario;
 
@@ -34,7 +33,7 @@ public:
 
 	void aggiungiFermata(Fermata f, int numeroFermataPrecedente, Intervalli intervalli);
 
-	void rimuoviFermata(String codiceFermata);
+	void rimuoviFermata(std::string codiceFermata);
 
 	void accetta(VisitatoreRete v);
 

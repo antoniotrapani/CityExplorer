@@ -7,7 +7,7 @@
 #include "LettoreFileGTFS.h"
 
 
-void LettoreFileGTFS::leggi(String file)
+void LettoreFileGTFS::leggi(std::string file)
 {
 }
 

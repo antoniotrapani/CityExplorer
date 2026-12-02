@@ -9,7 +9,7 @@
 
 #include "ostringstream.h"
 #include "Linea.h"
-#include "String.h"
+
 
 class VisitatoreLinee
 {
@@ -20,7 +20,7 @@ private:
 public:
 	bool visita(Linea l);
 
-	String risultato();
+	std::string risultato();
 
 };
 #endif

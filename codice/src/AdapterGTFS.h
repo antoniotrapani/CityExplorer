@@ -7,7 +7,6 @@
 #include <iostream>
 #include <assert.h>
 
-#include "String.h"
 #include "Array.h"
 #include "LettoreFileGTFS.h"
 #include "ControllerRete.h"
@@ -15,13 +14,13 @@
 class AdapterGTFS
 {
 private:
-	String -cartella;
+	std::string cartella;
 
-	Array<LettoreFileGTFS> -lettori;
+	Array<LettoreFileGTFS> lettori;
 
 
 public:
-	void AdapterGTFS(String cartella);
+	void AdapterGTFS(std::string cartella);
 
 	ControllerRete importaRete();
 

@@ -7,7 +7,6 @@
 #include <iostream>
 #include <assert.h>
 
-#include "String.h"
 #include "Array.h"
 #include "Fermata.h"
 #include "Corsa.h"
@@ -19,7 +18,7 @@
 class PercorsoLinea
 {
 private:
-	String direzione;
+	std::string direzione;
 
 	boolean capolinea;
 
@@ -35,13 +34,13 @@ public:
 
 	void creaCorsa(Calendario calendario, Array<Orario> orariFermate);
 
-	void rimuoviFermata(String codiceFermata);
+	void rimuoviFermata(std::string codiceFermata);
 
-	void eliminaCorsa(String codiceCorsa);
+	void eliminaCorsa(std::string codiceCorsa);
 
 	void eliminaCorse();
 
-	void checkUsoFermata(String codiceFermata);
+	void checkUsoFermata(std::string codiceFermata);
 
 	void accetta(VisitatoreRete v);
 

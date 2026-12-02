@@ -26,7 +26,7 @@ private:
 
 	int distanzaPiedi;
 
-	Array<Tratta> -tratte;
+	Array<Tratta> tratte;
 
 
 public:

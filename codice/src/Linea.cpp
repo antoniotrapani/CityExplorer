@@ -27,31 +27,31 @@ void Linea::getNumeroCorse()
 {
 }
 
-void Linea::getPercorso(String direzione)
+void Linea::getPercorso(std::string direzione)
 {
 }
 
-void Linea::aggiungiFermata(Fermata f, String direzione, int numeroFermataPrecedente, Intervalli intervalli)
+void Linea::aggiungiFermata(Fermata f, std::string direzione, int numeroFermataPrecedente, Intervalli intervalli)
 {
 }
 
-void Linea::creaCorsa(String direzione, Calendario calendario, Array<Orario> orariFermate)
+void Linea::creaCorsa(std::string direzione, Calendario calendario, Array<Orario> orariFermate)
 {
 }
 
-void Linea::rimuoviFermata(String direzione, String codiceFermata)
+void Linea::rimuoviFermata(std::string direzione, std::string codiceFermata)
 {
 }
 
-void Linea::eliminaCorsa(String direzione, String codiceCorsa)
+void Linea::eliminaCorsa(std::string direzione, std::string codiceCorsa)
 {
 }
 
-void Linea::eliminaPercorsoLinea(String direzione)
+void Linea::eliminaPercorsoLinea(std::string direzione)
 {
 }
 
-void Linea::checkUsoFermata(String codiceFermata, List<PercorsoLinea>& usi)
+void Linea::checkUsoFermata(std::string codiceFermata, List<PercorsoLinea>& usi)
 {
 }
 

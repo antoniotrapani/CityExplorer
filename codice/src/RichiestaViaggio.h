@@ -26,7 +26,7 @@ private:
 
 	int distanzaMaxPiedi;
 
-	Itinerario -itinerario;
+	Itinerario itinerario;
 
 
 public:
