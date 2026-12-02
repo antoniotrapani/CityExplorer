@@ -26,7 +26,7 @@ bool UtenteRegistrato::autentica(const std::string& password) const
 	return calcolaHash(password) == UtenteRegistrato::passwordHash;
 }
 
-RichiestaViaggio Utente::creaRichiesta(Posizione partenza, Posizione arrivo, Orario orarioPartenza, CriterioOttimizzazione criterio, int distanzaMaxPiedi)
+RichiestaViaggio&  UtenteRegistrato::creaRichiesta(const Posizione& partenza,const Posizione& arrivo, Orario orarioPartenza, CriterioOttimizzazione criterio, int distanzaMaxPiedi)
 {
 	
 }
