@@ -21,6 +21,11 @@
 class CityExplorer
 {
 private:
+
+	CityExplorer();
+	/* costruttore privato per il singleton*/
+
+
 	std::string nomeCittà;
 
 	ControllerRete rete;
@@ -31,13 +36,20 @@ private:
 
 	B-tree<std::string,Amministratore> amministratori;
 
-	Utente utenteCorrente;
+	Utente utenteCorrente;//TODO: dovrebbe essere un puntatore questo
 
 
-private:
 	void sostituisciRete(ControllerRete nuovaRete);
 
 public:
+
+	//impedisco la copia e l'assegnazione perché è singleton
+	CityExplorer(const CityExplorer &)= delete;	
+	CityExplorer& operator=(const CityExplorer&)= delete;
+
+	static CityExplorer& getInstance();
+
+
 	void registrazione(std::string nome, std::string cognome, std::string email, std::string password);
 
 	void accedi(std::string email, std::string password);

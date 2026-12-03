@@ -7,6 +7,12 @@
 #include "CityExplorer.h"
 
 
+//metodo per il singleton
+CityExplorer& CityExplorer::getInstance() {
+    static CityExplorer instance; 
+    return instance;
+}
+
 void CityExplorer::registrazione(std::string nome, std::string cognome, std::string email, std::string password)
 {
 }
