@@ -15,6 +15,7 @@ CityExplorer& CityExplorer::getInstance() {
 
 void CityExplorer::registrazione(std::string nome, std::string cognome, std::string email, std::string password)
 {
+	
 }
 
 void CityExplorer::accedi(std::string email, std::string password)

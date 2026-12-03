@@ -7,7 +7,16 @@
 #include <iostream>
 #include <assert.h>
 
-class Amministratore
+#include "UtenteRegistrato.h"
+#include "Posizione.h"
+#include "Orario.h"
+#include "Linea.h"
+#include "Itinerario.h"
+
+class Amministratore : public UtenteRegistrato
 {
+    public:
+        bool verificaAmministratore() const override {return true;}
 };
 #endif
+
