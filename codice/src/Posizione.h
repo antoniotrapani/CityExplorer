@@ -14,5 +14,7 @@ private:
 
 	double longitudine;
 
+public:
+	Posizione(double lat,double lon);
 };
 #endif

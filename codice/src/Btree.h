@@ -8,6 +8,7 @@
 #include <iostream>
 #include <assert.h>
 #include <UtenteRegistrato.h>
+#include "Eccezioni.h"
 
 
 class Btree
@@ -21,14 +22,18 @@ class Btree
         };
         int gradoMinimo;
         std::unique_ptr<nodo> radice;
-        bool inserisciUtente(std::unique_ptr<UtenteRegistrato> ut, std::string email);
-
-    public:
-        Btree(int t);
-        std::size_t ricercaBinaria(const nodo* tmp, const std::string& email) const ;
-        UtenteRegistrato* cercaUtente(const std::string& email); 
+        
         void dividiFiglio(nodo* daDividere, std::size_t dim);
         void inserisciNonPieno(nodo* nd, std::string email, std::unique_ptr<UtenteRegistrato> ut);
+        std::size_t ricercaBinaria(const nodo* tmp, const std::string& email) const ;
+        
+    public:
+        Btree(int t);
+        
+        UtenteRegistrato* cercaUtente(const std::string& email); 
+        
+        void inserisciUtente(std::unique_ptr<UtenteRegistrato> ut, std::string email);
+        
     
 };
 #endif

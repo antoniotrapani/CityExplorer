@@ -7,21 +7,24 @@
 #include "Fermata.h"
 
 
-void Fermata::Fermata(std::string codice, std::string nome, Posizione posizione)
+Fermata::Fermata(const std::string& codice,const  std::string& nome,const Posizione & posizione)
 {
+	Fermata::codice= codice;
+	Fermata::nomeFermata=nome;
+	Fermata::posizione=posizione;
 }
 
 std::string Fermata::getCodice()
 {
-	return 0;
+	return codice;
 }
 
 std::string Fermata::getNome()
 {
-	return 0;
+	return nomeFermata;
 }
 
 Posizione Fermata::getPosizione()
 {
-	return 0;
+	return posizione;
 }

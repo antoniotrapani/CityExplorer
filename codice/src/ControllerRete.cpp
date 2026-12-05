@@ -3,22 +3,36 @@
 #include <list>
 #include <iostream>
 #include <assert.h>
-#include <unordered_set>
+
 
 #include "ControllerRete.h"
+#include "Eccezioni.h"
 
-using namespace std;
 
-void ControllerRete::creaFermata(string nome, Posizione posizione)
-{
-    // DARIO
-    //find fa già l'hashing per conto suo
-    fermate.find(std::hash<std::string>{}(nome));
-    
+
+Fermata* ControllerRete::cercaFermata(const std::string& codice){
+
+    //find ritorna un iteratore della mappa
+    auto iteratore= fermate.find(codice);
+    if(iteratore!=fermate.end()){ //se ha trovato qualcosa
+        Fermata* ris= iteratore->second.get();
+        return ris;
+    }
+    return nullptr;
 }
 
-void ControllerRete::aggiungiFermata(Fermata f)
+const std::string& ControllerRete::creaFermata(const std::string & nome,const Posizione& posizione)
 {
+    std::string codice= creaCodice(nome);
+    if(cercaFermata(codice)){
+        throw ElementoGiaPresente("Fermata con codice :",codice);
+    }
+
+    fermate.emplace(codice,std::make_unique<Fermata>(codice,std::move(nome),std::move(posizione)));
+
+    return codice;
+
+    
 }
 
 void ControllerRete::aggiungiLinea(Linea l)

@@ -12,7 +12,7 @@
 class Fermata
 {
 private:
-	int codice;
+	std::string codice;
 
 	std::string nomeFermata;
 
@@ -20,7 +20,7 @@ private:
 
 
 public:
-	void Fermata::Fermata(std::string codice, std::string nome, Posizione posizione);
+	Fermata(const std::string& codice,const std::string& nome,const Posizione& posizione);
 
 	std::string getCodice();
 
@@ -28,6 +28,6 @@ public:
 
 	Posizione getPosizione();
 
-}
+};
 #endif
 

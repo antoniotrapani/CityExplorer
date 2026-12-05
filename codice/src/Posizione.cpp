@@ -7,3 +7,7 @@
 #include "Posizione.h"
 
 
+Posizione::Posizione(double lat, double lon){
+    Posizione::latitudine=lat;
+    Posizione::longitudine=lon;
+}

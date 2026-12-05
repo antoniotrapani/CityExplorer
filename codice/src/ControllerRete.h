@@ -6,7 +6,7 @@
 #include <list>
 #include <iostream>
 #include <assert.h>
-#include <unordered_set>
+#include <unordered_map>
 
 #include "Fermata.h"
 #include "RBTree.h"
@@ -23,11 +23,12 @@
 class ControllerRete
 {
 private:
-	std::unordered_set <int,Fermata> fermate;
+
+	std::unordered_map<std::string,std::unique_ptr<Fermata>> fermate;
 
 	RBTree<std::string,Linea> linee;
 
-	std::unordered_set <std::string,Calendario> calendari;
+	std::unordered_set<std::string,Calendario> calendari;
 
 	RBTree<std::string,Luogo> luoghi;
 
@@ -35,11 +36,37 @@ private:
 
 	List<PercorsoLinea> usiInEliminazione;
 
+	static int contatoreFermate;
+
+	std::string creaCodice(const std::string& nome){
+		std::string prefisso;
+		for(unsigned char c: nome){
+			if(std::isalpha(c)){
+				prefisso += static_cast<char>(std::toupper(c));
+				if (prefisso.size()==2)
+					break;
+			}
+		}
+		if(prefisso.size()<2){
+			prefisso+='X';
+		}
+		std::string codice;
+
+		//per evitare che ci siano duplicati
+
+		do{
+			codice=prefisso + std::to_string(++contatoreFermate);
+		}while(fermate.find(codice)!= fermate.end());
+		
+		return codice;
+	}
 
 public:
-	void creaFermata(std::string nome, Posizione posizione);
 
-	void aggiungiFermata(Fermata f);
+	Fermata* cercaFermata(const std::string& codice);
+
+	//crea e aggiunge la fermata, lancia eccezione 
+	const std::string& creaFermata(const std::string& nome,const Posizione& posizione);
 
 	void aggiungiLinea(Linea l);
 

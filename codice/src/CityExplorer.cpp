@@ -7,19 +7,32 @@
 #include "CityExplorer.h"
 
 
+
 //metodo per il singleton
 CityExplorer& CityExplorer::getInstance() {
     static CityExplorer instance; 
     return instance;
 }
 
+
 void CityExplorer::registrazione(std::string nome, std::string cognome, std::string email, std::string password)
 {
-	
+	if(utenti.cercaUtente(email)){
+		throw ElementoGiaPresente("Utente con email :",email);
+	}
+
+	//TODO: non dovrebbe chiederti email dato che la può prendere direttamente dall'utente
+	utenti.inserisciUtente(std::make_unique<UtenteRegistrato>(nome,cognome,email,calcolaHash(password)),email);
+
 }
 
 void CityExplorer::accedi(std::string email, std::string password)
 {
+	UtenteRegistrato* temp = utenti.cercaUtente(email);
+	if(temp->autentica(password)){
+		utenteCorrente= temp;
+	}
+	throw CredenzialiNonValide();
 }
 
 Itinerario CityExplorer::pianificaItinerario(const Posizione &partenza,const Posizione &arrivo,const Orario &orarioPartenza, const CriterioOttimizzazione &criterio,const int distanzaMaxPiedi)
@@ -39,9 +52,16 @@ void CityExplorer::esportaItinerario(Itinerario it)
 {
 }
 
-void CityExplorer::creaFermata(std::string nome, Posizione posizione)
+const std::string& CityExplorer::creaFermata(std::string nome, Posizione posizione)
 {
-	rete.creaFermata(nome,posizione);
+
+	try{
+		std::string cod;
+		cod=rete.creaFermata(std::move(nome),std::move(posizione));
+		return cod;
+	}catch(std::exception& e){
+		throw e;
+	}
 }
 
 void CityExplorer::aggiungiFermataLinea(std::string codiceFermata, std::string codiceLinea, std::string direzione, int numeroFermataPrecedente, int intervalli)
@@ -91,4 +111,14 @@ void CityExplorer::eliminaPercorsoLinea(std::string codiceLinea, std::string dir
 
 void CityExplorer::eliminaLinea(std::string codiceLinea)
 {
+}
+
+TipoUtente CityExplorer::getTipoUtente(){
+	if(utenteCorrente->verificaAmministratore()){
+		return TipoUtente::amministratore;
+	}
+	if(utenteCorrente->registrato()){
+		return TipoUtente::registrato;
+	}
+	return TipoUtente::ospite;
 }
