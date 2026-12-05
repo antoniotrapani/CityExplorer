@@ -25,9 +25,9 @@ void CityExplorer::accedi(std::string email, std::string password)
 Itinerario CityExplorer::pianificaItinerario(const Posizione &partenza,const Posizione &arrivo,const Orario &orarioPartenza, const CriterioOttimizzazione &criterio,const int distanzaMaxPiedi)
 {
 	if (!utenteCorrente){
-		throw new _exception("nessun utente\n");
+		throw new std::runtime_error("nessun utente\n");
 	}
-	RichiestaViaggio R =utenteCorrente.creaRichiesta(partenza, arrivo,orarioPartenza, criterio, distanzaMaxPiedi);
+	RichiestaViaggio R = utenteCorrente->creaRichiesta(partenza, arrivo,orarioPartenza, criterio, distanzaMaxPiedi);
 
 	Itinerario I = R.pianificaItinerario(planner);
 
