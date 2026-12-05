@@ -7,13 +7,16 @@
 #include "Passaggio.h"
 
 
-Passaggio::Passaggio(Fermata* f, Orario orarioArrivo, Orario orarioPartenza)
+
+Passaggio::Passaggio(std::string& codice, Fermata* f, Orario orarioArrivo, Orario orarioPartenza)
 {
+    Passaggio::codice = codice;
     Passaggio::fermata = f;
     Passaggio::orarioArrivo = orarioArrivo;
     Passaggio::orarioPartenza = orarioPartenza;
 }
 
-void Passaggio::accetta(VisitatoreRete v)
+Orario& Passaggio::getOrarioArrivo()
 {
+    return Passaggio::orarioArrivo;
 }

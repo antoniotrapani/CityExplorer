@@ -5,36 +5,23 @@
 #include <assert.h>
 
 #include "PercorsoLinea.h"
+#include "Eccezioni.h"
 
-
-void PercorsoLinea::getFermate()
+PercorsoLinea::PercorsoLinea(std::string codicePercorso, std::vector<Fermata*>f)
 {
+    if(f.size() < 2)
+    {
+        throw PercorsoNonValido();
+    }
+    PercorsoLinea::codicePercorso = std::move(codicePercorso);
+    PercorsoLinea::fermate = std::move(f);
 }
 
-void PercorsoLinea::inserisciFermata(Fermata f, int numeroFermataPrecedente, Intervalli intervalli)
-{
+//inserisco ordinato, l'ordine è secondo l'orario di arrivo alla prima fermata, ovvero Corsa::fermate[0].orario_arrivo;
+void PercorsoLinea::creaCorsa(Calendario* calendario, std::vector<orariPassaggi> orariFermate)
+{  
+    //inserisco ordinato, l'ordine è secondo l'orario di arrivo alla prima fermata, ovvero Corsa::fermate[0].orario_arrivo;
+    //crea
+    //inserisciordinato
 }
 
-void PercorsoLinea::creaCorsa(Calendario calendario, Array<Orario> orariFermate)
-{
-}
-
-void PercorsoLinea::rimuoviFermata(std::string codiceFermata)
-{
-}
-
-void PercorsoLinea::eliminaCorsa(std::string codiceCorsa)
-{
-}
-
-void PercorsoLinea::eliminaCorse()
-{
-}
-
-void PercorsoLinea::checkUsoFermata(std::string codiceFermata)
-{
-}
-
-void PercorsoLinea::accetta(VisitatoreRete v)
-{
-}

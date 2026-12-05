@@ -14,15 +14,15 @@
 class Passaggio
 {
 private:
-	int codice;
+	std::string codice;
 	Orario orarioArrivo;
 	Orario orarioPartenza;
 	Fermata* fermata;
 
 
 public:
-	Passaggio(Fermata* f, Orario orarioArrivo, Orario orarioPartenza);
-
+	Passaggio(std::string& codice, Fermata* f, Orario orarioArrivo, Orario orarioPartenza);
+	Orario& getOrarioArrivo();
 	void accetta(VisitatoreRete v);
 
 };

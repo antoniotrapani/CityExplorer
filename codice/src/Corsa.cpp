@@ -19,18 +19,7 @@ Corsa::Corsa(Calendario* calendario, std::vector<orariPassaggi>& orariFermate, s
     }
 }
 
-void Corsa::aggiungiFermata(Fermata f, int numeroFermataPrecedente, Intervalli intervalli)
+const Orario& Corsa::orarioPartenza()
 {
-}
-
-void Corsa::shiftaOrari(int posizione, Intervalli intervalli)
-{
-}
-
-void Corsa::rimuoviFermata(std::string codiceFermata)
-{
-}
-
-void Corsa::accetta(VisitatoreRete v)
-{
+    return passaggi[0].getOrarioArrivo();
 }
