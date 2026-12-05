@@ -7,6 +7,7 @@
 #include <iostream>
 #include <assert.h>
 #include <unordered_map>
+#include<memory>
 
 #include "Fermata.h"
 #include "RBTree.h"
@@ -23,20 +24,16 @@
 class ControllerRete
 {
 private:
-
-	std::unordered_map<std::string,std::unique_ptr<Fermata>> fermate;
-
+	std::unordered_map<std::string, std::unique_ptr<Fermata>> fermate;
 	RBTree<std::string,Linea> linee;
-
 	std::unordered_set<std::string,Calendario> calendari;
-
 	RBTree<std::string,Luogo> luoghi;
 
 	std::string codiceFermataInEliminazione;
 
 	List<PercorsoLinea> usiInEliminazione;
 
-	static int contatoreFermate;
+	int contatoreFermate;
 
 	std::string creaCodice(const std::string& nome){
 		std::string prefisso;

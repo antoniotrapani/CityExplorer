@@ -19,8 +19,13 @@ public:
 class CredenzialiNonValide : public eccezioneSistema
 {
     public :
-        explicit CredenzialiNonValide(): eccezioneSistema("utente con credenziali non valide");
+        explicit CredenzialiNonValide(): eccezioneSistema("utente con credenziali non valide"){};
 };
 
+class PercorsoNonValido: public eccezioneSistema
+{
+    public:
+        explicit  PercorsoNonValido(): eccezioneSistema("Un percorso deve avere almeno due fermate!"){};
+};
 
 #endif

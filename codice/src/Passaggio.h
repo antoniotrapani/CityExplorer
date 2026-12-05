@@ -15,16 +15,13 @@ class Passaggio
 {
 private:
 	int codice;
-
 	Orario orarioArrivo;
-
 	Orario orarioPartenza;
-
-	Fermata fermata;
+	Fermata* fermata;
 
 
 public:
-	void Passaggio(Fermata f, Orario orarioArrivo, Orario orarioPartenza);
+	Passaggio(Fermata* f, Orario orarioArrivo, Orario orarioPartenza);
 
 	void accetta(VisitatoreRete v);
 

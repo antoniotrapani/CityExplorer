@@ -7,8 +7,11 @@
 #include "Passaggio.h"
 
 
-void Passaggio::Passaggio(Fermata f, Orario orarioArrivo, Orario orarioPartenza)
+Passaggio::Passaggio(Fermata* f, Orario orarioArrivo, Orario orarioPartenza)
 {
+    Passaggio::fermata = f;
+    Passaggio::orarioArrivo = orarioArrivo;
+    Passaggio::orarioPartenza = orarioPartenza;
 }
 
 void Passaggio::accetta(VisitatoreRete v)

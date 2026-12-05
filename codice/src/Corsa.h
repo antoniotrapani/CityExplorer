@@ -19,22 +19,17 @@ class Corsa
 {
 private:
 	std::string codice;
-
 	Calendario calendario;
-
-	Array<Passaggio> passaggi;
+	std::vector <Passaggio> passaggi;
 
 
 private:
 	void shiftaOrari(int posizione, Intervalli intervalli);
 
 public:
-	void Corsa(Calendario calendario, Array<Orario> orariFermate, Array<Fermata> fermate);
-
+	Corsa(Calendario* calendario, std::vector<std::unique_otr<Orario>> orariFermate, std::vector<Fermata> fermate);
 	void aggiungiFermata(Fermata f, int numeroFermataPrecedente, Intervalli intervalli);
-
 	void rimuoviFermata(std::string codiceFermata);
-
 	void accetta(VisitatoreRete v);
 
 };
