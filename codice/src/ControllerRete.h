@@ -7,6 +7,7 @@
 #include <iostream>
 #include <assert.h>
 #include <unordered_map>
+#include<map>
 #include<memory>
 
 #include "Fermata.h"
@@ -14,7 +15,6 @@
 #include "Linea.h"
 #include "Calendario.h"
 #include "Luogo.h"
-#include "List.h"
 #include "PercorsoLinea.h"
 #include "Posizione.h"
 #include "Array.h"
@@ -25,17 +25,11 @@ class ControllerRete
 {
 private:
 	std::unordered_map<std::string, std::unique_ptr<Fermata>> fermate;
-	RBTree<std::string,Linea> linee;
-	std::unordered_set<std::string,Calendario> calendari;
-	RBTree<std::string,Luogo> luoghi;
-
-	std::string codiceFermataInEliminazione;
-
-	List<PercorsoLinea> usiInEliminazione;
-
+	std::unordered_map<std::string, std::unique_ptr<Calendario>> calendari;
+	std::map<std::string, std::unique_ptr<Linea>> linee;
 	int contatoreFermate;
 
-	std::string creaCodice(const std::string& nome){
+	std::string creaCodiceFermata(const std::string& nome){
 		std::string prefisso;
 		for(unsigned char c: nome){
 			if(std::isalpha(c)){
@@ -57,39 +51,16 @@ private:
 		
 		return codice;
 	}
+	//TODO: da definire
+	void invalidaGrafo(){};
 
 public:
 
 	Fermata* cercaFermata(const std::string& codice);
-
 	//crea e aggiunge la fermata, lancia eccezione 
 	const std::string& creaFermata(const std::string& nome,const Posizione& posizione);
+	const std::string& creaCorsa(const std::string& codiceLinea, const std::string& codicePercorso, const std::string& codiceCalendario, const std::vector<orariPassaggi>&orariFermate);
 
-	void aggiungiLinea(Linea l);
-
-	void aggiungiCalendario(Calendario c);
-
-	void aggiungiFermataLinea(std::string codiceFermata, std::string codiceLinea, std::string direzione, int numeroFermataPrecedente, int Intervalli);
-
-	void creaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCalendario, Array<Orario> orariFermate);
-
-	void cercaLinea(std::string codiceLinea);
-
-	void accetta(VisitatoreRete v);
-
-	void rimuoviFermataPercorso(std::string codiceLinea, std::string direzione, std::string codiceFermata);
-
-	void eliminaFermata(std::string codiceFermata);
-
-	void confermaEliminazioneFermata();
-
-	void eliminaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCorsa);
-
-	void eliminaPercorsoLinea(std::string codiceLinea, std::string direzione);
-
-	void eliminaLinea(std::string codiceLinea);
-
-	void validaRete();
-
+	const std::size_t& getNumeroFermate(const std::string& codLinea, const std::string& codPercorso) const;
 };
 #endif

@@ -9,17 +9,23 @@
 //pre condizione: le fermate seguono il percoso linea, quindi gli orari seguono ordine 
 //cronologico, cioè fermata[0].orarioPartenza < fermata[1].orarioPartenza, quindi se creo
 //e inserisco di fila sicuramente sto inserendo ordinato per orarioPartenza
-Corsa::Corsa(Calendario* calendario, std::vector<orariPassaggi>& orariFermate, std::vector<Fermata*>& fermate)	
+Corsa::Corsa(std::string codice, Calendario* calendario, std::vector<orariPassaggi>& orariFermate, std::vector<Fermata*>& fermate)	
 {
     Corsa::calendario = calendario;
     for(std::size_t i = 0; i<fermate.size(); i++)
     {
-        std::string codice = creaCodicePassaggio();
-        passaggi.emplace_back(std::move(codice), fermate[i], orariFermate[i].aOrario, orariFermate[i].pOrario);
+        std::string cod = creaCodicePassaggio();
+        passaggi.emplace_back(std::move(cod), fermate[i], orariFermate[i].aOrario, orariFermate[i].pOrario);
     }
+    Corsa::codice = std::move(codice);
 }
 
-const Orario& Corsa::orarioPartenza()
+const Orario& Corsa::orarioPartenza() const
 {
     return passaggi[0].getOrarioArrivo();
+}
+
+const std::string& Corsa::getCodice() const
+{
+    return codice;
 }

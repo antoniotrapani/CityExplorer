@@ -30,16 +30,12 @@ public:
 
 	InterfacciaSistema();
 	void visitaLinee();
-
 	void visualizzaPerOrario(std::string codiceLinea, std::string direzione);
-
 	void registrazione();
-
 	void accesso();
-
 	void stampaMenu();
-
 	void creaFermata();
+	void creaCorsa();
 
 	//TODO: funzione per uscire dall'account; devi cambiare utente in un utente ospite
 };

@@ -28,4 +28,16 @@ class PercorsoNonValido: public eccezioneSistema
         explicit  PercorsoNonValido(): eccezioneSistema("Un percorso deve avere almeno due fermate!"){};
 };
 
+class NonEsiste: public eccezioneSistema
+{
+    public:
+        explicit NonEsiste(const std::string& msg): eccezioneSistema(msg+" non trovato"){};
+};
+
+class PermessoNegato: public eccezioneSistema
+{
+    public: 
+        explicit PermessoNegato(): eccezioneSistema("Questa operazione è riservata ad account amministratore"){};
+};
+
 #endif

@@ -45,7 +45,7 @@ private:
 	void verificaAmministratore() const
 	{
 		if(!utenteCorrente || !(utenteCorrente->verificaAmministratore()))
-			throw permessoNegato();
+			throw PermessoNegato();
 	}
 
 public:
@@ -68,25 +68,12 @@ public:
 	void esportaItinerario(Itinerario it);
 
 	//chiama il move
-
+	bool validaAmministratore();
 	const std::string& creaFermata(std::string nome, Posizione posizione);
-
-	void aggiungiFermataLinea(std::string codiceFermata, std::string codiceLinea, std::string direzione, int numeroFermataPrecedente, int intervalli);
-	void creaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCalendario, Array<Orario> orariFermate);
-	void importaRete(std::string cartella);
-	void visitaRete(VisitatoreRete v);
-	void visitaLinea(std::string codiceLinea, VisitatoreRete v);
-	void rimuoviFermataPercorso(std::string codiceLinea, std::string direzione, std::string codiceFermata);
-	List<PercorsoLinea> eliminaFermata(std::string codiceFermata);
-	void confermaEliminazioneFermata();
-	void eliminaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCorsa);
-	void eliminaPercorsoLinea(std::string codiceLinea, std::string direzione);
-	void eliminaLinea(std::string codiceLinea);
-
+	const std::string& creaCorsa(const std::string& codiceLinea, const std::string& codicePercorso, const std::string& codiceCalendario, const std::vector<orariPassaggi>& orariFermate);
 	//TODO: metti le funzioni di stampa menù controllando se l'utente è amministratore o regustrato o ospite
-
 	TipoUtente getTipoUtente();
-	void stampaMenuAmministratore();
-	void stampaMenuUtente();
+	const std::size_t& getNumeroFermateLinea(const std::string& codLinea, const std::string& codPercorso) const ;
+
 };
 #endif

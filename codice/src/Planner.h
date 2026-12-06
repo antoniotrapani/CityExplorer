@@ -7,11 +7,8 @@
 #include <iostream>
 #include <assert.h>
 
-#include "GrafoRete.h"
-#include "List.h"
 #include "Fermata.h"
 #include "Stack.h"
-#include "Tratta.h"
 #include "Posizione.h"
 #include "Orario.h"
 #include "CriterioOttimizzazione.h"

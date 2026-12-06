@@ -8,7 +8,6 @@
 #include <assert.h>
 
 #include "Orario.h"
-#include "List.h"
 #include "Posizione.h"
 #include "Proprieta.h"
 

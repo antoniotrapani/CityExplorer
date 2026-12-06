@@ -16,7 +16,7 @@ Passaggio::Passaggio(std::string& codice, Fermata* f, Orario orarioArrivo, Orari
     Passaggio::orarioPartenza = orarioPartenza;
 }
 
-Orario& Passaggio::getOrarioArrivo()
+const Orario& Passaggio::getOrarioArrivo() const
 {
-    return Passaggio::orarioArrivo;
+    return orarioArrivo;
 }

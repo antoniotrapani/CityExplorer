@@ -48,18 +48,36 @@ private:
 				}
 		}
 	}
+	std::string creaCodiceCorsa()
+	{
+		std::string prefisso;
+		for(unsigned char c: codicePercorso)
+		{
+			if(isalpha(c))
+			{
+				prefisso += c;
+				if(prefisso.size() == 2)
+					break;
+			}
+		}
+
+		while(prefisso.size() < 2)
+			prefisso += 'X';
+		
+		std::string codiceCorsa;
+		codiceCorsa = prefisso + std::to_string(corse.size());
+		return std::move(codiceCorsa);
+	}
 
 
 public:
 	PercorsoLinea(std::string codicePercorso, std::vector<Fermata*> fermate);
 	void getFermate();
 	void inserisciFermata(Fermata f, int numeroFermataPrecedente, Intervalli intervalli);
-	void creaCorsa(Calendario* calendario, std::vector<orariPassaggi> orariFermate);
-	void rimuoviFermata(std::string codiceFermata);
-	void eliminaCorsa(std::string codiceCorsa);
-	void eliminaCorse();
-	void checkUsoFermata(std::string codiceFermata);
-	void accetta(VisitatoreRete v);
-
+	const std::string& creaCorsa(const Calendario* calendario, const std::vector<orariPassaggi>& orariFermate);
+	const std::string& getNomeFermataInizio() const;
+	const std::string& getNomeFermataFine() const;
+	const std::string& getCodice() const;
+	const std::size_t& getNumeroFermate() const;
 };
 #endif

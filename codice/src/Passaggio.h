@@ -22,7 +22,7 @@ private:
 
 public:
 	Passaggio(std::string& codice, Fermata* f, Orario orarioArrivo, Orario orarioPartenza);
-	Orario& getOrarioArrivo();
+	const Orario& getOrarioArrivo() const;
 	void accetta(VisitatoreRete v);
 
 };

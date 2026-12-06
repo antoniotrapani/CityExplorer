@@ -48,13 +48,10 @@ Itinerario CityExplorer::pianificaItinerario(const Posizione &partenza,const Pos
 	return I;
 }
 
-void CityExplorer::esportaItinerario(Itinerario it)
-{
-}
-
 const std::string& CityExplorer::creaFermata(std::string nome, Posizione posizione)
 {
-
+	if(getTipoUtente() != TipoUtente::amministratore)
+		throw PermessoNegato();
 	try{
 		std::string cod;
 		cod=rete.creaFermata(std::move(nome),std::move(posizione));
@@ -64,53 +61,21 @@ const std::string& CityExplorer::creaFermata(std::string nome, Posizione posizio
 	}
 }
 
-void CityExplorer::aggiungiFermataLinea(std::string codiceFermata, std::string codiceLinea, std::string direzione, int numeroFermataPrecedente, int intervalli)
-{
-}
+const std::string& CityExplorer::creaCorsa(const std::string& codiceLinea, const std::string& codicePercorso, const std::string& codiceCalendario, const std::vector<orariPassaggi>& orariFermate)
+{	
+	
+	if(getTipoUtente() != TipoUtente::amministratore)
+		throw PermessoNegato();
+	try{
+		const std::string& cod = rete.creaCorsa(codiceLinea, codicePercorso, codiceCalendario, orariFermate);
+		return cod;
 
-void CityExplorer::creaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCalendario, Array<Orario> orariFermate)
-{
-}
+	} catch(std::exception& e)
+	{
+		throw e;
+	}
 
-void CityExplorer::importaRete(std::string cartella)
-{
-}
-
-void CityExplorer::sostituisciRete(ControllerRete nuovaRete)
-{
-}
-
-void CityExplorer::visitaRete(VisitatoreRete v)
-{
-}
-
-void CityExplorer::visitaLinea(std::string codiceLinea, VisitatoreRete v)
-{
-}
-
-void CityExplorer::rimuoviFermataPercorso(std::string codiceLinea, std::string direzione, std::string codiceFermata)
-{
-}
-
-List<PercorsoLinea> CityExplorer::eliminaFermata(std::string codiceFermata)
-{
-	return 0;
-}
-
-void CityExplorer::confermaEliminazioneFermata()
-{
-}
-
-void CityExplorer::eliminaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCorsa)
-{
-}
-
-void CityExplorer::eliminaPercorsoLinea(std::string codiceLinea, std::string direzione)
-{
-}
-
-void CityExplorer::eliminaLinea(std::string codiceLinea)
-{
+	
 }
 
 TipoUtente CityExplorer::getTipoUtente(){
@@ -121,4 +86,21 @@ TipoUtente CityExplorer::getTipoUtente(){
 		return TipoUtente::registrato;
 	}
 	return TipoUtente::ospite;
+}
+
+bool CityExplorer::validaAmministratore()
+{
+	if(getTipoUtente() != TipoUtente::amministratore)
+		return false;
+	return true;
+}
+
+const std::size_t& CityExplorer::getNumeroFermateLinea(const std::string& codLinea, const std::string& codPercorso) const
+{		
+	try{
+		return rete.getNumeroFermate(codLinea, codPercorso);
+	} catch(std::exception& e)
+	{
+		throw e;
+	}
 }

@@ -38,7 +38,7 @@ private:
 			}
 		}
 
-		if(prefisso.size() < 2)
+		while(prefisso.size() < 2)
 			prefisso += 'X';
 		
 		std::string codicePassaggio;
@@ -49,11 +49,11 @@ private:
 public:
 	//sto passando i vettori per riferimento, sono sola lettura per le corse, non unique ptr ovviamente perché non li possiede
 
-	Corsa(Calendario* calendario, std::vector<orariPassaggi>& orariFermate, std::vector<Fermata*>& fermate);
-	void aggiungiFermata(Fermata f, int numeroFermataPrecedente, Intervalli intervalli);
-	void rimuoviFermata(std::string codiceFermata);
+	Corsa(std::string codice, Calendario* calendario, std::vector<orariPassaggi>& orariFermate, std::vector<Fermata*>& fermate);
 	void accetta(VisitatoreRete v);
-	const Orario& orarioPartenza();
+	const Orario& orarioPartenza() const;
+	const std::string& getCodice() const;
+
 
 };
 #endif

@@ -23,7 +23,7 @@ Fermata* ControllerRete::cercaFermata(const std::string& codice){
 
 const std::string& ControllerRete::creaFermata(const std::string & nome,const Posizione& posizione)
 {
-    std::string codice= creaCodice(nome);
+    std::string codice= creaCodiceFermata(nome);
     if(cercaFermata(codice)){
         throw ElementoGiaPresente("Fermata con codice :",codice);
     }
@@ -35,54 +35,40 @@ const std::string& ControllerRete::creaFermata(const std::string & nome,const Po
     
 }
 
-void ControllerRete::aggiungiLinea(Linea l)
+const std::string& ControllerRete::creaCorsa(const std::string& codiceLinea, const std::string& codicePercorso, const std::string& codiceCalendario, const std::vector<orariPassaggi>&orariFermate)
 {
+    auto iteratore = calendari.find(codiceCalendario);
+    if(iteratore != calendari.end())
+    {
+        Calendario* C = iteratore->second.get();
+        auto iter = linee.find(codiceLinea);
+        if(iter != linee.end())
+        {
+            Linea* l = iter->second.get();
+            try{
+                std::string cod = l->creaCorsa(std::move(codicePercorso), C, std::move(orariFermate));
+                invalidaGrafo();
+                return cod;
+            } catch(std::exception& e)
+            { 
+                throw e;
+            }
+        }
+        throw NonEsiste("La linea di codice"+codiceLinea);
+    }
+        throw NonEsiste("Il calendario di codice"+codiceCalendario);
 }
 
-void ControllerRete::aggiungiCalendario(Calendario c)
-{
-}
-
-void ControllerRete::aggiungiFermataLinea(std::string codiceFermata, std::string codiceLinea, std::string direzione, int numeroFermataPrecedente, int Intervalli)
-{
-}
-
-void ControllerRete::creaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCalendario, Array<Orario> orariFermate)
-{
-}
-
-void ControllerRete::cercaLinea(std::string codiceLinea)
-{
-}
-
-void ControllerRete::accetta(VisitatoreRete v)
-{
-}
-
-void ControllerRete::rimuoviFermataPercorso(std::string codiceLinea, std::string direzione, std::string codiceFermata)
-{
-}
-
-void ControllerRete::eliminaFermata(std::string codiceFermata)
-{
-}
-
-void ControllerRete::confermaEliminazioneFermata()
-{
-}
-
-void ControllerRete::eliminaCorsa(std::string codiceLinea, std::string direzione, std::string codiceCorsa)
-{
-}
-
-void ControllerRete::eliminaPercorsoLinea(std::string codiceLinea, std::string direzione)
-{
-}
-
-void ControllerRete::eliminaLinea(std::string codiceLinea)
-{
-}
-
-void ControllerRete::validaRete()
-{
+const std::size_t& ControllerRete::getNumeroFermate(const std::string& codLinea, const std::string& codPercorso) const{
+    auto iteratore= linee.find(codLinea);
+    if(iteratore != linee.end()){
+        Linea* L = iteratore->second.get();
+        try{
+            return L->getNumeroFermate(codPercorso);
+        } catch(std::exception& e)
+        {
+            throw e;
+        }
+    }
+    throw NonEsiste("La linea di codice"+ codLinea);
 }

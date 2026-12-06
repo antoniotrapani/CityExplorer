@@ -18,10 +18,31 @@ PercorsoLinea::PercorsoLinea(std::string codicePercorso, std::vector<Fermata*>f)
 }
 
 //inserisco ordinato, l'ordine è secondo l'orario di arrivo alla prima fermata, ovvero Corsa::fermate[0].orario_arrivo;
-void PercorsoLinea::creaCorsa(Calendario* calendario, std::vector<orariPassaggi> orariFermate)
+const std::string& PercorsoLinea::creaCorsa(const Calendario* calendario, const std::vector<orariPassaggi>& orariFermate)
 {  
     //inserisco ordinato, l'ordine è secondo l'orario di arrivo alla prima fermata, ovvero Corsa::fermate[0].orario_arrivo;
     //crea
     //inserisciordinato
+    auto C = std::make_unique<Corsa>(calendario, orariFermate, fermate);
+    inserisciCorsaOrdinato(std::move(C));
+    return C->getCodice();
 }
 
+const std::string& PercorsoLinea::getNomeFermataInizio() const
+{
+    return fermate[0]->getNome();
+}
+
+const std::string& PercorsoLinea::getNomeFermataFine() const
+{
+    return fermate[fermate.size()-1]->getNome();
+}
+
+const std::string& PercorsoLinea::getCodice() const{
+    return codicePercorso;
+}
+
+const std::size_t& PercorsoLinea::getNumeroFermate() const
+{
+    return fermate.size();
+}

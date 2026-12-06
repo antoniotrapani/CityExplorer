@@ -6,7 +6,10 @@
 
 #include "Orario.h"
 
-
+Orario::Orario(int min)
+{
+    Orario::minutiDaMezzanotte = min;
+}
 
 int Orario::operator-(const Orario & altro)const{
     return Orario::minutiDaMezzanotte-altro.getMinuti();

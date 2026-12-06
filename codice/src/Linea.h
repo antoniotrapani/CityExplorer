@@ -14,47 +14,20 @@
 #include "Intervalli.h"
 #include "Calendario.h"
 #include "Orario.h"
-#include "List.h"
 #include "VisitatoreRete.h"
-
+#include<memory>
 class Linea
 {
 private:
 	std::string codice;
-
 	std::string nome;
-
 	TipoMezzo tipoMezzo;
-
-	Array<PercorsoLinea> -percorsi;
+	std::vector<std::unique_ptr<PercorsoLinea>> percorsi;
+	
 
 
 public:
-	void getCodiceLinea();
-
-	void getNome();
-
-	void getTipoMezzo();
-
-	void getNumeroPercorsi();
-
-	void getNumeroCorse();
-
-	void getPercorso(std::string direzione);
-
-	void aggiungiFermata(Fermata f, std::string direzione, int numeroFermataPrecedente, Intervalli intervalli);
-
-	void creaCorsa(std::string direzione, Calendario calendario, Array<Orario> orariFermate);
-
-	void rimuoviFermata(std::string direzione, std::string codiceFermata);
-
-	void eliminaCorsa(std::string direzione, std::string codiceCorsa);
-
-	void eliminaPercorsoLinea(std::string direzione);
-
-	void checkUsoFermata(std::string codiceFermata, List<PercorsoLinea>& usi);
-
-	void accetta(VisitatoreRete v);
-
+	const std::size_t& getNumeroFermate(const std::string& codPercorso) const;
+	const std::string& creaCorsa(const std::string& codicePercorso, const Calendario* calendario, const std::vector<orariPassaggi>& orariFermate);
 };
 #endif

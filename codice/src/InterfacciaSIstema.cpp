@@ -89,6 +89,11 @@ void InterfacciaSistema::stampaMenu(){
 }
 
 void InterfacciaSistema::creaFermata(){
+    if(!sistema.validaAmministratore())
+    {
+        cout<<"Permesso Negato! Metodo riservato ad un amministratore";
+        return;
+    }
     std::string nome;
     double latitudine, longitudine;
 
@@ -107,8 +112,50 @@ void InterfacciaSistema::creaFermata(){
     }catch(std::exception& e){
         cout<<"Errore: "<<e.what();
     }
-
-
-    
-    
 }
+
+void InterfacciaSistema::creaCorsa()
+{   
+    if(!sistema.validaAmministratore())
+    {
+        cout<<"Permesso Negato! Metodo riservato ad un amministratore";
+        return;
+    }
+    std::string codLinea, codPercorso, codCalendario;
+    int aminuti, pminuti;
+    std::vector<orariPassaggi> orariFermate;
+    cout<<"Inserisci il codice della linea per cui vuoi inserire una corsa";
+    std::getline(std::cin, codLinea);
+    cout<<"Inserisci il codice del percorso linea per cui vuoi inserire lacorsa";
+    std::getline(std::cin, codPercorso);
+    cout<<"Inserisci il codice del calendario da associare alla corsa";
+    std::getline(std::cin, codCalendario);
+    cout<<"Inserisci l'orario di arrivo alla prima fermata:";
+    cin>>aminuti;
+    cout<<"Inserisci l'orario di partenza dalla prima fermata:";
+    cin>>pminuti;
+    orariFermate.emplace_back(orariPassaggi(Orario(aminuti), Orario(pminuti)));
+    try{
+        std::size_t dim = sistema.getNumeroFermateLinea(std::move(codLinea), std::move(codPercorso));
+        if(dim<2)
+        {
+            cout<<"Questo Percorso ha troppe poche fermate!";
+            return;
+        }
+        for(std::size_t i = 0; i<dim; i++)
+        {
+            cout<<"Inserisci l'orario di arrivo alla prossima fermata:";
+            cin>>aminuti;
+            cout<<"Inserisci l'orario di partenza dalla prossima fermata:";
+            cin>>pminuti;
+            orariFermate.emplace_back(orariPassaggi(Orario(aminuti), Orario(pminuti)));
+        } 
+        sistema.creaCorsa(std::move(codLinea), std::move(codPercorso), std::move(codCalendario), std::move(orariFermate));
+    }catch(std::exception& e)
+    {
+        cout<<"Errore: "<<e.what()<<"\n";
+        return;
+    }
+}
+    
+    
