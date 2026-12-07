@@ -47,28 +47,28 @@ const std::size_t& PercorsoLinea::getNumeroFermate() const
     return fermate.size();
 }
 
+void PercorsoLinea::inserisciFermata(Fermata* f, std::size_t numeroFermataPrecedente, int tPrec, int tSucc)
+{
+    //se c'è gia diamo errore
+    for (const Fermata* g : fermate)
+        if (g == f)
+            throw ElementoGiaPresente("Errore: il percorso " + codicePercorso + " contiene già la fermata", f->getCodice());
 
-const std::string & PercorsoLinea::inserisciFermata(Fermata* f,const int& numeroFermataPrecedente,const orariPassaggi& intervalli){
-    
-    //prima vedo se la fermata è già presente nel percorso //una fermata non può comparire due volte nello stesso percorso
-    for(std::size_t i=0;i<fermate.size();i++){
-        if(f->getCodice()==fermate[i]->getCodice()){
-            throw ElementoGiaPresente("Errore: il percorso linea "+ codicePercorso +"contiene già la fermata",f->getCodice());
-        }
-    }
-
-    //controllo se il numeroFermataPrecedente non sia maggiore di size di fermate
-    if(numeroFermataPrecedente >= fermate.size()){
+    //se ho messo più della fine
+    if (numeroFermataPrecedente > fermate.size())
         throw PosizioneNonValida();
-    }
 
-    //inserisco la fermata in ordine 
+    bool inTesta = (numeroFermataPrecedente == 0);
+    bool inCoda  = (numeroFermataPrecedente == fermate.size());
 
-    //se la devo inserire in testa potrei avere problemi sul vettore delle corse riguardo l'ordinamento
-    if(numeroFermataPrecedente==0){
-        fermate.insert(fermate.begin()+numeroFermataPrecedente,f);
-    }
-    else{
-        fermate.insert(fermate.begin()+numeroFermataPrecedente+1,f);
-    }
+    //check se sto inserendo in testa o in coda
+    if ((!inTesta && tPrec <= 0) || (!inCoda && tSucc <= 0))
+        throw OrariNonValidi();
+
+    // faccio prima insert della fermata in modo ordinato nel mio array di fermate
+    fermate.insert(fermate.begin() + numeroFermataPrecedente, f);
+
+    //poi, per ogni corsa, chiamo il metodo che aggiunge la fermata alla suaa lista di passaggi
+    for (auto& c : corse)
+        c->aggiungiFermata(f, numeroFermataPrecedente, tPrec, tSucc);
 }

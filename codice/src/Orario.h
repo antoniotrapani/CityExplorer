@@ -17,6 +17,11 @@ public:
 	Orario(int min);
 	int getMinuti()const{return minutiDaMezzanotte;};
 	int operator-(const Orario& altro)const;
+	int operator+(const Orario& altro)const;
+	bool operator<(const Orario& altro)const;
+	bool operator<=(const Orario& altro)const;
+	bool operator>(const Orario& altro)const;
+	bool operator>=(const Orario& altro)const;
 };
 
 struct orariPassaggi

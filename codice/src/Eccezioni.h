@@ -46,4 +46,10 @@ class PosizioneNonValida: public eccezioneSistema
         explicit PosizioneNonValida(): eccezioneSistema("\n Posizione non valida"){};
 };
 
+class OrariNonValidi: public eccezioneSistema
+{
+    public:
+        explicit OrariNonValidi(): eccezioneSistema("Tempi di percorrenza non validi"){};
+};
+
 #endif

@@ -15,3 +15,27 @@ int Orario::operator-(const Orario & altro)const{
     return Orario::minutiDaMezzanotte-altro.getMinuti();
 }
 
+
+int Orario::operator+(const Orario & altro)const{
+    return Orario::minutiDaMezzanotte+altro.getMinuti();
+}
+
+bool Orario::operator<(const Orario& altro)const{
+     return Orario::minutiDaMezzanotte<altro.getMinuti();
+}
+
+
+bool Orario::operator<=(const Orario& altro)const{
+     return Orario::minutiDaMezzanotte<=altro.getMinuti();
+}
+
+
+bool Orario::operator>=(const Orario& altro)const{
+     return Orario::minutiDaMezzanotte>=altro.getMinuti();
+}
+
+
+bool Orario::operator>(const Orario& altro)const{
+     return Orario::minutiDaMezzanotte>altro.getMinuti();
+}
+

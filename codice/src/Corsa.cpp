@@ -16,7 +16,6 @@ Corsa::Corsa(std::string codice, Calendario* calendario, std::vector<orariPassag
     {
         std::string cod = creaCodicePassaggio();
         passaggi.emplace_back(std::move(cod), fermate[i], orariFermate[i].aOrario, orariFermate[i].pOrario);
-        numeroPassaggi++;
     }
     Corsa::codice = std::move(codice);
 }
@@ -31,49 +30,34 @@ const std::string& Corsa::getCodice() const
     return codice;
 }
 
-
-const std::string& Corsa::aggiungiFermata( Fermata* F, const orariPassaggi& intervalli, const int& numFermataPrecedente) {
-
-    // se inserisco in testa ho un caso diverso
-    if(numFermataPrecedente==0){
-        std::string& cod= creaCodicePassaggio();
-        //stiamo supponendo nessun tempo di attesa (<1minuto) e che pOrario è il tempo per arrivare alla seconda fermata
-        
-        for(std::size_t i=0;i<passaggi.size();i++){
-        passaggi[i].trasla(intervalli.pOrario.getMinuti());
-        }
-
-        passaggi.insert(passaggi.begin(),Passaggio(cod,F,intervalli.aOrario,intervalli.aOrario));
-        numeroPassaggi++;
-
-        return cod;
+void Corsa::aggiungiFermata(Fermata* f, std::size_t numFermataPrecedente, int tPrec, int tSucc)
+{
+    //in testa
+    if (numFermataPrecedente == 0)
+    {
+        Orario partenzaTesta = passaggi.front().getOrarioPartenza();   //per ip se inserisco in testa sto 
+        //facendo si che dalla nuova testa si parta all'orario in cui si partiva dalla vecchia
+        //in tal caso, tPrec = 0
+        for (auto& p : passaggi)
+            p.trasla(tSucc);
+        passaggi.insert(passaggi.begin(), Passaggio(creaCodicePassaggio(), f, partenzaTesta, partenzaTesta));
+        return;
     }
 
-    Orario arrivo= passaggi[numFermataPrecedente].getOrarioArrivo().getMinuti()+intervalli.aOrario.getMinuti();
-    Orario partenza =arrivo;
+    // IN MEZZO o IN CODA: la precedente esiste sempre
+    const Passaggio& prec = passaggi[numFermataPrecedente - 1];
+    Orario arrivo = prec.getOrarioPartenza() + tPrec;
 
-    //in questo caso aggiungo alla fine quindi non devo traslare
-    if(numFermataPrecedente== passaggi.size()){
-        std::string& cod= creaCodicePassaggio();
-        passaggi.insert(passaggi.begin()+numFermataPrecedente+1,Passaggio(cod,F,arrivo,partenza));
-        numeroPassaggi++;
-        return cod;
+    //sto aggiungendo in mezzo
+    if (numFermataPrecedente < passaggi.size())
+    {
+        const Passaggio& succ = passaggi[numFermataPrecedente];
+        int durataTrattaPrecedente = succ.getOrarioArrivo() - prec.getOrarioPartenza();
+        int delta = tPrec + tSucc - durataTrattaPrecedente;  //per ip può essere <0 se risparmio tempo
+
+        for (std::size_t i = numFermataPrecedente; i < passaggi.size(); ++i)
+            passaggi[i].trasla(delta);
     }
-    //qui sono sempre dentro l'array e non posso sforare in memoria non allocata
-    
-
-    //questo è il tempo che ci mettevo per passare dalla fermata precedente a quella successiva rispetto a quella che sto inserendo
-    int durataTrattaPrecedente= passaggi[numFermataPrecedente+1].getOrarioArrivo() - passaggi[numFermataPrecedente].getOrarioPartenza();
-    
-    //questo indica di quanto devo shiftare ogni orario dentro il vettore POTREBBE ESSERE NEGATIVO MA VA BENE 
-    int delta = intervalli.aOrario.getMinuti() + intervalli.pOrario.getMinuti() - durataTrattaPrecedente;
-
-    for(std::size_t i=numFermataPrecedente+1;i<passaggi.size();i++){
-        passaggi[i].trasla(delta);
-    }
-
-    std::string& cod= creaCodicePassaggio();
-    passaggi.insert(passaggi.begin()+numFermataPrecedente+1,Passaggio(cod,F,arrivo,partenza));
-    numeroPassaggi++;
-    return cod;
+    //sennò, in coda inserisco e basta
+    passaggi.insert(passaggi.begin() + numFermataPrecedente, Passaggio(creaCodicePassaggio(), f, arrivo, arrivo));
 }
