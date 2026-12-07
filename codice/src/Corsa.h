@@ -21,7 +21,7 @@ private:
 	std::string codice;
 	Calendario* calendario;
 	std::vector <Passaggio> passaggi;
-
+	int numeroPassaggi;
 
 private:
 	void shiftaOrari(int posizione, Intervalli intervalli);
@@ -42,7 +42,7 @@ private:
 			prefisso += 'X';
 		
 		std::string codicePassaggio;
-		codicePassaggio = prefisso + std::to_string(passaggi.size());
+		codicePassaggio = prefisso + std::to_string(numeroPassaggi);
 		return codicePassaggio;
 	}
 
@@ -53,6 +53,7 @@ public:
 	void accetta(VisitatoreRete v);
 	const Orario& orarioPartenza() const;
 	const std::string& getCodice() const;
+	const std::string& aggiungiFermata(Fermata* F, orariPassaggi& intervalli);
 
 
 };

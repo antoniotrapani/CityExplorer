@@ -24,4 +24,5 @@ struct orariPassaggi
 	Orario pOrario; //partenza dalla fermata
 };
 
+
 #endif

@@ -23,7 +23,7 @@ private:
 	std::string nome;
 	TipoMezzo tipoMezzo;
 	std::vector<std::unique_ptr<PercorsoLinea>> percorsi;
-	
+
 
 
 public:

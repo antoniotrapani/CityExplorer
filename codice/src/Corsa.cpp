@@ -16,6 +16,7 @@ Corsa::Corsa(std::string codice, Calendario* calendario, std::vector<orariPassag
     {
         std::string cod = creaCodicePassaggio();
         passaggi.emplace_back(std::move(cod), fermate[i], orariFermate[i].aOrario, orariFermate[i].pOrario);
+        numeroPassaggi++;
     }
     Corsa::codice = std::move(codice);
 }
@@ -28,4 +29,8 @@ const Orario& Corsa::orarioPartenza() const
 const std::string& Corsa::getCodice() const
 {
     return codice;
+}
+
+const std::string& Corsa::aggiungiFermata(Fermata* F, orariPassaggi& intervalli) {
+
 }

@@ -7,7 +7,6 @@
 #include "Passaggio.h"
 
 
-
 Passaggio::Passaggio(std::string& codice, Fermata* f, Orario orarioArrivo, Orario orarioPartenza)
 {
     Passaggio::codice = codice;
