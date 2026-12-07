@@ -29,5 +29,6 @@ private:
 public:
 	const std::size_t& getNumeroFermate(const std::string& codPercorso) const;
 	const std::string& creaCorsa(const std::string& codicePercorso, const Calendario* calendario, const std::vector<orariPassaggi>& orariFermate);
+	void inserisciFermataAPercorso(const std::string& codicePercorso, Fermata * f,const int& numeroFermataPrecedente, int tPrec, int tSucc);
 };
 #endif

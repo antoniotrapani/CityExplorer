@@ -72,3 +72,29 @@ const std::size_t& ControllerRete::getNumeroFermate(const std::string& codLinea,
     }
     throw NonEsiste("La linea di codice"+ codLinea);
 }
+
+void ControllerRete::inserisciFermataAPercorso(const std::string& codLinea, const std::string& codPercorso, const std::string& codFermata,int& numeroFermataPrecedente, int tPrec,int tSucc){
+    //cerco la linea e chiamo inseriscFermataAPercorso
+    auto iteratore= linee.find(codLinea);
+
+    if(iteratore !=linee.end()){
+        Linea* L= iteratore->second.get();
+    
+        auto iteratoreFermate =fermate.find(codFermata);
+        if(iteratoreFermate != fermate.end()){
+            Fermata* F=iteratoreFermate->second.get();
+            L->inserisciFermataAPercorso(codPercorso,F,numeroFermataPrecedente,tPrec,tSucc);
+        }
+        else{
+            throw NonEsiste("La fermata con codice"+ codFermata);
+        }
+    }
+    else{
+        throw NonEsiste("La linea di codice"+ codLinea);
+    }
+    
+    
+
+    
+    
+}

@@ -42,7 +42,7 @@ const std::string& PercorsoLinea::getCodice() const{
     return codicePercorso;
 }
 
-const std::size_t& PercorsoLinea::getNumeroFermate() const
+const std::size_t PercorsoLinea::getNumeroFermate() const
 {
     return fermate.size();
 }

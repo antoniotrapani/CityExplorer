@@ -75,5 +75,6 @@ public:
 	TipoUtente getTipoUtente();
 	const std::size_t& getNumeroFermateLinea(const std::string& codLinea, const std::string& codPercorso) const ;
 
+	void aggiungiFermataAPercorso(const std::string& codLinea,const std::string& codPercorso,const std::string& codFermata, int& numeroFermataPrecedente,int tPrec, int tSucc);
 };
 #endif

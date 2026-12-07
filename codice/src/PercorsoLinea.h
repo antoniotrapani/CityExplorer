@@ -78,7 +78,7 @@ public:
 	const std::string& getNomeFermataInizio() const;
 	const std::string& getNomeFermataFine() const;
 	const std::string& getCodice() const;
-	const std::size_t& getNumeroFermate() const;
+	const std::size_t getNumeroFermate() const;
 	
 };
 #endif

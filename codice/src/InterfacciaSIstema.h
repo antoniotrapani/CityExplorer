@@ -36,6 +36,7 @@ public:
 	void stampaMenu();
 	void creaFermata();
 	void creaCorsa();
+	void inserisciFermataAPercorso();
 
 	//TODO: funzione per uscire dall'account; devi cambiare utente in un utente ospite
 };

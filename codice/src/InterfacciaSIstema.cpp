@@ -159,4 +159,69 @@ void InterfacciaSistema::creaCorsa()
 }
     
 
+void InterfacciaSistema::inserisciFermataAPercorso(){
+
+    if(!sistema.validaAmministratore())
+    {
+        cout<<"Permesso Negato! Metodo riservato ad un amministratore";
+        return;
+    }
+
+    
+
+
+
+    //TODO: stampa linee
+    std::string codLinea,codFermata,codPercorso;
+    int numeroFermataPrecedente,tPrec,tSucc ,scelta;
+
+    std::cout<<"inserisci il codice della linea"; 
+    std::getline(std::cin, codLinea);
+
+    std::cout<<"inserisci il codice del percorso dove vuoi aggiungere la fermata, dentro la linea"+codLinea; 
+    std::getline(std::cin, codPercorso);
+
+    std::cout<<"inserisci il codice della fermata da inserire nel percorso"+codPercorso; 
+    std::getline(std::cin, codFermata);
+
+    do{
+        std::cout<<"dimmi dove vuoi inserire la fermata:\n 1.in testa\n 2. in mezzo\n 3. alla fine";
+        std::cin>>scelta;
+
+        try{
+            switch (scelta)
+            {
+            case 1:
+                std::cout<<"inserisci il tempo necessario impiegato per passare dalla nuova fermata alla successiva";
+                std::cin>>tSucc;
+                numeroFermataPrecedente=0;
+                sistema.aggiungiFermataAPercorso(codLinea,codPercorso,codFermata,numeroFermataPrecedente,0,tSucc);
+                break;
+            case 2:
+                std::cout<<"inserisci la posizione della fermata precedente";
+                std::cin>>numeroFermataPrecedente;
+
+                std::cout<<"inserisci il tempo necessario per arrivare dalla fermata precedente alla nuova inserita";
+                std::cin>>tPrec;
+
+                std::cout<<"inserisci il tempo necessario impiegato per passare dalla nuova fermata alla successiva";
+                std::cin>>tSucc;
+                sistema.aggiungiFermataAPercorso(codLinea,codPercorso,codFermata,numeroFermataPrecedente,tPrec,tSucc);
+                break;
+            case 3:
+                std::cout<<"inserisci il tempo necessario per arrivare dalla fermata precedente alla nuova inserita";
+                std::cin>>tPrec;
+                numeroFermataPrecedente=sistema.getNumeroFermateLinea(codLinea,codPercorso);
+                sistema.aggiungiFermataAPercorso(codLinea,codPercorso,codFermata,numeroFermataPrecedente,tPrec,0);
+                break;
+            default:
+                break;
+            }
+        }catch(std::exception& e){
+            cout<<"ERRORE!"<< e.what()<<"\n";
+        }
+    }while(scelta >3||scelta <0);
+        
+}
+
     

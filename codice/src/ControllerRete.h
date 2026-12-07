@@ -62,5 +62,7 @@ public:
 	const std::string& creaCorsa(const std::string& codiceLinea, const std::string& codicePercorso, const std::string& codiceCalendario, const std::vector<orariPassaggi>&orariFermate);
 
 	const std::size_t& getNumeroFermate(const std::string& codLinea, const std::string& codPercorso) const;
+
+	void inserisciFermataAPercorso(const std::string& codLinea, const std::string& codPercorso, const std::string& codFermata,int& numeroFermataPrecedente, int tPrec,int tSucc);
 };
 #endif

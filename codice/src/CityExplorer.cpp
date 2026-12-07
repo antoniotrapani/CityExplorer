@@ -104,3 +104,13 @@ const std::size_t& CityExplorer::getNumeroFermateLinea(const std::string& codLin
 		throw e;
 	}
 }
+
+
+void CityExplorer::aggiungiFermataAPercorso(const std::string& codLinea,const std::string& codPercorso,const std::string& codFermata, int& numeroFermataPrecedente,int tPrec, int tSucc){
+	try{
+		rete.inserisciFermataAPercorso(codLinea,codPercorso,codFermata,numeroFermataPrecedente,tPrec,tSucc);
+	}catch(std::exception& e){
+		throw e;
+	}
+	
+}
