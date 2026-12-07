@@ -7,7 +7,7 @@
 #include <list>
 #include <iostream>
 #include <assert.h>
-#include <UtenteRegistrato.h>
+#include "UtenteRegistrato.h"
 #include "Eccezioni.h"
 
 

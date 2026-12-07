@@ -44,3 +44,18 @@ const std::size_t& Linea::getNumeroFermate(const std::string& codicePercorso) co
     //qui fuori vuol dire che non ho trovato il percorso
     throw NonEsiste("\nIl percorso"+codicePercorso+"non appartiene alla linea"+codice);
  }
+
+void Linea::accetta(VisitatoreRete& v) const
+{
+    if (v.visita(*this))
+        for (const auto& p : percorsi)
+            p->accetta(v);
+}
+
+const std::string& Linea::getCodice() const{
+    return codice;
+}
+
+const TipoMezzo& Linea::getTipoMezzo() const{
+    return tipoMezzo;
+}

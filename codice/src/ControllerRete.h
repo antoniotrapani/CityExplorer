@@ -17,7 +17,6 @@
 #include "Luogo.h"
 #include "PercorsoLinea.h"
 #include "Posizione.h"
-#include "Array.h"
 #include "Orario.h"
 #include "VisitatoreRete.h"
 
@@ -52,7 +51,9 @@ private:
 		return codice;
 	}
 	//TODO: da definire
-	void invalidaGrafo(){};
+	void invalidaGrafo(){
+
+	};
 
 public:
 

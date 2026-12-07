@@ -7,17 +7,13 @@
 #include "GrafoRete.h"
 
 
-
-vector<FermataArricchita> GrafoRete::calcolaFermateVicine(Posizione p, int distanzaMax)
+GrafoRete::GrafoRete(std::unordered_map<std::string, std::size_t> indiciFermate, std::vector<infoFermata> fermate, std::vector<infoCorsa> corse, std::vector<ConnessioneMezzo> conMezzi, double distanzaMaxPiedi)
 {
-	//dalla posizione vedo tutte le fermate dentro il raggio di distanzaMax e le restituisco in un vettore
-	vector<FermataArricchita> fermate;
-	
-	
-
-	return fermate;
-}
-
-void GrafoRete::invalida()
-{
+	GrafoRete::corse = corse;
+	GrafoRete::indiciFermate = indiciFermate;
+	GrafoRete::fermate = fermate;
+	GrafoRete::conMezzi = conMezzi;
+	GrafoRete::conPiedi = conPiedi;
+	ordinaConnessioniMezzi();
+	calcolaConnessioniPiedi(distanzaMaxPiedi);
 }

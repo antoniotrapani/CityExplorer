@@ -7,7 +7,6 @@
 #include <iostream>
 #include <assert.h>
 
-#include "ostringstream.h"
 #include "Linea.h"
 
 

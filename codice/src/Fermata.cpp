@@ -7,6 +7,7 @@
 #include "Fermata.h"
 
 
+
 Fermata::Fermata(const std::string& codice,const  std::string& nome,const Posizione & posizione)
 {
 	Fermata::codice= codice;
@@ -14,17 +15,22 @@ Fermata::Fermata(const std::string& codice,const  std::string& nome,const Posizi
 	Fermata::posizione=posizione;
 }
 
-std::string Fermata::getCodice()
+const std::string Fermata::getCodice() const
 {
 	return codice;
 }
 
-std::string Fermata::getNome()
+const std::string Fermata::getNome() const
 {
 	return nomeFermata;
 }
 
-Posizione Fermata::getPosizione()
+const Posizione Fermata::getPosizione() const
 {
 	return posizione;
+}
+
+void Fermata::accetta(VisitatoreRete& v) const
+{
+	v.visita(*this);
 }

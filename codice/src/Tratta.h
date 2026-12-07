@@ -9,15 +9,14 @@
 
 #include "Orario.h"
 #include "Posizione.h"
-#include "Proprieta.h"
 
 class Tratta
 {
 
 public:
-	virtual List<Posizione> geometria();
+	//virtual List<Posizione> geometria();
 
-	virtual List<Proprieta> proprieta();
+	//	virtual List<Proprieta> proprieta();
 
 	virtual const Orario& getOrarioInizio() const;
 

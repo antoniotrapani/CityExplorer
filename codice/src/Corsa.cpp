@@ -61,3 +61,13 @@ void Corsa::aggiungiFermata(Fermata* f, std::size_t numFermataPrecedente, int tP
     //sennò, in coda inserisco e basta
     passaggi.insert(passaggi.begin() + numFermataPrecedente, Passaggio(creaCodicePassaggio(), f, arrivo, arrivo));
 }
+
+void Corsa::accetta(VisitatoreRete& v) const
+{
+    v.visita(*this);
+}
+
+const std::vector<Passaggio>& Corsa::getPassaggi() const
+{
+    return passaggi;
+}

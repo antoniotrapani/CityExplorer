@@ -8,10 +8,8 @@
 #include <assert.h>
 
 #include "TipoMezzo.h"
-#include "Array.h"
 #include "PercorsoLinea.h"
 #include "Fermata.h"
-#include "Intervalli.h"
 #include "Calendario.h"
 #include "Orario.h"
 #include "VisitatoreRete.h"
@@ -27,8 +25,11 @@ private:
 
 
 public:
+	void accetta(VisitatoreRete& v) const;
 	const std::size_t& getNumeroFermate(const std::string& codPercorso) const;
 	const std::string& creaCorsa(const std::string& codicePercorso, const Calendario* calendario, const std::vector<orariPassaggi>& orariFermate);
 	void inserisciFermataAPercorso(const std::string& codicePercorso, Fermata * f,const int& numeroFermataPrecedente, int tPrec, int tSucc);
+	const std::string& getCodice()const;
+	const TipoMezzo& getTipoMezzo() const;
 };
 #endif

@@ -7,7 +7,6 @@
 #include <iostream>
 #include <assert.h>
 
-#include "Array.h"
 #include "LettoreFileGTFS.h"
 #include "ControllerRete.h"
 

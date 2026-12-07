@@ -25,6 +25,10 @@ const Orario& Passaggio::getOrarioPartenza() const
 }
 
 void Passaggio::trasla(const int & intervallo){
-    orarioArrivo+=intervallo;
-    orarioPartenza+=intervallo;
+    orarioArrivo= orarioArrivo + intervallo;
+    orarioPartenza= orarioPartenza + intervallo;
+}
+
+const Fermata* Passaggio::getFermata() const{
+    return fermata;
 }

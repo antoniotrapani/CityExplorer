@@ -14,6 +14,7 @@ private:
 	int minutiDaMezzanotte;
 
 public:
+	Orario() = default;
 	Orario(int min);
 	int getMinuti()const{return minutiDaMezzanotte;};
 	int operator-(const Orario& altro)const;

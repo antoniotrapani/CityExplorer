@@ -52,4 +52,10 @@ class OrariNonValidi: public eccezioneSistema
         explicit OrariNonValidi(): eccezioneSistema("Tempi di percorrenza non validi"){};
 };
 
+class ErroreLogico: public eccezioneSistema
+{
+    public:
+        explicit ErroreLogico(const std::string& msg):eccezioneSistema("Errore logico:"+msg){};
+};
+
 #endif

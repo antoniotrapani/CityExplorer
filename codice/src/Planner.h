@@ -6,28 +6,31 @@
 #include <list>
 #include <iostream>
 #include <assert.h>
+#include <memory>
 
 #include "Fermata.h"
-#include "Stack.h"
 #include "Posizione.h"
 #include "Orario.h"
 #include "CriterioOttimizzazione.h"
+#include "GrafoRete.h"
+#include "ControllerRete.h"
 
 class  Planner
 {
 private:
-	GrafoRete grafo;
+	std::shared_ptr<GrafoRete> grafo;
+	bool flagGrafo;
+	ControllerRete& rete;
 
 
 private:
-	void scansionaConnessioni(List<Fermata> origini, List<Fermata> destinazioni);
-
-	Stack<Tratta> ricostruisciPercorso();
+	
 
 public:
-	std::vector<std::unique_ptr<Tratta>> creaTratte(const Posizione & partenza,const Posizione & arrivo,const  Orario & orarioPartenza,const CriterioOttimizzazione&  criterio,const  int distanzaMaxPiedi);
-
+	//chiamato da observer
 	void invalidaGrafo();
+	
+	const GrafoRete& ricostruisciGrafo();
 
 };
 #endif

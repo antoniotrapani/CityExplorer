@@ -10,8 +10,7 @@
 #include "Orario.h"
 #include "Posizione.h"
 #include "Tratta.h"
-#include "List.h"
-#include "Proprieta.h"
+
 
 
 class TrattaAPiedi: public Tratta

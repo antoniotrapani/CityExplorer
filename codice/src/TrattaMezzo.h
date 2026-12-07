@@ -9,9 +9,8 @@
 
 #include "Corsa.h"
 #include "Fermata.h"
-#include "List.h"
 #include "Posizione.h"
-#include "Proprieta.h"
+#include "Tratta.h"
 
 class TrattaMezzo: public Tratta
 {

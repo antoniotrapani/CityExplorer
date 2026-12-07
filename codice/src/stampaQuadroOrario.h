@@ -7,10 +7,7 @@
 #include <iostream>
 #include <assert.h>
 
-#include "Array.h"
-#include "Tabella.h"
-#include "Colonna.h"
-#include "Linea.h"
+
 #include "PercorsoLinea.h"
 #include "Corsa.h"
 #include "Passaggio.h"

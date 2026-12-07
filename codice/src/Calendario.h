@@ -7,7 +7,6 @@
 #include <iostream>
 #include <assert.h>
 
-#include "Date.h"
 
 class Calendario
 {
@@ -16,13 +15,13 @@ private:
 
 	bool giorniSettimana[7];
 
-	Date dataInizio;
+	//Date dataInizio;
 
-	Date dataFine;
+	//Date dataFine;
 
 
 public:
-	void attivoIl(Date d);
+	//void attivoIl(Date d);
 
 };
 #endif

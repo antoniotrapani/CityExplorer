@@ -7,10 +7,8 @@
 #include <iostream>
 #include <assert.h>
 #include<memory>
-#include "Array.h"
 #include "Fermata.h"
 #include "Corsa.h"
-#include "Intervalli.h"
 #include "Calendario.h"
 #include "Orario.h"
 #include "VisitatoreRete.h"
@@ -79,6 +77,7 @@ public:
 	const std::string& getNomeFermataFine() const;
 	const std::string& getCodice() const;
 	const std::size_t getNumeroFermate() const;
+	void accetta(VisitatoreRete& v) const;
 	
 };
 #endif

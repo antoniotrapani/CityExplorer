@@ -84,6 +84,7 @@ void ControllerRete::inserisciFermataAPercorso(const std::string& codLinea, cons
         if(iteratoreFermate != fermate.end()){
             Fermata* F=iteratoreFermate->second.get();
             L->inserisciFermataAPercorso(codPercorso,F,numeroFermataPrecedente,tPrec,tSucc);
+            invalidaGrafo(); //forza il refresh del grafo
         }
         else{
             throw NonEsiste("La fermata con codice"+ codFermata);

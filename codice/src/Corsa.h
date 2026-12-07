@@ -8,13 +8,17 @@
 #include <assert.h>
 
 #include "Calendario.h"
-#include "Array.h"
 #include "Passaggio.h"
-#include "Intervalli.h"
 #include "Orario.h"
 #include "Fermata.h"
 #include "VisitatoreRete.h"
 
+struct infoCorsa{
+	std::string codiceCorsa;
+	std::string codiceLinea;
+	std::string direzione;
+	TipoMezzo tipoMezzo;
+};
 class Corsa
 {
 private:
@@ -50,10 +54,10 @@ public:
 	//sto passando i vettori per riferimento, sono sola lettura per le corse, non unique ptr ovviamente perché non li possiede
 
 	Corsa(std::string codice, Calendario* calendario, std::vector<orariPassaggi>& orariFermate, std::vector<Fermata*>& fermate);
-	void accetta(VisitatoreRete v);
+	void accetta(VisitatoreRete& v) const;
 	const Orario& orarioPartenza() const;
 	const std::string& getCodice() const;
-
+	const std::vector<Passaggio>& getPassaggi() const;
 	//se inserisco in testa passo 0 come numFermataPrecedente
 	void aggiungiFermata(Fermata* f, std::size_t numFermataPrecedente, int tPrec, int tSucc);
 

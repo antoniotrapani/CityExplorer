@@ -12,9 +12,6 @@
 #include "Fermata.h"
 #include "Linea.h"
 #include "Calendario.h"
-#include "InfoCorsa.h"
-#include "Array.h"
-#include "RigaPassaggio.h"
 
 class Contesto
 {

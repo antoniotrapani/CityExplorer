@@ -8,10 +8,8 @@
 #include <assert.h>
 
 #include "Orario.h"
-#include "Array.h"
 #include "Tratta.h"
 #include "RichiestaViaggio.h"
-#include "Stack.h"
 
 using namespace std;
 

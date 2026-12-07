@@ -72,3 +72,10 @@ void PercorsoLinea::inserisciFermata(Fermata* f, std::size_t numeroFermataPreced
     for (auto& c : corse)
         c->aggiungiFermata(f, numeroFermataPrecedente, tPrec, tSucc);
 }
+
+void PercorsoLinea::accetta(VisitatoreRete& v) const
+{
+    if (v.visita(*this))
+        for (const auto& c : corse)
+            c->accetta(v);
+}
