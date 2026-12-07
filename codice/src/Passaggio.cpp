@@ -7,7 +7,7 @@
 #include "Passaggio.h"
 
 
-Passaggio::Passaggio(std::string& codice, Fermata* f, Orario orarioArrivo, Orario orarioPartenza)
+Passaggio::Passaggio(const std::string& codice,Fermata* f,const Orario orarioArrivo,const Orario orarioPartenza)
 {
     Passaggio::codice = codice;
     Passaggio::fermata = f;
@@ -18,4 +18,13 @@ Passaggio::Passaggio(std::string& codice, Fermata* f, Orario orarioArrivo, Orari
 const Orario& Passaggio::getOrarioArrivo() const
 {
     return orarioArrivo;
+}
+const Orario& Passaggio::getOrarioPartenza() const
+{
+    return orarioPartenza;
+}
+
+void Passaggio::trasla(const int & intervallo){
+    orarioArrivo+=intervallo;
+    orarioPartenza+=intervallo;
 }

@@ -73,11 +73,12 @@ private:
 public:
 	PercorsoLinea(std::string codicePercorso, std::vector<Fermata*> fermate);
 	void getFermate();
-	void inserisciFermata(Fermata f, int numeroFermataPrecedente, Intervalli intervalli);
+	const std::string & inserisciFermata(Fermata* f,const int& numeroFermataPrecedente,const orariPassaggi& intervalli);
 	const std::string& creaCorsa(const Calendario* calendario, const std::vector<orariPassaggi>& orariFermate);
 	const std::string& getNomeFermataInizio() const;
 	const std::string& getNomeFermataFine() const;
 	const std::string& getCodice() const;
 	const std::size_t& getNumeroFermate() const;
+	
 };
 #endif

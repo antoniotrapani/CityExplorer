@@ -7,6 +7,7 @@
 #include <iostream>
 #include <assert.h>
 
+// i minuti da mezzanotte possono sforare le 24 ore e anche essere negative, il problema è soltanto della visualizzazione
 class Orario
 {
 private:

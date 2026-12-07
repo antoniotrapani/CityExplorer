@@ -40,4 +40,10 @@ class PermessoNegato: public eccezioneSistema
         explicit PermessoNegato(): eccezioneSistema("Questa operazione è riservata ad account amministratore"){};
 };
 
+class PosizioneNonValida: public eccezioneSistema
+{
+    public:
+        explicit PosizioneNonValida(): eccezioneSistema("\n Posizione non valida"){};
+};
+
 #endif

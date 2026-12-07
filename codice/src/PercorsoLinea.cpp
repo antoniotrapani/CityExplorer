@@ -46,3 +46,29 @@ const std::size_t& PercorsoLinea::getNumeroFermate() const
 {
     return fermate.size();
 }
+
+
+const std::string & PercorsoLinea::inserisciFermata(Fermata* f,const int& numeroFermataPrecedente,const orariPassaggi& intervalli){
+    
+    //prima vedo se la fermata è già presente nel percorso //una fermata non può comparire due volte nello stesso percorso
+    for(std::size_t i=0;i<fermate.size();i++){
+        if(f->getCodice()==fermate[i]->getCodice()){
+            throw ElementoGiaPresente("Errore: il percorso linea "+ codicePercorso +"contiene già la fermata",f->getCodice());
+        }
+    }
+
+    //controllo se il numeroFermataPrecedente non sia maggiore di size di fermate
+    if(numeroFermataPrecedente >= fermate.size()){
+        throw PosizioneNonValida();
+    }
+
+    //inserisco la fermata in ordine 
+
+    //se la devo inserire in testa potrei avere problemi sul vettore delle corse riguardo l'ordinamento
+    if(numeroFermataPrecedente==0){
+        fermate.insert(fermate.begin()+numeroFermataPrecedente,f);
+    }
+    else{
+        fermate.insert(fermate.begin()+numeroFermataPrecedente+1,f);
+    }
+}

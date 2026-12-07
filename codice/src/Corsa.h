@@ -24,7 +24,7 @@ private:
 	int numeroPassaggi;
 
 private:
-	void shiftaOrari(int posizione, Intervalli intervalli);
+	void shiftaOrari(int posizione, orariPassaggi intervalli);
 	std::string creaCodicePassaggio()
 	{
 		std::string prefisso;
@@ -53,7 +53,9 @@ public:
 	void accetta(VisitatoreRete v);
 	const Orario& orarioPartenza() const;
 	const std::string& getCodice() const;
-	const std::string& aggiungiFermata(Fermata* F, orariPassaggi& intervalli);
+
+	//se inserisco in testa passo 0 come numFermataPrecedente
+	const std::string& aggiungiFermata(Fermata* F, const orariPassaggi& intervalli, const int& numFermataPrecedente);
 
 
 };
