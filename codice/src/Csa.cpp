@@ -10,12 +10,12 @@ CSA::CSA(const GrafoRete& grafo) : grafo(grafo)
 void CSA::inizializza(Posizione& partenza, Posizione& arrivoRichiesta, int t0, double distanzaMax)
 {
     //numero di fermate totali
-    std::size_t n = grafo.numeroFermate();
+    std::size_t n = grafo.getNumeroFermate();
     arrivo.assign(n, INFINITO); //per tutte le fermate, tempo di arrivo minore inizzializzaot a infinito
     arrivoMezzo.assign(n, INFINITO);
     daDove.assign(n, Provenienza{}); //tutte vuote 
     daDoveMezzo.assign(n, Provenienza{});
-    salita.assign(grafo.numeroCorse(), NESSUNA); //per ogni corsa ci metto che non sono salito da nessuna fermata
+    salita.assign(grafo.getNumeroCorse(), NESSUNA); //per ogni corsa ci metto che non sono salito da nessuna fermata
     minutiAllaMeta.assign(n, INFINITO); //stesso di prima
     metriAllaMeta.assign(n, 0.0); //stesso di prima
 
@@ -48,7 +48,7 @@ void CSA::inizializza(Posizione& partenza, Posizione& arrivoRichiesta, int t0, d
 //Algoritmo di ricerca; la regola che abbiamo deciso è che ogni tratto a piedi è lungo al massimo distanzaMaxPiedi e due tratti a piedi non sono mai consecutivi.
 //I collegamenti a piedi e l'ultimo tratto verso la meta partono solo da una fermata in cui si è SCESI da un mezzo (arrivoMezzo),
 //per SALIRE su un mezzo basta essere in fermata in qualunque modo.
-std::vector<PassoItinerario> CSA::cerca(Posizione& partenza, Posizione& arrivoRichiesta, Orario orarioPartenza, double distanzaMaxPiedi, Data dataViaggio)
+std::vector<PassoItinerario> CSA::cerca( Posizione& partenza, Posizione& arrivoRichiesta, Orario orarioPartenza, double distanzaMaxPiedi, Data dataViaggio)
 {
     int t0 = orarioPartenza.getMinuti(); //inizio segnandomi l'orario da cui parto e inizializzando i vettori
     inizializza(partenza, arrivoRichiesta, t0, distanzaMaxPiedi);
@@ -67,7 +67,7 @@ std::vector<PassoItinerario> CSA::cerca(Posizione& partenza, Posizione& arrivoRi
     }
     const std::vector<ConnessioneMezzo>& conn = grafo.getConnessioniMezzi(); 
     
-                                  
+
     //per prima cosa prendo la PRIMA connessione che parte DOPO t0, siccome sono ordinate non mi serve nemmno
     //cercare un minimo, mi basta prendere la prima dopo o allo stesso t0
     //TODO: QUESTA COSA LA POTREMMO ANCHE FARE CON UNA BINARY SEARCH DATO CHE è ORDINATA
@@ -84,6 +84,7 @@ std::vector<PassoItinerario> CSA::cerca(Posizione& partenza, Posizione& arrivoRi
             }
     }
 
+    //qui parto da indiceConn perché le connessioni dopo hanno tempo di arrivo minore e quindi non le posso prendere
     for (std::size_t i = indiceConn; i < conn.size(); ++i)
     {
         const ConnessioneMezzo& c = conn[i];
@@ -91,64 +92,82 @@ std::vector<PassoItinerario> CSA::cerca(Posizione& partenza, Posizione& arrivoRi
         if (c.oOrigine.getMinuti() >= migliore)
             break; //cioè, se già siamo peggio di migliore, skippo da qua in poi, non controllo
 
-        // (qui andrà il controllo del calendario: se la corsa non circola, continue)
+        //controllo che la connessione della corsa sia valida quel giorno, altrimenti passo ad analizzare la connessione successiva
         const infoCorsa& ic = grafo.getCorsa(c.indiceCorsa);
         if(!ic.Calendario.verificaAttivoData(dataViaggio))
             continue;
 
+
+        // se aBordo è falsa non sono salito su nessun mezzo per ora
         bool aBordo = (salita[c.indiceCorsa] != NESSUNA);
-        bool inFermata = (arrivo[c.indiceFermataOrigine] <= c.partenza.getMinuti());
 
+        // se inFermata è falsa allora non è possibile arrivare alla fermata prima che la corsa parta
+        bool inFermata = (arrivo[c.indiceFermataOrigine] <= c.oOrigine.getMinuti());
+
+        //non sono salito da nessuna parte e non ci arrivo in tempo quindi non posso prendere la connessione e passo ad analizzare la prossima
         if (!aBordo && !inFermata)
-            continue;                                   // connessione non raggiungibile
+            continue;                                  
 
+        //se posso salire su una corsa allora lo faccio
         if (!aBordo)
-            salita[c.indiceCorsa] = i;                  // si sale sulla corsa qui
+            salita[c.indiceCorsa] = i;                  
 
-        std::size_t a = c.indiceFermataDestinazione;
-        int ta = c.arrivo.getMinuti();
+        //indice della fermata di arrivo della connessione
+        std::size_t arrivoConnessione = c.indiceFermataDestinazione;
 
-        if (ta >= arrivoMezzo[a])
-            continue;                                   // scendere qui non migliora niente
+        //tempoArrivo è il tempo che ci mette il passaggio che prendo ad arrivare 
+        //alla fermata destinazione della connessione, e non dell'arrivo totale
+        int tempoArrivo = c.oDestinazione.getMinuti();
 
-        // scendere qui è il modo migliore trovato finora per scendere in a
+        // scendere qui migliora? arrivo mezzo è il tempo migliore per arrivare
+        //se ci metto più tempo allora passo oltre
+        if (tempoArrivo >= arrivoMezzo[arrivoConnessione])
+            continue;                                   
+
+
+        // scendere qui è il modo migliore trovato finora per scendere in arrivoConnessione (la fermata di arrivo della connessione c)
         Provenienza discesa;
         discesa.tipo = Provenienza::Tipo::MEZZO;
         discesa.connSalita = salita[c.indiceCorsa];
         discesa.connDiscesa = i;
 
-        arrivoMezzo[a] = ta;
-        daDoveMezzo[a] = discesa;
+        arrivoMezzo[arrivoConnessione] = tempoArrivo;
+        daDoveMezzo[arrivoConnessione] = discesa;
 
-        if (ta < arrivo[a])
+        //vedo se miglioro rispetto anche ad andare a piedi
+        if (tempoArrivo < arrivo[arrivoConnessione])
         {
-            arrivo[a] = ta;
-            daDove[a] = discesa;
+            arrivo[arrivoConnessione] = tempoArrivo;
+            daDove[arrivoConnessione] = discesa;
         }
 
         // da a si può raggiungere la meta a piedi?
-        if (minutiAllaMeta[a] != INFINITO && ta + minutiAllaMeta[a] < migliore)
+        if (minutiAllaMeta[arrivoConnessione] != INFINITO && tempoArrivo + minutiAllaMeta[arrivoConnessione] < migliore)
         {
-            migliore = ta + minutiAllaMeta[a];
-            fermataFinale = a;
+            migliore = tempoArrivo + minutiAllaMeta[arrivoConnessione];
+            fermataFinale = arrivoConnessione;
             soloPiedi = false;
         }
 
+        //questo ciclo serve per aggiornare la struttura dati
         // da a si può proseguire a piedi verso le fermate vicine
-        for (const ConnessionePiedi& p : grafo.getConnessioniPiedi(a))
+        for (const ConnessionePiedi& p : grafo.getConnessioniPiedi(arrivoConnessione))
         {
-            if (p.metri > distanzaMaxPiedi)
-                break;                                  // righe ordinate per distanza
+            // se ci metto di più break dato che le connessioni sono ordinate 
+            if (p.distanzaPiedi > distanzaMaxPiedi)
+                break;                                  
 
-            std::size_t v = p.indiceFermataDestinazione;
-            int tv = ta + p.minuti;
-            if (tv < arrivo[v])
+            std::size_t vicino = p.indiceFermataDestinazione;
+            int tempoVicino = tempoArrivo + p.minutiConnessione;
+
+            //se il tempo che ci metto per arrivare a piedi da dove sono ora per arrivare al vicino è migliore del meglio trovato finora lo segno
+            if (tempoVicino < arrivo[vicino])
             {
-                arrivo[v] = tv;
-                daDove[v].tipo = Provenienza::Tipo::PIEDI;
-                daDove[v].fermataDa = a;
-                daDove[v].partenza = ta;
-                daDove[v].metri = p.metri;
+                arrivo[vicino] = tempoVicino;
+                daDove[vicino].tipo = Provenienza::Tipo::PIEDI;
+                daDove[vicino].fermataDa = arrivoConnessione;
+                daDove[vicino].partenza = tempoArrivo;
+                daDove[vicino].metri = p.minutiConnessione;
             }
         }
     }
@@ -171,13 +190,22 @@ std::vector<PassoItinerario> CSA::cerca(Posizione& partenza, Posizione& arrivoRi
     std::vector<PassoItinerario> passi = ricostruisci(fermataFinale, t0);
 
     // ultimo tratto: dalla fermata in cui si scende fino alla meta, a piedi
-    PassoItinerario ultimo;
-    ultimo.tipo = PassoItinerario::Tipo::PIEDI;
-    ultimo.fermataDa = fermataFinale;
-    ultimo.partenza = Orario(arrivoMezzo[fermataFinale]);
-    ultimo.arrivo = Orario(migliore);
-    ultimo.metri = metriAllaMeta[fermataFinale];
-    passi.push_back(ultimo);
+
+    
+
+    //se la destinazione non è una fermata aggiungo l'ultima tratta a piedi altrimenti non lo faccio
+
+    const double sogliaMetri=1.0;
+    if(metriAllaMeta[fermataFinale]>=sogliaMetri){
+        PassoItinerario ultimo;
+        ultimo.tipo = PassoItinerario::Tipo::PIEDI;
+        ultimo.fermataDa = fermataFinale;
+        ultimo.partenza = Orario(arrivoMezzo[fermataFinale]);
+        ultimo.arrivo = Orario(migliore);
+        ultimo.metri = metriAllaMeta[fermataFinale];
+        passi.push_back(ultimo);
+    }
+    
 
     return passi;
 }
@@ -191,23 +219,32 @@ std::vector<PassoItinerario> CSA::cerca(Posizione& partenza, Posizione& arrivoRi
 // - dopo un tratto a PIEDI si guarda da quale mezzo si era scesi nella
 //   fermata da cui si è partiti a piedi (daDoveMezzo).
 // ---------------------------------------------------------------------------
-std::vector<PassoItinerario> RicercaCSA::ricostruisci(std::size_t fermataFinale, int t0) const
+std::vector<PassoItinerario> CSA::ricostruisci(std::size_t fermataFinale, int t0) const
 {
     const std::vector<ConnessioneMezzo>& conn = grafo.getConnessioniMezzi();
     std::vector<PassoItinerario> passi;
 
     std::size_t corrente = fermataFinale;
-    bool scesoDaMezzo = true;   // true → usa daDoveMezzo, false → usa daDove
+    // se siamo scesi da un mezzo mi devo ricordare quale mezzo ho usato 
+    bool scesoDaMezzo = true;   
     bool finito = false;
 
     while (!finito)
     {
+    
         const Provenienza& p = scesoDaMezzo ? daDoveMezzo[corrente] : daDove[corrente];
+
         PassoItinerario passo;
 
         switch (p.tipo)
         {
+        // caso se parto dalla posizione iniziale, dato che analizzo a ritroso questo è il caso finale e quindi dopo ho finito
         case Provenienza::Tipo::DA_PARTENZA:
+            // se la posizione iniziale è una fermata non creo il collegamento a piedi per arrivarci
+            if(p.metri<1.0){
+                finito=true;
+                break;
+            }
             // primo tratto: dal punto di partenza a questa fermata
             passo.tipo = PassoItinerario::Tipo::PIEDI;
             passo.fermataA = corrente;
@@ -215,20 +252,22 @@ std::vector<PassoItinerario> RicercaCSA::ricostruisci(std::size_t fermataFinale,
             passo.arrivo = Orario(arrivo[corrente]);
             passo.metri = p.metri;
             finito = true;
+            passi.push_back(passo);
             break;
 
         case Provenienza::Tipo::MEZZO:
         {
-            const ConnessioneMezzo& su = conn[p.connSalita];
-            const ConnessioneMezzo& giu = conn[p.connDiscesa];
+            const ConnessioneMezzo& fermataIniziale = conn[p.connSalita];
+            const ConnessioneMezzo& fermataFinale = conn[p.connDiscesa];
             passo.tipo = PassoItinerario::Tipo::MEZZO;
-            passo.fermataDa = su.indiceFermataOrigine;
-            passo.fermataA = giu.indiceFermataDestinazione;
-            passo.partenza = su.partenza;
-            passo.arrivo = giu.arrivo;
-            passo.corsa = su.indiceCorsa;
-            corrente = su.indiceFermataOrigine;   // si continua da dove si è saliti
+            passo.fermataDa = fermataIniziale.indiceFermataOrigine;
+            passo.fermataA = fermataFinale.indiceFermataDestinazione;
+            passo.partenza = fermataIniziale.oOrigine;
+            passo.arrivo = fermataFinale.oDestinazione;
+            passo.corsa = fermataIniziale.indiceCorsa;
+            corrente = fermataIniziale.indiceFermataOrigine;   // si continua da dove si è saliti
             scesoDaMezzo = false;                 // ci si poteva essere arrivati in qualunque modo
+            passi.push_back(passo);
             break;
         }
 
@@ -241,15 +280,16 @@ std::vector<PassoItinerario> RicercaCSA::ricostruisci(std::size_t fermataFinale,
             passo.metri = p.metri;
             corrente = p.fermataDa;
             scesoDaMezzo = true;                  // a piedi si parte solo dopo essere scesi
+            passi.push_back(passo);
             break;
 
         case Provenienza::Tipo::NESSUNA:
-            throw std::logic_error("RicercaCSA: catena di provenienza interrotta");
+            throw ErroreLogico("CSA: ho un passo con provenienza nessuna");
         }
 
-        passi.push_back(passo);
     }
 
-    std::reverse(passi.begin(), passi.end());   // erano dalla fine all'inizio
+    //l'ho esplorato al contrario quindi inverto l'ordine
+    std::reverse(passi.begin(), passi.end());   
     return passi;
 }

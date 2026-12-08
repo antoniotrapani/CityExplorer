@@ -42,11 +42,13 @@ class CSA
 public:
     explicit CSA(const GrafoRete& grafo);
     //funzione che ritorna tutti i passoitinerario di cui è composto un itinerario, poi li convertiamo in tratte
-    std::vector<PassoItinerario> cerca(Posizione& partenza, Posizione& arrivo, Orario orarioPartenza, double distanzaMaxPiedi);
-
-private:
+    std::vector<PassoItinerario> cerca(Posizione& partenza, Posizione& arrivoRichiesta, Orario orarioPartenza, double distanzaMaxPiedi, Data dataViaggio);
     static constexpr int INFINITO = std::numeric_limits<int>::max() / 2;
     static constexpr std::size_t NESSUNA = PassoItinerario::NESSUNA;
+
+private:
+    
+    
 
     const GrafoRete& grafo;
 

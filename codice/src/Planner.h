@@ -14,6 +14,11 @@
 #include "CriterioOttimizzazione.h"
 #include "GrafoRete.h"
 #include "ControllerRete.h"
+#include"Itinerario.h"
+#include"RichiestaViaggio.h"
+#include"Csa.h"
+#include"TrattaAPiedi.h"
+#include"TrattaMezzo.h"
 
 class  Planner : public OsservatoreRete
 {
@@ -26,17 +31,47 @@ private:
 		
 	if(!flagGrafo)
 	{
-		rete.costruisciGrafo();
+		grafo= rete.costruisciGrafo();
 		flagGrafo = true;
 	}
 	return *grafo;
 	}
 	
+	std::vector<std::unique_ptr<Tratta>> creaTratteItinerario(std::vector<PassoItinerario> passi,Posizione inizioRichiesta,Posizione fineRichiesta){
+		std::vector<std::unique_ptr<Tratta>> tratte;
+		for(auto& p:passi){
+			if(p.tipo==PassoItinerario::Tipo::PIEDI){
+				Posizione p1;
+				Posizione p2;
+
+				//non sono sono andato da nessuna parte
+				if(p.fermataA==CSA::NESSUNA){
+					p2=fineRichiesta;
+				}
+				else {
+					p2= grafo->getFermata(p.fermataA).pos;
+				}
+				if(p.fermataDa==CSA::NESSUNA){
+					p1=inizioRichiesta;
+				}
+				else{
+					p1= grafo->getFermata(p.fermataDa).pos;
+				}
+
+				tratte.push_back(std::make_unique<TrattaAPiedi>(p.partenza,p.arrivo,p1,p2,p.metri));
+			}
+			else if(p.tipo==PassoItinerario::Tipo::MEZZO){
+				infoCorsa c= grafo->getCorsa(p.corsa);
+				tratte.push_back(std::make_unique<TrattaMezzo>(p.partenza,p.arrivo,c,grafo->getFermata(p.fermataDa),grafo->getFermata(p.fermataA)));
+			}
+		}
+		return std::move(tratte);
+	}
 public:
 	Planner(ControllerRete& rete);
 	//chiamato da observer
-	void invalidaGrafo();
 	void reteModificata() override;
+	const std::vector<std::unique_ptr<Tratta>> pianificaItinerario(const RichiestaViaggio & R);
 
 };
 #endif

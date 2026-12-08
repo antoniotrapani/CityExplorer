@@ -11,7 +11,7 @@
 #include "Tratta.h"
 #include "RichiestaViaggio.h"
 
-using namespace std;
+
 
 class Itinerario
 {
@@ -26,11 +26,11 @@ private:
 
 	int distanzaPiedi;
 
-	Array<Tratta> tratte;
+	std::vector<std::unique_ptr<Tratta>> tratte;
 
 
 public:
-	Itinerario(/*RichiestaViaggio richiesta,*/ vector<unique_ptr<Tratta>> tratte);
+	Itinerario(Orario orarioPartenza,Orario orarioArrivo, int durata, int numeroCambi, int distanzaPiedi, std::vector<std::unique_ptr<Tratta>> tratte);
 
 	Array<Tratta> getTratte();
 

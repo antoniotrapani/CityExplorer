@@ -58,4 +58,13 @@ class ErroreLogico: public eccezioneSistema
         explicit ErroreLogico(const std::string& msg):eccezioneSistema("Errore logico:"+msg){};
 };
 
+class DatiNonValidi : public eccezioneSistema{
+    public:
+        explicit DatiNonValidi( const std::string& msg):eccezioneSistema("Errore nei dati in input riguardo"+msg){};
+};
+
+class NessunPercorsoTrovato: public eccezioneSistema{
+    public:
+        explicit NessunPercorsoTrovato(): eccezioneSistema("Errore: non è stato possibile trovare alcun itinerario con i parametri scelti");
+}
 #endif

@@ -15,11 +15,27 @@ RichiestaViaggio::RichiestaViaggio(const Posizione& partenza,const Posizione& ar
 
 Itinerario& RichiestaViaggio::pianificaItinerario( Planner planner)
 {
-	/*vector<unique_ptr<Tratta>>*/ auto tratte =planner.creaTratte(partenza,arrivo,orarioPartenza,criterio,distanzaMaxPiedi);
+	std::vector<std::unique_ptr<Tratta>> tratte= planner.pianificaItinerario(*this);
 
-	//crea un nuovo itinerario a partire dalle tratte
-	// non posso copiare le tratte dato che sono unique pointer quindi uso move
-	itinerario = make_unique<Itinerario>(move(tratte));
+	Orario orario1=tratte[0].get()->getOrarioInizio();//partenza
+	Orario orario2=tratte[tratte.size()].get()->getOrarioFine();//arrivo
+	int durata = orario2.getMinuti()-orario1.getMinuti();
+	int numeroCambi=0;
+	int distanzaAPiedi=0;
+	std::string codiceCorsaCorrente="dfghj";//lo inizio come invalido
+	
+	for(std::size_t i=0;i<tratte.size();i++){
+		if(!(tratte[i].get()->verificaTrattaMezzo())){
+			distanzaAPiedi+=tratte[i].get()->getDistanzaAPiedi();
+			continue;
+		}
+		//qui ho la tratta mezzo
+		if(tratte[i].get()->getCodiceCorsa()!=codiceCorsaCorrente){
+			numeroCambi++;
+		}
+		
+	}
 
-	return *itinerario;
+	std::make_unique<Itinerario>();
+	
 }

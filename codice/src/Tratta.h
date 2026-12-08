@@ -24,6 +24,13 @@ public:
 
 	virtual const int  getDurata() const;
 
+	// se non è tratta mezzo è tratta piedi
+	virtual const bool verificaTrattaMezzo();
+
+	virtual const int getDistanzaAPiedi() const;
+
+	virtual const std::string getCodiceCorsa() const;
+
 	virtual ~Tratta() =default;
 
 

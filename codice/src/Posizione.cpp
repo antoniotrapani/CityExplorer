@@ -37,3 +37,4 @@ int Posizione::distanzaMinuti(const Posizione & pos){
     }
     return ris;
 }
+

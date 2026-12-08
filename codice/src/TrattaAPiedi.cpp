@@ -32,6 +32,10 @@ const int TrattaAPiedi::getDurata()const{
 	return orarioFine-orarioInizio;
 }
 
+const int TrattaAPiedi::getDistanzaAPiedi()const{
+	return distanza;
+}
+
 
 
 List<Posizione> TrattaAPiedi::geometria()

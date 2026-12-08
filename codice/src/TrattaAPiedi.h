@@ -38,8 +38,13 @@ public:
 
 	const Orario & getOrarioFine() const;
 
-	const int  getDurata() const;
+
+	const int getDistanzaAPiedi()const override;
+
+	const std::string getCodiceCorsa() const override{return nullptr;};
 
 
+
+	const bool verificaTrattaMezzo() override{return false;};
 };
 #endif

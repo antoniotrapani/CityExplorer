@@ -12,24 +12,27 @@
 #include "CriterioOttimizzazione.h"
 #include "Itinerario.h"
 #include "Planner.h"
+#include "Data.h"
 
 
-using namespace std;
+
 
 class RichiestaViaggio
 {
 private:
-	Posizione partenza;
+	Posizione& partenza;
 
-	Posizione arrivo;
+	Posizione& arrivo;
 
-	Orario orarioPartenza;
+	Orario& orarioPartenza;
 
-	CriterioOttimizzazione criterio;
+	CriterioOttimizzazione& criterio;
 
-	int distanzaMaxPiedi;
+	int& distanzaMaxPiedi;
 
-	unique_ptr<Itinerario> itinerario;
+	std::unique_ptr<Itinerario> itinerario;
+
+	Data& dataViaggio;
 
 
 public:
@@ -37,5 +40,14 @@ public:
 
 	Itinerario& pianificaItinerario( Planner planner);
 
+	const Posizione& getPartenza() const { return partenza; }
+	const Posizione& getArrivo() const { return arrivo; }
+	const Orario& getOrarioPartenza() const { return orarioPartenza; }
+	CriterioOttimizzazione getCriterio() const { return criterio; }
+	int getDistanzaMaxPiedi() const { return distanzaMaxPiedi; }
+	const Itinerario* getItinerario() const { return itinerario.get(); }
+	const Data& getDataViaggio() const { return dataViaggio; }
+
+	
 };
 #endif

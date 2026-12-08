@@ -19,7 +19,7 @@ private:
 	Orario orarioInizio;
 
 	Orario orarioFine;
-	Corsa corsa;
+	infoCorsa corsa;
 
 	Fermata fermataDiscesa;
 
@@ -27,6 +27,8 @@ private:
 
 
 public:
+
+	TrattaMezzo(Orario inizio,Orario fine,Corsa corsa, Fermata fermata1, Fermata fermata2);
 
 	const Orario& getOrarioInizio() const;
 
@@ -42,6 +44,12 @@ public:
 	List<Posizione> geometria();
 
 	List<Proprieta> proprieta();
+
+	const bool verificaTrattaMezzo() override{return true;};
+
+	const int getDistanzaAPiedi()const override{return 0;};
+
+	const std::string getCodiceCorsa() const override{return corsa.codiceCorsa;};
 
 };
 #endif
