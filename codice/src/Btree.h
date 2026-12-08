@@ -32,7 +32,7 @@ class Btree
         
         UtenteRegistrato* cercaUtente(const std::string& email); 
         
-        void inserisciUtente(std::unique_ptr<UtenteRegistrato> ut, std::string email);
+        bool inserisciUtente(std::unique_ptr<UtenteRegistrato> ut, std::string email);
         
     
 };

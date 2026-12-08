@@ -18,6 +18,7 @@ struct infoCorsa{
 	std::string codiceLinea;
 	std::string direzione;
 	TipoMezzo tipoMezzo;
+	Calendario Calendario;
 };
 class Corsa
 {
@@ -60,6 +61,7 @@ public:
 	const std::vector<Passaggio>& getPassaggi() const;
 	//se inserisco in testa passo 0 come numFermataPrecedente
 	void aggiungiFermata(Fermata* f, std::size_t numFermataPrecedente, int tPrec, int tSucc);
+	Calendario* getCalendario() const {return calendario;};
 
 };
 #endif

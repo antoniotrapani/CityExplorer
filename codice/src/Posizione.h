@@ -14,8 +14,9 @@ private:
 
 	double longitudine;
 
-	static constexpr int _VELOCITA_CAMMINATA= 100;//in metri al minuto
 public:
+
+	static constexpr int _VELOCITA_CAMMINATA= 100;//in metri al minuto
 	Posizione(double lat,double lon);
 	double calcolaDistanza(const Posizione & pos);
 	int distanzaMinuti(const Posizione& pos);

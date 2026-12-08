@@ -39,7 +39,7 @@ bool VisitatoreGrafo::visita(const Corsa& c)
 
     //piglio indice delle corse e aggiungo la nuova corsa come su
     std::size_t indiceCorsa= corse.size();
-    corse.push_back(infoCorsa{c.getCodice(),lineaCorrente->getCodice(),percorsoCorrente->getCodice(),lineaCorrente->getTipoMezzo()});
+    corse.push_back(infoCorsa{c.getCodice(),lineaCorrente->getCodice(),percorsoCorrente->getCodice(),lineaCorrente->getTipoMezzo(), c.getCalendario()});
     //mi prendo il vettore di passaggi, per ogni passaggio creo una connessione fra fermata prec e successiva
     const std::vector<Passaggio> passaggi= c.getPassaggi();
     //ho n passaggi e n-1 connessioni
