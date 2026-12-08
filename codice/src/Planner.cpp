@@ -6,17 +6,24 @@
 
 #include "Planner.h"
 
-const GrafoRete& Planner::ricostruisciGrafo()
-{
-	if(!flagGrafo)
-	{
-		rete.costruisciGrafo();
-		flagGrafo = true;
-	}
-	return *grafo;
+Planner::Planner(ControllerRete& rete)
+{	
+	Planner::rete = rete;
+    rete.aggiungiOsservatore(this);    //iscrizione agli osservatori
 }
 
 void Planner::invalidaGrafo()
 {
 	flagGrafo = false;
 }
+
+Planner::~Planner()
+{
+    rete.rimuoviOsservatore(this);     
+}
+
+void Planner::reteModificata()
+{
+    flagGrafo = false;              
+}
+

@@ -15,24 +15,28 @@
 #include "GrafoRete.h"
 #include "ControllerRete.h"
 
-class  Planner : public Osservatore
+class  Planner : public OsservatoreRete
 {
 private:
 	std::shared_ptr<const GrafoRete> grafo;
-	bool flagGrafo;
+	bool flagGrafo = false;
 	ControllerRete& rete;
-
-
-private:
+	//metodo che aggiorna
+	const GrafoRete& ricostruisciGrafo(){
+		
+	if(!flagGrafo)
+	{
+		rete.costruisciGrafo();
+		flagGrafo = true;
+	}
+	return *grafo;
+	}
 	
-
 public:
-	Planner(std::shared_ptr<const GrafoRete> grafo,ControllerRete& rete);
-
+	Planner(ControllerRete& rete);
 	//chiamato da observer
 	void invalidaGrafo();
-	
-	const GrafoRete& ricostruisciGrafo();
+	void reteModificata() override;
 
 };
 #endif

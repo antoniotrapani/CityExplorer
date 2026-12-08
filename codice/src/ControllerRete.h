@@ -2,6 +2,7 @@
 #define CONTROLLER_RETE_H
 
 #include <string>
+#include<algorithm>
 #include <vector>
 #include <list>
 #include <iostream>
@@ -9,6 +10,7 @@
 #include <unordered_map>
 #include<map>
 #include<memory>
+
 
 #include "Fermata.h"
 #include "RBTree.h"
@@ -20,6 +22,7 @@
 #include "Orario.h"
 #include "VisitatoreRete.h"
 #include "VisitatoreGrafo.h"
+#include "OsservatoreGrafo.h"
 
 class ControllerRete
 {
@@ -28,6 +31,7 @@ private:
 	std::unordered_map<std::string, std::unique_ptr<Calendario>> calendari;
 	std::map<std::string, std::unique_ptr<Linea>> linee;
 	int contatoreFermate;
+	std::vector<OsservatoreRete*> osservatori;
 
 	std::string creaCodiceFermata(const std::string& nome){
 		std::string prefisso;
@@ -51,10 +55,11 @@ private:
 		
 		return codice;
 	}
-	//TODO: da definire
-	void invalidaGrafo(){
-
-	};
+	void notifica()
+	{	//faccio sapere agli iscritti che la rete è stata modificata
+		for (OsservatoreRete* o : osservatori)
+        o->reteModificata();
+	}
 
 public:
 
@@ -68,5 +73,8 @@ public:
 	void inserisciFermataAPercorso(const std::string& codLinea, const std::string& codPercorso, const std::string& codFermata,int& numeroFermataPrecedente, int tPrec,int tSucc);
 
 	std::shared_ptr<const GrafoRete> costruisciGrafo()const;
+
+	void aggiungiOsservatore(OsservatoreRete* o);
+	void rimuoviOsservatore(OsservatoreRete* o);
 };
 #endif

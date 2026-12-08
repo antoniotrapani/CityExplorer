@@ -29,7 +29,7 @@ const std::string& ControllerRete::creaFermata(const std::string & nome,const Po
     }
 
     fermate.emplace(codice,std::make_unique<Fermata>(codice,std::move(nome),std::move(posizione)));
-
+    notifica();
     return codice;
 
     
@@ -47,7 +47,7 @@ const std::string& ControllerRete::creaCorsa(const std::string& codiceLinea, con
             Linea* l = iter->second.get();
             try{
                 std::string cod = l->creaCorsa(std::move(codicePercorso), C, std::move(orariFermate));
-                invalidaGrafo();
+                notifica();
                 return cod;
             } catch(std::exception& e)
             { 
@@ -84,7 +84,7 @@ void ControllerRete::inserisciFermataAPercorso(const std::string& codLinea, cons
         if(iteratoreFermate != fermate.end()){
             Fermata* F=iteratoreFermate->second.get();
             L->inserisciFermataAPercorso(codPercorso,F,numeroFermataPrecedente,tPrec,tSucc);
-            invalidaGrafo(); //forza il refresh del grafo
+            notifica(); //forza il refresh del grafo
         }
         else{
             throw NonEsiste("La fermata con codice"+ codFermata);
@@ -115,4 +115,14 @@ std::shared_ptr<const GrafoRete> ControllerRete::costruisciGrafo() const{
 
     return vis.risultatoCreazione();
 
+}
+
+void ControllerRete::aggiungiOsservatore(OsservatoreRete* o)
+{
+    osservatori.push_back(o);
+}
+
+void ControllerRete::rimuoviOsservatore(OsservatoreRete* o)
+{
+    osservatori.erase(std::remove(osservatori.begin(), osservatori.end(), o),osservatori.end());
 }
