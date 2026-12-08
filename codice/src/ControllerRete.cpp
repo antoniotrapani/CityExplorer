@@ -99,3 +99,20 @@ void ControllerRete::inserisciFermataAPercorso(const std::string& codLinea, cons
     
     
 }
+
+std::shared_ptr<const GrafoRete> ControllerRete::costruisciGrafo() const{
+
+    VisitatoreGrafo vis;
+
+    for(const auto&[codice,fermata] :fermate){
+        fermata->accetta(vis);
+    }
+
+    // se devo usare una struttura dati diversa devo cambiare questo for
+    for(const auto & it:linee){
+        it.second->accetta(vis);
+    }
+
+    return vis.risultatoCreazione();
+
+}

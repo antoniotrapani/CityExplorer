@@ -23,7 +23,7 @@ class VisitatoreGrafo: public VisitatoreRete
         bool visita(const Corsa& c) override;
         bool visita(const PercorsoLinea& p) override;
 
-        std::shared_ptr<const GrafoRete> risultatoCreazione(double distanzaMaxPiedi);
+        std::shared_ptr<const GrafoRete> risultatoCreazione();
     
     private:
         std::unordered_map<std::string, std::size_t> indiciFermate;

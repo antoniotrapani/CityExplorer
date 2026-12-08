@@ -58,9 +58,9 @@ bool VisitatoreGrafo::visita(const Corsa& c)
     return true; //non cambia nulla, tanto è foglia, potevo mettere anche false
 }
 
-std::shared_ptr<const GrafoRete> VisitatoreGrafo::risultatoCreazione(double distanzaMaxPiedi)
+std::shared_ptr<const GrafoRete> VisitatoreGrafo::risultatoCreazione()
 {
-    auto grafo = std::make_shared<GrafoRete>(std::move(indiciFermate), std::move(fermate), std::move(corse), std::move(conMezzi), distanzaMaxPiedi);
+    auto grafo = std::make_shared<GrafoRete>(std::move(indiciFermate), std::move(fermate), std::move(corse), std::move(conMezzi));
     lineaCorrente = nullptr;
     percorsoCorrente = nullptr;
     return grafo;
