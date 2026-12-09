@@ -7,12 +7,22 @@
 #include <iostream>
 #include <assert.h>
 
-typedef enum 
+enum class TipoMezzo	
 {
 	Bus,
-	Treno,
 	Tram,
 	Metro
 
-} TipoMezzo;
+};
+
+inline std::string nomeMezzo(TipoMezzo m)
+{
+    switch (m)
+    {
+    case TipoMezzo::Bus:   return "Bus";
+    case TipoMezzo::Tram:  return "Tram";
+    case TipoMezzo::Metro: return "Metro";
+    }
+    return "Mezzo";
+}
 #endif

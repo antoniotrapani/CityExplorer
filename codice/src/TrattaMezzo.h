@@ -11,45 +11,35 @@
 #include "Fermata.h"
 #include "Posizione.h"
 #include "Tratta.h"
-
+#include "TipoMezzo.h"
 class TrattaMezzo: public Tratta
 {
 private:
 
 	Orario orarioInizio;
-
 	Orario orarioFine;
 	infoCorsa corsa;
-
-	Fermata fermataDiscesa;
-
-	Fermata fermataSalita;
+	infoFermata fermataDiscesa;
+	infoFermata fermataSalita;
 
 
 public:
 
 	TrattaMezzo(Orario inizio,Orario fine,Corsa corsa, Fermata fermata1, Fermata fermata2);
-
 	const Orario& getOrarioInizio() const;
-
 	const Orario & getOrarioFine() const;
+	const infoCorsa & getCorsa() const {return corsa;};
+	const infoFermata & getFermataSalita() const;
+	const infoFermata & getFermataDiscesa() const;
 
-	const Corsa & getCorsa() const;
-
-	const Fermata & getFermataSalita const();
-
-	const Fermata & getFermataDiscesa const();
-
-
+	/*
 	List<Posizione> geometria();
-
 	List<Proprieta> proprieta();
-
+	*/
 	const bool verificaTrattaMezzo() override{return true;};
-
 	const int getDistanzaAPiedi()const override{return 0;};
-
 	const std::string getCodiceCorsa() const override{return corsa.codiceCorsa;};
+	std::string stampaTratta() const override;
 
 };
 #endif

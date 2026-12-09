@@ -19,19 +19,14 @@ public:
 	//	virtual List<Proprieta> proprieta();
 
 	virtual const Orario& getOrarioInizio() const;
-
 	virtual const Orario & getOrarioFine() const;
-
 	virtual const int  getDurata() const;
-
 	// se non è tratta mezzo è tratta piedi
 	virtual const bool verificaTrattaMezzo();
-
 	virtual const int getDistanzaAPiedi() const;
-
 	virtual const std::string getCodiceCorsa() const;
-
 	virtual ~Tratta() =default;
+	virtual std::string stampaTratta() const;
 
 
 

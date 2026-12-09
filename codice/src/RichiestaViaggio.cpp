@@ -14,7 +14,8 @@ RichiestaViaggio::RichiestaViaggio(Posizione partenza, Posizione arrivo, Orario 
 
 const Itinerario& RichiestaViaggio::pianificaItinerario( Planner& planner)
 {
-	std::vector<std::unique_ptr<Tratta>> tratte= planner.pianificaItinerario(*this);
+	try{
+		std::vector<std::unique_ptr<Tratta>> tratte= planner.pianificaItinerario(*this);
 
 	Orario orario1=tratte[0]->getOrarioInizio();//partenza
 	Orario orario2=tratte[tratte.size() -1]->getOrarioFine();//arrivo
@@ -38,5 +39,10 @@ const Itinerario& RichiestaViaggio::pianificaItinerario( Planner& planner)
 
 	itinerario = std::make_unique<Itinerario>(orario1, orario2, durata, numeroCambi, distanzaAPiedi, std::move(tratte));
 	return getItinerario();
+	}
+	catch(std::exception& e)
+	{
+		throw e;
+	}
 }
 

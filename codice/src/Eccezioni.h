@@ -67,4 +67,6 @@ class NessunPercorsoTrovato: public eccezioneSistema{
     public:
         explicit NessunPercorsoTrovato(): eccezioneSistema("Errore: non è stato possibile trovare alcun itinerario con i parametri scelti");
 }
+
+
 #endif

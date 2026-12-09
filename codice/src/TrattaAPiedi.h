@@ -17,34 +17,25 @@ class TrattaAPiedi: public Tratta
 {
 private:
 	Orario orarioInizio;
-
 	Orario orarioFine;
-
 	Posizione partenza;
-
 	Posizione arrivo;
-
 	int distanza;
 
 
 public:
 	TrattaAPiedi(const Orario & orarioInizio ,const Orario & orarioFine, const Posizione & partenza,const Posizione & arrivo,const int & distanza);
 
-	List<Posizione> geometria();
+	//List<Posizione> geometria();
 
-	List<Proprieta> proprieta();
+	//List<Proprieta> proprieta();
 
+	const int getDurata() const;
 	const Orario& getOrarioInizio() const;
-
 	const Orario & getOrarioFine() const;
-
-
 	const int getDistanzaAPiedi()const override;
-
 	const std::string getCodiceCorsa() const override{return nullptr;};
-
-
-
 	const bool verificaTrattaMezzo() override{return false;};
+	std::string stampaTratta() const override;
 };
 #endif

@@ -17,22 +17,16 @@ class Itinerario
 {
 private:
 	Orario orarioPartenza;
-
 	Orario orarioArrivo;
-
 	int durata;
-
 	int numeroCambi;
-
 	int distanzaPiedi;
-
 	std::vector<std::unique_ptr<Tratta>> tratte;
 
 
 public:
 	Itinerario(Orario orarioPartenza,Orario orarioArrivo, int durata, int numeroCambi, int distanzaPiedi, std::vector<std::unique_ptr<Tratta>> tratte);
-
-	Array<Tratta> getTratte();
+	std::string stampaItinerario();
 
 };
 #endif

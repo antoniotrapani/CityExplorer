@@ -64,7 +64,7 @@ public:
 	void accedi(std::string email, std::string password);
 
 	
-	void pianificaItinerario(const Posizione &partenza,const Posizione &arrivo,const Orario &orarioPartenza, const CriterioOttimizzazione &criterio,const int distanzaMaxPiedi);
+	const Itinerario& pianificaItinerario(const Posizione &partenza,const Posizione &arrivo,const Orario &orarioPartenza, const CriterioOttimizzazione &criterio,const int distanzaMaxPiedi, const Data& d);
 	
 	void esportaItinerario(Itinerario it);
 
@@ -86,7 +86,7 @@ public:
 			throw e;
 		}
 	}
-	std::vector<Fermata*> cercaFermataNome(const std::string& nomeFermata)
+	const std::vector<const Fermata*> cercaFermataNome(const std::string& nomeFermata)
 	{
 		try{
 			return rete.cercaFermataNome(nomeFermata);

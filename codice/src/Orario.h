@@ -6,6 +6,8 @@
 #include <list>
 #include <iostream>
 #include <assert.h>
+#include <iomanip>
+#include <sstream>
 
 // i minuti da mezzanotte possono sforare le 24 ore e anche essere negative, il problema è soltanto della visualizzazione
 class Orario
@@ -24,6 +26,7 @@ public:
 	bool operator<=(const Orario& altro)const;
 	bool operator>(const Orario& altro)const;
 	bool operator>=(const Orario& altro)const;
+	std::string stampaOrario()const;
 };
 
 struct orariPassaggi

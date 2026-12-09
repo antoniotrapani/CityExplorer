@@ -35,17 +35,19 @@ void CityExplorer::accedi(std::string email, std::string password)
 	throw CredenzialiNonValide();
 }
 
-Itinerario CityExplorer::pianificaItinerario(const Posizione &partenza,const Posizione &arrivo,const Orario &orarioPartenza, const CriterioOttimizzazione &criterio,const int distanzaMaxPiedi)
+const Itinerario& CityExplorer::pianificaItinerario(const Posizione &partenza,const Posizione &arrivo,const Orario &orarioPartenza, const CriterioOttimizzazione &criterio,const int distanzaMaxPiedi, const Data& d)
 {
 	if (!utenteCorrente){
 		throw new std::runtime_error("nessun utente\n");
 	}
-	RichiestaViaggio R = utenteCorrente->creaRichiesta(partenza, arrivo,orarioPartenza, criterio, distanzaMaxPiedi);
-
-	Itinerario I = R.pianificaItinerario(planner);
-
-	//quando ritorna I viene cancellato, quindi passo direttamente tutto I per copia
-	return I;
+	try{
+		RichiestaViaggio& R = utenteCorrente->creaRichiesta(partenza, arrivo,orarioPartenza, criterio, distanzaMaxPiedi, d);
+		const Itinerario& I = R.pianificaItinerario(planner);
+		return I;
+	} catch(std::exception& e)
+	{
+		throw e;
+	}
 }
 
 const std::string& CityExplorer::creaFermata(std::string nome, Posizione posizione)

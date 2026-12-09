@@ -233,7 +233,7 @@ void InterfacciaSistema::creaItinerario()
     std::cin>>dataMese;
     std::cin>>dataGiorno;
 
-    Data d=Data(dataAnno,dataMese,dataGiorno);
+    const Data d = Data(dataAnno,dataMese,dataGiorno);
 
     std::cout<<"A che ora è prevista la partenza?\n";
     std::string orarioPartenza;
@@ -245,11 +245,11 @@ void InterfacciaSistema::creaItinerario()
 
     //per ora è solo tempo minimo, successivamente si potrà scegliere tra diverse opzioni di criteri di ottimizzazione
     try{
-        sistema.pianificaItinerario(partenza,arrivo,Orario(orarioPartenza),CriterioOttimizzazione::TEMPO_MINIMO,distMaxPiedi);
-        //cout mostra itinerario
+        Itinerario i = sistema.pianificaItinerario(partenza,arrivo,Orario(orarioPartenza),CriterioOttimizzazione::TEMPO_MINIMO,distMaxPiedi, d);
+        std::string msg = i.stampaItinerario();
     } catch(std::exception& e)
     {
-        //cout
+        std::cout<<"ERRORE NELLA CREAZIONE DELL'ITINERARIO!"<<e.what();
     }
 
 }

@@ -3,6 +3,8 @@
 #include <list>
 #include <iostream>
 #include <assert.h>
+#include <iomanip>
+#include <sstream>
 
 #include "TrattaAPiedi.h"
 
@@ -37,7 +39,7 @@ const int TrattaAPiedi::getDistanzaAPiedi()const{
 }
 
 
-
+/*
 List<Posizione> TrattaAPiedi::geometria()
 {
 	return 0;
@@ -46,4 +48,13 @@ List<Posizione> TrattaAPiedi::geometria()
 List<Proprieta> TrattaAPiedi::proprieta()
 {
 	return 0;
+}	
+*/
+
+std::string TrattaAPiedi::stampaTratta() const {
+	 std::ostringstream out;
+    out << getOrarioInizio().stampaOrario() << " - " << getOrarioFine().stampaOrario()
+        << "  A piedi, " << std::to_string(distanza) << " m"
+        << " (" << (getOrarioFine() - getOrarioInizio()) << " min)";
+    return out.str();
 }
