@@ -16,6 +16,7 @@ private:
 public:
 	Orario() = default;
 	Orario(int min);
+	Orario(const std::string & orario);
 	int getMinuti()const{return minutiDaMezzanotte;};
 	int operator-(const Orario& altro)const;
 	int operator+(const Orario& altro)const;

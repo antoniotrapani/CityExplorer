@@ -8,34 +8,35 @@
 
 using namespace std;
 
-RichiestaViaggio::RichiestaViaggio(const Posizione& partenza,const Posizione& arrivo,const Orario & orarioPartenza,const  CriterioOttimizzazione & criterio,const  int distanzaMaxPiedi)
-{
+RichiestaViaggio::RichiestaViaggio(Posizione partenza, Posizione arrivo, Orario orarioPartenza, CriterioOttimizzazione criterio, int distanzaMaxPiedi, Data data):
+	partenza(partenza), arrivo(arrivo), orarioPartenza(orarioPartenza), criterio(criterio), distanzaMaxPiedi(distanzaMaxPiedi), dataViaggio(data)
+{}
 
-}
-
-Itinerario& RichiestaViaggio::pianificaItinerario( Planner planner)
+const Itinerario& RichiestaViaggio::pianificaItinerario( Planner& planner)
 {
 	std::vector<std::unique_ptr<Tratta>> tratte= planner.pianificaItinerario(*this);
 
-	Orario orario1=tratte[0].get()->getOrarioInizio();//partenza
-	Orario orario2=tratte[tratte.size()].get()->getOrarioFine();//arrivo
-	int durata = orario2.getMinuti()-orario1.getMinuti();
+	Orario orario1=tratte[0]->getOrarioInizio();//partenza
+	Orario orario2=tratte[tratte.size() -1]->getOrarioFine();//arrivo
+	int durata = orario2 - orario1;
 	int numeroCambi=0;
-	int distanzaAPiedi=0;
-	std::string codiceCorsaCorrente="dfghj";//lo inizio come invalido
+	double distanzaAPiedi=0.0;
+	std::string codiceCorsaCorrente="notavalidone";//lo inizio come invalido
 	
 	for(std::size_t i=0;i<tratte.size();i++){
-		if(!(tratte[i].get()->verificaTrattaMezzo())){
+		if(!(tratte[i]->verificaTrattaMezzo())){
 			distanzaAPiedi+=tratte[i].get()->getDistanzaAPiedi();
 			continue;
 		}
 		//qui ho la tratta mezzo
 		if(tratte[i].get()->getCodiceCorsa()!=codiceCorsaCorrente){
 			numeroCambi++;
+			codiceCorsaCorrente = tratte[i].get()->getCodiceCorsa();
 		}
 		
 	}
 
-	std::make_unique<Itinerario>();
-	
+	itinerario = std::make_unique<Itinerario>(orario1, orario2, durata, numeroCambi, distanzaAPiedi, std::move(tratte));
+	return getItinerario();
 }
+

@@ -6,6 +6,7 @@
 #include <list>
 #include <iostream>
 #include <assert.h>
+#include <map>
 
 #include "ControllerRete.h"
 #include "Planner.h"
@@ -19,6 +20,7 @@
 #include "PercorsoLinea.h"
 #include "Btree.h"
 #include "HashPassword.h"
+
 
 enum class TipoUtente {
     ospite,
@@ -39,6 +41,7 @@ private:
 	Utente* utenteCorrente;
 
 
+
 	void sostituisciRete(ControllerRete nuovaRete);
 
 	//questo mi serve per vedere se posso eseguire le operazioni amministratore
@@ -55,12 +58,10 @@ public:
 	//impedisco la copia e l'assegnazione perché è singleton
 	CityExplorer(const CityExplorer &)= delete;	
 	CityExplorer& operator=(const CityExplorer&)= delete;
-
+	Fermata* cercaFermata(const std::string& codice); 
 	static CityExplorer& getInstance();
 	void registrazione(std::string nome, std::string cognome, std::string email, std::string password);
 	void accedi(std::string email, std::string password);
-
-
 
 	
 	void pianificaItinerario(const Posizione &partenza,const Posizione &arrivo,const Orario &orarioPartenza, const CriterioOttimizzazione &criterio,const int distanzaMaxPiedi);
@@ -76,5 +77,23 @@ public:
 	const std::size_t& getNumeroFermateLinea(const std::string& codLinea, const std::string& codPercorso) const ;
 
 	void aggiungiFermataAPercorso(const std::string& codLinea,const std::string& codPercorso,const std::string& codFermata, int& numeroFermataPrecedente,int tPrec, int tSucc);
+	Posizione cercaLuogo(std::string& nomeLuogo)
+	{
+		try{
+			return rete.cercaLuogo(nomeLuogo);
+		} catch(std::exception& e)
+		{
+			throw e;
+		}
+	}
+	std::vector<Fermata*> cercaFermataNome(const std::string& nomeFermata)
+	{
+		try{
+			return rete.cercaFermataNome(nomeFermata);
+		} catch(std::exception& e)
+		{
+			throw e;
+		}
+	}
 };
 #endif

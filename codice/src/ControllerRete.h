@@ -32,6 +32,8 @@ private:
 	std::map<std::string, std::unique_ptr<Linea>> linee;
 	int contatoreFermate;
 	std::vector<OsservatoreRete*> osservatori;
+	std::map<std::string, std::unique_ptr<Luogo>> luoghi;
+
 
 	std::string creaCodiceFermata(const std::string& nome){
 		std::string prefisso;
@@ -60,6 +62,12 @@ private:
 		for (OsservatoreRete* o : osservatori)
         o->reteModificata();
 	}
+	std::string minuscolo(std::string s)
+	{
+    	for (char& c : s)
+        	c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    	return s;
+	}
 
 public:
 
@@ -76,5 +84,18 @@ public:
 
 	void aggiungiOsservatore(OsservatoreRete* o);
 	void rimuoviOsservatore(OsservatoreRete* o);
+
+	const Posizione cercaLuogo(std::string& nomeLuogo);
+	const std::vector<const Fermata*> cercaFermataNome(const std::string& nomeFermata)
+	{
+		std::string cercato = minuscolo(nomeFermata);
+   		 std::vector<const Fermata*> trovate;
+
+    	for (const auto& [codice, fermata] : fermate)
+        	if (minuscolo(fermata->getNome()).find(cercato) != std::string::npos)
+            	trovate.push_back(fermata.get());
+
+    	return trovate;
+	}
 };
 #endif

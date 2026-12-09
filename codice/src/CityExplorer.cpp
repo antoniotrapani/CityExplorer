@@ -111,6 +111,9 @@ void CityExplorer::aggiungiFermataAPercorso(const std::string& codLinea,const st
 		rete.inserisciFermataAPercorso(codLinea,codPercorso,codFermata,numeroFermataPrecedente,tPrec,tSucc);
 	}catch(std::exception& e){
 		throw e;
-	}
-	
+	}	
+}
+
+Fermata* CityExplorer::cercaFermata(const std::string& codice){
+	return rete.cercaFermata(codice);
 }

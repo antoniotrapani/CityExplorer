@@ -210,15 +210,8 @@ std::vector<PassoItinerario> CSA::cerca( Posizione& partenza, Posizione& arrivoR
     return passi;
 }
 
-// ---------------------------------------------------------------------------
-// Ricostruzione all'indietro, dalla fermata finale fino al punto di partenza.
-//
-// Si parte dalla discesa nella fermata finale (daDoveMezzo). Poi:
-// - dopo un tratto in MEZZO si guarda come si era arrivati alla fermata di
-//   salita, in qualunque modo (daDove);
-// - dopo un tratto a PIEDI si guarda da quale mezzo si era scesi nella
-//   fermata da cui si è partiti a piedi (daDoveMezzo).
-// ---------------------------------------------------------------------------
+
+//ricostruzione percorso per creare i passi, partiamo dal fondo
 std::vector<PassoItinerario> CSA::ricostruisci(std::size_t fermataFinale, int t0) const
 {
     const std::vector<ConnessioneMezzo>& conn = grafo.getConnessioniMezzi();

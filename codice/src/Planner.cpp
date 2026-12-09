@@ -38,6 +38,6 @@ std::vector<std::unique_ptr<Tratta>>  Planner::pianificaItinerario(const Richies
     }
 
     //converto ogni passoItinerario in una tratta
-    return std::move(creaTratteItinerario(risultato,R.getPartenza(),R.getArrivo()));
+    return creaTratteItinerario(risultato,R.getPartenza(),R.getArrivo());
 
 }

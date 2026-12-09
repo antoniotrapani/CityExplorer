@@ -25,7 +25,7 @@ class  Planner : public OsservatoreRete
 private:
 	std::shared_ptr<const GrafoRete> grafo;
 	bool flagGrafo = false;
-	ControllerRete& rete;
+	ControllerRete rete;
 	//metodo che aggiorna
 	const GrafoRete& ricostruisciGrafo(){
 		
@@ -37,7 +37,7 @@ private:
 	return *grafo;
 	}
 	
-	std::vector<std::unique_ptr<Tratta>> creaTratteItinerario(std::vector<PassoItinerario> passi,Posizione inizioRichiesta,Posizione fineRichiesta){
+	std::vector<std::unique_ptr<Tratta>> creaTratteItinerario(const std::vector<PassoItinerario>& passi,Posizione inizioRichiesta,Posizione fineRichiesta) const {
 		std::vector<std::unique_ptr<Tratta>> tratte;
 		for(auto& p:passi){
 			if(p.tipo==PassoItinerario::Tipo::PIEDI){
@@ -61,17 +61,18 @@ private:
 				tratte.push_back(std::make_unique<TrattaAPiedi>(p.partenza,p.arrivo,p1,p2,p.metri));
 			}
 			else if(p.tipo==PassoItinerario::Tipo::MEZZO){
-				infoCorsa c= grafo->getCorsa(p.corsa);
+				const infoCorsa& c= grafo->getCorsa(p.corsa);
 				tratte.push_back(std::make_unique<TrattaMezzo>(p.partenza,p.arrivo,c,grafo->getFermata(p.fermataDa),grafo->getFermata(p.fermataA)));
 			}
 		}
-		return std::move(tratte);
+		return tratte;
 	}
 public:
 	Planner(ControllerRete& rete);
 	//chiamato da observer
 	void reteModificata() override;
-	const std::vector<std::unique_ptr<Tratta>> pianificaItinerario(const RichiestaViaggio & R);
+	std::vector<std::unique_ptr<Tratta>> pianificaItinerario(const RichiestaViaggio & R);
 
 };
+
 #endif

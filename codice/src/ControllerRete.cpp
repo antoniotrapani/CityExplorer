@@ -126,3 +126,16 @@ void ControllerRete::rimuoviOsservatore(OsservatoreRete* o)
 {
     osservatori.erase(std::remove(osservatori.begin(), osservatori.end(), o),osservatori.end());
 }
+
+const Posizione ControllerRete::cercaLuogo(std::string& nomeLuogo)
+{
+	auto it = luoghi.find(nomeLuogo);
+	if(it != luoghi.end())
+	{
+		Luogo* l = it->second.get();
+		return l->getPosizione();
+	}
+	else
+		throw NonEsiste("Il luogo di nome"+nomeLuogo);
+
+}
