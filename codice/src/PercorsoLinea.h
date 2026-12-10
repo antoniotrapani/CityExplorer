@@ -12,9 +12,10 @@
 #include "Calendario.h"
 #include "Orario.h"
 #include "VisitatoreRete.h"
-
+#include "ControllerRete.h"
 class PercorsoLinea
 {
+	friend ControllerRete;
 private:
 	std::string codicePercorso;
 	std::vector<Fermata*> fermate;
@@ -67,6 +68,14 @@ private:
 		return std::move(codiceCorsa);
 	}
 
+	void creaCorsaGTFS(std::string& codice, const Calendario* calendario, const std::vector<orariPassaggi>& orariFermate)
+	{
+		if(cercaCorsa(codice))
+			throw ElementoGiaPresente("La corsa di codice", codice);
+		std::unique_ptr<Corsa> C = std::make_unique<Corsa>(codice, calendario, std::move(orariFermate));
+		inserisciCorsaOrdinato(std::move(C));
+	}
+
 
 public:
 	PercorsoLinea(std::string codicePercorso, std::vector<Fermata*> fermate);
@@ -78,6 +87,7 @@ public:
 	const std::string& getCodice() const;
 	const std::size_t getNumeroFermate() const;
 	void accetta(VisitatoreRete& v) const;
+	bool cercaCorsa(const std::string& codiceCorsa) const;
 	
 };
 #endif

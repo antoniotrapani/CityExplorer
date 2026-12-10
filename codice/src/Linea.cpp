@@ -60,34 +60,50 @@ const TipoMezzo& Linea::getTipoMezzo() const{
     return tipoMezzo;
 }
 
-void Linea::creaPercorso(const std::string & codicePercorso, const std::vector<Fermata*> fermate){
-    bool differenza=false;
-    for(std::size_t i=0;i<percorsi.size();i++){
-        differenza=false;
-
-        if(percorsi[i].get()->getCodice()!= codicePercorso){
-            differenza=true;
-        }
-        auto vettore=percorsi[i].get()->getFermate();
-
-        //vedo se il percorso è uguale a qualsiasi altro percorso controllando se hanno le stesse fermate
-        for(std::size_t j=0;j<vettore.size();j++){
-            if(fermate[j]->getCodice()!=vettore[j]->getCodice()){
-                differenza= true;
-                break;
-            }
-        }
+const PercorsoLinea* Linea::cercaPercorso(std::string& codicePercorso)
+{
+    for(std::size_t i = 0; i<percorsi.size(); i++)
+    {
+        if(percorsi[i].get()->getCodice() == codicePercorso)
+            return percorsi[i].get();
     }
-    if(differenza==false){
-        throw ElementoGiaPresente("Il percorso è già presente",codicePercorso);
-    }
-    else{
-        try{
-            percorsi.push_back(std::make_unique<PercorsoLinea>(codicePercorso,fermate));
-        }catch(std::exception& e){
-            throw e;
-        }
-        
-    }
+    throw NonEsiste("Il percorso di codice"+codicePercorso);
 }
 
+void Linea::creaPercorso(const std::string& codicePercorso, std::vector<Fermata*> fermate)
+{
+    for (const auto& p : percorsi)
+    {
+        // stesso codice: errore
+        if (p->getCodice() == codicePercorso)
+            throw ElementoGiaPresente("Codice percorso già usato", codicePercorso);
+
+        // stessa sequenza di fermate: errore
+        const auto& esistenti = p->getFermate();
+        if (esistenti.size() == fermate.size())
+        {
+            bool uguali = true;
+            for (std::size_t j = 0; j < fermate.size(); ++j)
+            {
+                if (esistenti[j] != fermate[j])   // stessa fermata = stesso puntatore
+                {
+                    uguali = false;
+                    break;
+                }
+            }
+            if (uguali)
+                throw ElementoGiaPresente("Esiste già un percorso con le stesse fermate", p->getCodice());
+        }
+    }
+
+    // il costruttore di PercorsoLinea controlla che le fermate siano almeno 2
+    percorsi.push_back(std::make_unique<PercorsoLinea>(codicePercorso, std::move(fermate)));
+}
+
+PercorsoLinea* Linea::cercaPercorso(const std::string& codicePercorso) const
+{
+    for (const auto& p : percorsi)
+        if (p->getCodice() == codicePercorso)
+            return p.get();
+    return nullptr;   // il chiamante decide se è un errore
+}
