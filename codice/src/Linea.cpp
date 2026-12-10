@@ -43,7 +43,7 @@ const std::size_t& Linea::getNumeroFermate(const std::string& codicePercorso) co
     }
     //qui fuori vuol dire che non ho trovato il percorso
     throw NonEsiste("\nIl percorso"+codicePercorso+"non appartiene alla linea"+codice);
- }
+}
 
 void Linea::accetta(VisitatoreRete& v) const
 {
@@ -59,3 +59,35 @@ const std::string& Linea::getCodice() const{
 const TipoMezzo& Linea::getTipoMezzo() const{
     return tipoMezzo;
 }
+
+void Linea::creaPercorso(const std::string & codicePercorso, const std::vector<Fermata*> fermate){
+    bool differenza=false;
+    for(std::size_t i=0;i<percorsi.size();i++){
+        differenza=false;
+
+        if(percorsi[i].get()->getCodice()!= codicePercorso){
+            differenza=true;
+        }
+        auto vettore=percorsi[i].get()->getFermate();
+
+        //vedo se il percorso è uguale a qualsiasi altro percorso controllando se hanno le stesse fermate
+        for(std::size_t j=0;j<vettore.size();j++){
+            if(fermate[j]->getCodice()!=vettore[j]->getCodice()){
+                differenza= true;
+                break;
+            }
+        }
+    }
+    if(differenza==false){
+        throw ElementoGiaPresente("Il percorso è già presente",codicePercorso);
+    }
+    else{
+        try{
+            percorsi.push_back(std::make_unique<PercorsoLinea>(codicePercorso,fermate));
+        }catch(std::exception& e){
+            throw e;
+        }
+        
+    }
+}
+

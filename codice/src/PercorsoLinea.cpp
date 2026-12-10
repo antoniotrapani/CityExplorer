@@ -79,3 +79,7 @@ void PercorsoLinea::accetta(VisitatoreRete& v) const
         for (const auto& c : corse)
             c->accetta(v);
 }
+
+const std::vector<Fermata*>& PercorsoLinea::getFermate()const{
+    return fermate;
+}

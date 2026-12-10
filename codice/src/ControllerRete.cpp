@@ -139,3 +139,102 @@ const Posizione ControllerRete::cercaLuogo(std::string& nomeLuogo)
 		throw NonEsiste("Il luogo di nome"+nomeLuogo);
 
 }
+Calendario* ControllerRete::cercaCalendario(const std::string & codice)const{
+    auto it= calendari.find(codice);
+    if(it==calendari.end()){
+        throw ElementoNonTrovato("Calendario inesistente: "+codice);
+    return it->second.get();
+    }
+}
+
+Linea* ControllerRete::cercaLinea(const std::string & codice)const{
+    auto it= linee.find(codice);
+    if(it==linee.end()){
+        throw ElementoNonTrovato("Linea inesistente:"+codice);
+    }
+    return it->second.get();
+}
+
+bool ControllerRete::checkCalendario(const std::string & codice){
+    return calendari.find(codice)!=calendari.end();
+}
+
+bool ControllerRete::checkLinea(const std::string & codice){
+    return linee.find(codice)!=linee.end();
+}
+
+void ControllerRete::creaFermataGTFS(const std::string& codiceFermata,const std::string& nome,const Posizione& posizione){
+    auto it= fermate.find(codiceFermata);
+    if(it==fermate.end()){
+        fermate.emplace(codiceFermata,std::make_unique<Fermata>(codiceFermata,nome,posizione));
+        return;
+    }
+    throw ElementoGiaPresente("Fermata già presente: ",codiceFermata);
+}
+
+
+void ControllerRete::creaCalendarioGTFS(const std::string& codiceCalendario,const std::array<bool,7>& giorniAttivo, const Data& dataInizio, const Data& dataFine){
+    if(checkCalendario(codiceCalendario)){
+        throw ElementoGiaPresente("Calendario già presente",codiceCalendario);
+    }
+    calendari.emplace(codiceCalendario,std::make_unique<Calendario>(codiceCalendario,dataInizio,dataFine,giorniAttivo));
+}
+
+void ControllerRete::aggiungiEccezioneCalendarioGTFS(const std::string& codiceCalendario, const Data& data, bool attivo){
+    try{
+        Calendario * cale = cercaCalendario(codiceCalendario);
+        if(attivo)
+        {
+            cale->aggiungiEccezione(data,TipoEccezione::aggiunto);
+            return;
+        }   
+        else{
+            cale->aggiungiEccezione(data,TipoEccezione::rimosso);
+            return;
+        }
+    }catch(std::exception& e){
+        throw e;
+    }
+}
+
+void ControllerRete::creaLineaGTFS(const std::string& codice, const std::string& nome, TipoMezzo mezzo){
+    
+    if(checkLinea(codice)){
+        throw ElementoGiaPresente("Linea già presente:",codice);
+    }
+
+    linee.emplace(codice,std::make_unique<Linea>(codice,nome,mezzo));
+}
+
+void ControllerRete::creaPercorsoLineaGTFS(const std::string& codiceLinea, const std::string& codicePercorso, const std::vector<std::string>& codiciFermate){
+
+    try{
+        Linea* l= cercaLinea(codiceLinea);
+        std::vector<Fermata*> vettoreFermate;
+        vettoreFermate.reserve(codiciFermate.size());
+        for(const std::string& codiceFermata:codiciFermate){
+            vettoreFermate.push_back(cercaFermata(codiceFermata));
+        }
+        l->creaPercorso(codicePercorso,std::move(vettoreFermate));
+    }catch(std::exception& e){
+        throw e;
+    }
+}
+
+
+void ControllerRete::creaCorsaGTFS(const std::string& codiceLinea, const std::string& codicePercorso,const std::string& codiceCorsa, const std::string& codiceCalendario, const std::vector<orariPassaggi>&orariFermate){
+
+    try{
+        Linea* l= cercaLinea(codiceLinea);
+        PercorsoLinea* p=l->cercaPercorso(codicePercorso);
+        Calendario* c= cercaCalendario(codiceCalendario);
+
+        p->creaCorsaGTFS(codiceCorsa,c,std::move(orariFermate));
+
+    }catch(std::exception & e){
+        throw e;
+    }
+
+}
+
+

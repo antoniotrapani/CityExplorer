@@ -31,5 +31,8 @@ public:
 	void inserisciFermataAPercorso(const std::string& codicePercorso, Fermata * f,const int& numeroFermataPrecedente, int tPrec, int tSucc);
 	const std::string& getCodice()const;
 	const TipoMezzo& getTipoMezzo() const;
+
+	//aggiunge un percorso alla linea se non c'è già
+	void creaPercorso(const std::string& codicePercorso,const std::vector<Fermata*> vettoreFermate );
 };
 #endif
