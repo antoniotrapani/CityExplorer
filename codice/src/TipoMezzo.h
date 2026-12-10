@@ -11,7 +11,8 @@ enum class TipoMezzo
 {
 	Bus,
 	Tram,
-	Metro
+	Metro,
+    Funivia
 
 };
 
@@ -22,6 +23,7 @@ inline std::string nomeMezzo(TipoMezzo m)
     case TipoMezzo::Bus:   return "Bus";
     case TipoMezzo::Tram:  return "Tram";
     case TipoMezzo::Metro: return "Metro";
+    case TipoMezzo::Funivia:return "Funivia";
     }
     return "Mezzo";
 }

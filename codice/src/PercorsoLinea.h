@@ -68,7 +68,7 @@ private:
 		return std::move(codiceCorsa);
 	}
 
-	void creaCorsaGTFS(std::string& codice, const Calendario* calendario, const std::vector<orariPassaggi>& orariFermate)
+	void creaCorsaGTFS(const std::string& codice, const Calendario* calendario, const std::vector<orariPassaggi>& orariFermate)
 	{
 		if(cercaCorsa(codice))
 			throw ElementoGiaPresente("La corsa di codice", codice);

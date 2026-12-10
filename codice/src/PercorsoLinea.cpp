@@ -50,9 +50,9 @@ const std::size_t PercorsoLinea::getNumeroFermate() const
 void PercorsoLinea::inserisciFermata(Fermata* f, std::size_t numeroFermataPrecedente, int tPrec, int tSucc)
 {
     //se c'è gia diamo errore
-    for (const Fermata* g : fermate)
-        if (g == f)
-            throw ElementoGiaPresente("Errore: il percorso " + codicePercorso + " contiene già la fermata", f->getCodice());
+    // for (const Fermata* g : fermate)
+    //     if (g == f)
+    //         throw ElementoGiaPresente("Errore: il percorso " + codicePercorso + " contiene già la fermata", f->getCodice());
 
     //se ho messo più della fine
     if (numeroFermataPrecedente > fermate.size())

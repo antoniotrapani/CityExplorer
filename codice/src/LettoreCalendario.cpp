@@ -5,5 +5,3 @@
 #include <assert.h>
 
 #include "LettoreCalendario.h"
-
-
