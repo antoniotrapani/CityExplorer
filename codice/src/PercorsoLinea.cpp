@@ -79,3 +79,13 @@ void PercorsoLinea::accetta(VisitatoreRete& v) const
         for (const auto& c : corse)
             c->accetta(v);
 }
+
+bool PercorsoLinea::cercaCorsa(const std::string& codice) const
+{
+    for(std::size_t i = 0; i<corse.size(); i++)
+		{
+            if(corse[i].get()->getCodice() == codice)
+                return true;
+		}
+    return false;
+}

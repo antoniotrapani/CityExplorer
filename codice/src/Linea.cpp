@@ -59,3 +59,13 @@ const std::string& Linea::getCodice() const{
 const TipoMezzo& Linea::getTipoMezzo() const{
     return tipoMezzo;
 }
+
+const PercorsoLinea* Linea::cercaPercorso(std::string& codicePercorso)
+{
+    for(std::size_t i = 0; i<percorsi.size(); i++)
+    {
+        if(percorsi[i].get()->getCodice() == codicePercorso)
+            return percorsi[i].get();
+    }
+    throw NonEsiste("Il percorso di codice"+codicePercorso);
+}
