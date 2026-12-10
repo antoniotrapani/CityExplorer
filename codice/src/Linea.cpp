@@ -60,7 +60,6 @@ const TipoMezzo& Linea::getTipoMezzo() const{
     return tipoMezzo;
 }
 
-<<<<<<< HEAD
 const PercorsoLinea* Linea::cercaPercorso(std::string& codicePercorso)
 {
     for(std::size_t i = 0; i<percorsi.size(); i++)
@@ -108,7 +107,6 @@ PercorsoLinea* Linea::cercaPercorso(const std::string& codicePercorso) const
             return p.get();
     return nullptr;   // il chiamante decide se è un errore
 }
-=======
 void Linea::creaPercorso(const std::string & codicePercorso, const std::vector<Fermata*> fermate){
     bool differenza=false;
     for(std::size_t i=0;i<percorsi.size();i++){
@@ -140,4 +138,3 @@ void Linea::creaPercorso(const std::string & codicePercorso, const std::vector<F
     }
 }
 
->>>>>>> dario1
