@@ -70,6 +70,44 @@ const PercorsoLinea* Linea::cercaPercorso(std::string& codicePercorso)
     }
     throw NonEsiste("Il percorso di codice"+codicePercorso);
 }
+
+void Linea::creaPercorso(const std::string& codicePercorso, std::vector<Fermata*> fermate)
+{
+    for (const auto& p : percorsi)
+    {
+        // stesso codice: errore
+        if (p->getCodice() == codicePercorso)
+            throw ElementoGiaPresente("Codice percorso già usato", codicePercorso);
+
+        // stessa sequenza di fermate: errore
+        const auto& esistenti = p->getFermate();
+        if (esistenti.size() == fermate.size())
+        {
+            bool uguali = true;
+            for (std::size_t j = 0; j < fermate.size(); ++j)
+            {
+                if (esistenti[j] != fermate[j])   // stessa fermata = stesso puntatore
+                {
+                    uguali = false;
+                    break;
+                }
+            }
+            if (uguali)
+                throw ElementoGiaPresente("Esiste già un percorso con le stesse fermate", p->getCodice());
+        }
+    }
+
+    // il costruttore di PercorsoLinea controlla che le fermate siano almeno 2
+    percorsi.push_back(std::make_unique<PercorsoLinea>(codicePercorso, std::move(fermate)));
+}
+
+PercorsoLinea* Linea::cercaPercorso(const std::string& codicePercorso) const
+{
+    for (const auto& p : percorsi)
+        if (p->getCodice() == codicePercorso)
+            return p.get();
+    return nullptr;   // il chiamante decide se è un errore
+}
 =======
 void Linea::creaPercorso(const std::string & codicePercorso, const std::vector<Fermata*> fermate){
     bool differenza=false;

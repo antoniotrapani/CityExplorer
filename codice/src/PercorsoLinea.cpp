@@ -89,6 +89,9 @@ bool PercorsoLinea::cercaCorsa(const std::string& codice) const
                 return true;
 		}
     return false;
+
+}
+
 =======
 const std::vector<Fermata*>& PercorsoLinea::getFermate()const{
     return fermate;
