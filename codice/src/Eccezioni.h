@@ -49,7 +49,7 @@ class PosizioneNonValida: public eccezioneSistema
 class OrariNonValidi: public eccezioneSistema
 {
     public:
-        explicit OrariNonValidi(): eccezioneSistema("Tempi di percorrenza non validi"){};
+        explicit OrariNonValidi(const std::string& msg): eccezioneSistema("Tempi di percorrenza non validi: "+msg){};
 };
 
 class ErroreLogico: public eccezioneSistema
@@ -66,7 +66,17 @@ class DatiNonValidi : public eccezioneSistema{
 class NessunPercorsoTrovato: public eccezioneSistema{
     public:
         explicit NessunPercorsoTrovato(): eccezioneSistema("Errore: non è stato possibile trovare alcun itinerario con i parametri scelti");
-}
+};
+
+class ErroreImportazione: public eccezioneSistema{
+    public:
+        explicit ErroreImportazione(const std::string& msg): eccezioneSistema(msg){};
+};
+
+class ElementoNonTrovato: public eccezioneSistema{
+    public:
+        explicit ElementoNonTrovato(const std::string& msg): eccezioneSistema(msg){};
+};
 
 
 #endif

@@ -23,9 +23,12 @@
 #include "VisitatoreRete.h"
 #include "VisitatoreGrafo.h"
 #include "OsservatoreGrafo.h"
+#include"ImportatoreGTFS.h"
 
 class ControllerRete
 {
+	// solo l'importatoreGTFS può usare i metodi definiti 
+	friend class ImportatoreGTFS;
 private:
 	std::unordered_map<std::string, std::unique_ptr<Fermata>> fermate;
 	std::unordered_map<std::string, std::unique_ptr<Calendario>> calendari;
@@ -33,6 +36,22 @@ private:
 	int contatoreFermate;
 	std::vector<OsservatoreRete*> osservatori;
 	std::map<std::string, std::unique_ptr<Luogo>> luoghi;
+
+
+	void creaFermataGTFS(const std::string& codiceFermata,const std::string& nome,const Posizione& posizione);
+	void creaCorsaGTFS(const std::string& codiceLinea, const std::string& codicePercorso,const std::string& codiceCorsa, const std::string& codiceCalendario, const std::vector<orariPassaggi>&orariFermate);
+	void creaLineaGTFS(const std::string& codice, const std::string& nome, TipoMezzo mezzo);
+	void creaPercorsoLineaGTFS(const std::string& codiceLinea, const std::string& codicePercorso, const std::vector<std::string>& codiciFermate);
+	void creaCalendarioGTFS(const std::string& codiceCalendario,const std::array<bool,7>& giorniAttivo, const Data& dataInizio, const Data& dataFine);
+	void aggiungiEccezioneCalendarioGTFS(const std::string& codiceCalendario, const Data& data, bool attivo);
+	//vede se il calendario o esiste
+	bool checkCalendario(const std::string& codiceCalendario);
+	//vede se la linea esiste
+	bool checkLinea(const std::string& codiceLinea);
+
+	// sostituisce la rete
+	void svuotaGTFS();
+
 
 
 	std::string creaCodiceFermata(const std::string& nome){
@@ -71,7 +90,10 @@ private:
 
 public:
 
-	Fermata* cercaFermata(const std::string& codice);
+	Fermata* cercaFermata(const std::string& codice)const;
+	Calendario* cercaCalendario(const std::string & codice)const;
+	Linea* cercaLinea(const std::string& codice)const;
+
 	//crea e aggiunge la fermata, lancia eccezione 
 	const std::string& creaFermata(const std::string& nome,const Posizione& posizione);
 	const std::string& creaCorsa(const std::string& codiceLinea, const std::string& codicePercorso, const std::string& codiceCalendario, const std::vector<orariPassaggi>&orariFermate);
@@ -89,13 +111,20 @@ public:
 	const std::vector<const Fermata*> cercaFermataNome(const std::string& nomeFermata)
 	{
 		std::string cercato = minuscolo(nomeFermata);
-   		 std::vector<const Fermata*> trovate;
+   		std::vector<const Fermata*> trovate;
 
-    	for (const auto& [codice, fermata] : fermate)
-        	if (minuscolo(fermata->getNome()).find(cercato) != std::string::npos)
+    	for (const auto& [codice, fermata] : fermate){
+			if (minuscolo(fermata->getNome()).find(cercato) != std::string::npos)
             	trovate.push_back(fermata.get());
+		}        	
 
-    	return trovate;
+    return trovate;
 	}
+
+	//metodi di importazione file GTFS
+
+
+	
+
 };
 #endif
