@@ -80,7 +80,6 @@ void PercorsoLinea::accetta(VisitatoreRete& v) const
             c->accetta(v);
 }
 
-<<<<<<< HEAD
 bool PercorsoLinea::cercaCorsa(const std::string& codice) const
 {
     for(std::size_t i = 0; i<corse.size(); i++)
@@ -92,8 +91,6 @@ bool PercorsoLinea::cercaCorsa(const std::string& codice) const
 
 }
 
-=======
 const std::vector<Fermata*>& PercorsoLinea::getFermate()const{
     return fermate;
->>>>>>> dario1
 }
