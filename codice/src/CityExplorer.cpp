@@ -17,18 +17,18 @@ CityExplorer& CityExplorer::getInstance() {
 
 void CityExplorer::registrazione(std::string nome, std::string cognome, std::string email, std::string password)
 {
-	if(utenti.cercaUtente(email)){
+	if(utenti.cerca(email)){
 		throw ElementoGiaPresente("Utente con email :",email);
 	}
 
 	//TODO: non dovrebbe chiederti email dato che la può prendere direttamente dall'utente
-	utenti.inserisciUtente(std::make_unique<UtenteRegistrato>(nome,cognome,email,calcolaHash(password)),email);
+	utenti.inserisci(std::make_unique<UtenteRegistrato>(nome,cognome,email,calcolaHash(password)),email);
 
 }
 
 void CityExplorer::accedi(std::string email, std::string password)
 {
-	UtenteRegistrato* temp = utenti.cercaUtente(email);
+	UtenteRegistrato* temp = utenti.cerca(email);
 	if(temp->autentica(password)){
 		utenteCorrente= temp;
 	}
