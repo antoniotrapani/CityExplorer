@@ -37,7 +37,7 @@ private:
 	std::string nomeCittà;
 	ControllerRete rete;
 	Planner planner;
-	Btree utenti; //dagli utenti registrati posso capire quali sono amministratori o no
+	Btree<std::string ,UtenteRegistrato> utenti; //dagli utenti registrati posso capire quali sono amministratori o no
 	Utente* utenteCorrente;
 
 
