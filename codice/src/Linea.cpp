@@ -70,7 +70,9 @@ const PercorsoLinea* Linea::cercaPercorso(std::string& codicePercorso)
     throw NonEsiste("Il percorso di codice"+codicePercorso);
 }
 
-void Linea::creaPercorso(const std::string& codicePercorso, std::vector<Fermata*> fermate)
+
+
+void Linea::creaPercorso(const std::string& codicePercorso, std::vector<Fermata*> fermate) const
 {
     for (const auto& p : percorsi)
     {
@@ -100,13 +102,14 @@ void Linea::creaPercorso(const std::string& codicePercorso, std::vector<Fermata*
     percorsi.push_back(std::make_unique<PercorsoLinea>(codicePercorso, std::move(fermate)));
 }
 
-PercorsoLinea* Linea::cercaPercorso(const std::string& codicePercorso) const
+const PercorsoLinea* Linea::cercaPercorso(const std::string& codicePercorso) const
 {
     for (const auto& p : percorsi)
         if (p->getCodice() == codicePercorso)
             return p.get();
     return nullptr;   // il chiamante decide se è un errore
 }
+
 void Linea::creaPercorso(const std::string & codicePercorso, const std::vector<Fermata*> fermate){
     bool differenza=false;
     for(std::size_t i=0;i<percorsi.size();i++){
