@@ -1,6 +1,9 @@
 #ifndef ALGORITMI_H
 #define ALGORITMI_H
-
+#include<vector>
+#include <cstddef>
+#include<utility>
+#include<random>
 namespace algoritmi
 {
     template <typename valoreVettore, typename confronto>
@@ -10,7 +13,7 @@ namespace algoritmi
             {
                 valoreVettore chiave = std::move(v[i]);
                 std::size_t indicePrecedente = i;
-                while(indicePrecedente > 0 && tipoConfronto(chiave, indicePrecedente-1))
+                while(indicePrecedente > 0 && tipoConfronto(chiave, v[indicePrecedente-1]))
                 {
                     v[indicePrecedente] = std::move(v[indicePrecedente-1]);
                     indicePrecedente--;

@@ -155,6 +155,7 @@ Linea* ControllerRete::cercaLinea(const std::string & codice)const{
     return it->second.get();
 }
 
+//restituisce vero se lo trova altrimenti falso
 bool ControllerRete::checkCalendario(const std::string & codice){
     return calendari.find(codice)!=calendari.end();
 }

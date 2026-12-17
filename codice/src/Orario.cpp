@@ -14,8 +14,8 @@ Orario::Orario(const std::string& orario)
      std::size_t p2= std::string::npos;
 
      // se p1 è vuoto allora p2 rimane vuoto
-     if(!(p1==std::string::npos)){
-          orario.find(':',p1+1);
+     if(p1!=std::string::npos){
+          p2=orario.find(':',p1+1);
      }
 
      if (p1 == std::string::npos || p2 == std::string::npos)
