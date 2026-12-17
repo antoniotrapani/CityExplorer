@@ -37,7 +37,7 @@ class LettoreCorse: public LettoreFileGTFS
 		void elaboraRiga(const std::vector<std::string>&riga)override{
 
 			//per la direzione mostro o la direzione del file oppure la destinazione
-			std::string direzione=campo(riga,indiceDestinazione);
+			std::string direzione=campo(riga,indiceDirezione);
 
 			if(direzione.empty()){
 				direzione= campo(riga,indiceDestinazione);

@@ -10,6 +10,7 @@ enum class GiornoSettimana { Lunedi, Martedi, Mercoledi, Giovedi, Venerdi, Sabat
 class Data {
 public:
     // --- Costruzione ---
+    Data();
     Data(int anno, int mese, int giorno);              // lancia std::invalid_argument se non esiste
     static Data daStringaGTFS(const std::string& s);   // "20261208"
     static Data oggi();

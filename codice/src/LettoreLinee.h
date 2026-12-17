@@ -42,11 +42,11 @@ private:
 
     static TipoMezzo convertiTipo(int t)
     {
-        if (t == 0) return TipoMezzo::Tram;
-        if (t == 1)  return TipoMezzo::Metro;
-        if (t == 2)  return TipoMezzo::Treno;
-        if (t == 3)  return TipoMezzo::Bus;
-		if(t==5) return TipoMezzo::Funivia;
+        if (t==0) return TipoMezzo::Tram;
+        if (t==1)  return TipoMezzo::Metro;
+        //if (t==2)  return TipoMezzo::Treno;
+        if (t==3)  return TipoMezzo::Bus;
+		if (t==5) return TipoMezzo::Funivia;
         throw ErroreImportazione("route_type non gestito: " + std::to_string(t));
     }
 };

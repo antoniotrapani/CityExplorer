@@ -32,10 +32,6 @@ public:
 	const std::string& getCodice()const;
 	const TipoMezzo& getTipoMezzo() const;
 	const PercorsoLinea* cercaPercorso(const std::string& codicePercorso) const;
-
-
-	PercorsoLinea* cercaPercorso(const std::string& codicePercorso) const;
-
 	//aggiunge un percorso alla linea se non c'è già
 	void creaPercorso(const std::string& codicePercorso,const std::vector<Fermata*> vettoreFermate );
 };
