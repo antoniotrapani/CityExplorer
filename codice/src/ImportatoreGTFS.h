@@ -4,11 +4,20 @@
 #include<vector>
 #include<unordered_map>
 #include<unordered_set>
+#include<fstream>
 #include "ControllerRete.h"
 #include "Data.h"
 #include "Posizione.h"
 #include "LettoreFileGTFS.h"
 #include "Algoritmi.h"
+#include "Orario.h"
+#include "LettoreCalendario.h"
+#include "LettoreCorse.h"
+#include "LettoreFermate.h"
+#include "LettoreLinee.h"
+#include "LettorePassaggi.h"
+#include "LettoreEccezioniCalendario.h"
+
 struct infoImportazione{
     std::size_t numCalendari = 0;
     std::size_t numFermate = 0;
@@ -34,6 +43,8 @@ class ImportatoreGTFS
 
         //questo mette la corsa tra quelle scartate cioé se lettore passaggi scarta anche una sola riga(una corsa con non tutti i passaggi non è buona)
         void passaggioScartato(const std::string& codiceCorsa);
+        
+        infoImportazione importa(const std::string& nomeCartella);
 
 
     private:
@@ -62,6 +73,17 @@ class ImportatoreGTFS
         //cioè, linea -> sequenza codici fermate -> codice percorso, perché un percorso linea è identificato 
         std::unordered_map<std::string, std::map<std::vector<std::string>, std::string>> percorsi;
 
+        //funzione che uso per chiamare l'alg di sorting col minore
+        const bool confrontaMinorePassaggi (const DatiPassaggio& a,const DatiPassaggio& b)
+        {  
+            return a.sequenza<b.sequenza;
+        }
+
+        const bool confrontaMinoreStringhe(const std::string& a, const std::string& b)
+        {
+             return a<b;
+        }
+
         void creaCorse(){
             //mi serve un vettore sempre ordinato nello stesso modo (fra diverse importazioni) di corse
             //l'idea è che i percorsi a cui le corse appartengono vengano creati a partire da queste ultime
@@ -71,12 +93,12 @@ class ImportatoreGTFS
             //quindi creo un vettore di appoggio coi codici delle corse e li ordino alfabeticamente
             std::vector<std::string> codici;
             codici.reserve(corse.size());
-            for(const auto & [codice,dati]:corse){
+            for(const auto & [codice,dati]: corse){
                 codici.push_back(codice); //prendo i codici corsa
             }
             //sorting delle corse
             //che ordinamento conviene? è un vettore di stringhe
-            algoritmi::insertionSort(codici,[](const std::string& a, const std::string& b){ return a<b;});
+            algoritmi::randomizedQuickSort(codici,confrontaMinoreStringhe);
 
 
             //faccio tutti i controlli con altri file
@@ -90,7 +112,7 @@ class ImportatoreGTFS
                 }
 
                 //vedo se ha almeno due passaggi
-                auto it=passaggi.find(c);
+                auto it = passaggi.find(c);
                 if(it==passaggi.end()||it->second.size()<2){
                     info.numCorseScartate++;
                     info.avvisi.push_back("scartata la corsa con codice "+c+ " aveva meno di due passaggi");
@@ -98,7 +120,7 @@ class ImportatoreGTFS
                 }
 
                 //vedo se ha calendario o linea
-                const DatiCorsa& corsa=corse.at(c);
+                const DatiCorsa& corsa = corse.at(c);
                 if(!(reteTmp->checkCalendario(corsa.codiceCalendario))||!(reteTmp->checkLinea(corsa.codiceLinea))){
                     info.numCorseScartate++;
                     info.avvisi.push_back("scartata la corsa con codice "+c+" calendario o linea inesistente");
@@ -106,25 +128,117 @@ class ImportatoreGTFS
                 }
 
                 std::vector<DatiPassaggio> vettorePassaggi= it->second;
-                //ordino i passaggi dentro la corsa
-                algoritmi::insertionSort(vettorePassaggi,[](const DatiPassaggio& a,const DatiPassaggio& b){return a.sequenza<b.sequenza;});
+                //ordino i passaggi dentro la corsa, nel file potrebbero non essere ordinati, li ordino per numero sequenze
+                algoritmi::randomizedQuickSort(vettorePassaggi, confrontaMinorePassaggi);
 
                 //ora che la corsa in se e per se va bene devo controllare i passaggi della corsa
                 for(std::size_t i=1;i<vettorePassaggi.size();i++){
                     //se ho due passaggi con numero di sequenza uguale non va bene
                     //se il primo passaggio arriva dopo la partenza del secondo allora non va bene
-                    if(vettorePassaggi[i].sequenza==vettorePassaggi[i-1].sequenza||vettorePassaggi[i].arrivo>=vettorePassaggi[i-1].partenza){
+                    if((vettorePassaggi[i].sequenza == vettorePassaggi[i-1].sequenza) || (vettorePassaggi[i].arrivo>=vettorePassaggi[i-1].partenza)){
                         info.numCorseScartate++;
                         info.avvisi.push_back("scartata la corsa con codice"+c+" incoerenza tra i suoi passaggi\n");
                         continue;
                     }
                 }
-
-
-
-
+                //per ora creaCorsa non lancia eccezione perché i check li abbiamo già fatti qui sopra, questo comportamento
+                //è modificabile se dovessimo aggiungere check in futuro, quindi lo sto lasciando fra un try catch just in case
+                try{
+                    creaCorsa(c, corsa, vettorePassaggi);
+                    info.numCorse++;
+                } catch(std::exception& e)
+                {
+                    info.numCorseScartate++;
+                    info.avvisi.push_back("scartata la corsa con codice"+c+" motivo: "+e.what());
+                }
             }
-
         } 
+
+        void creaCorsa(const std::string& codiceCorsa, const DatiCorsa& dati, const std::vector<DatiPassaggio>& passaggi)
+        {   
+            //per prima cosa faccio un controllo rapido per vedere se c'è la destinazione della corsa, se non c'è la devo prendere
+            std::string direzione = dati.direzione;
+            if (direzione.empty()) //se non c'è la destinazone mi piglio l'ultima fermata come tale, uso cercaFermata che torna un puntatore, poi chiamo getNome
+                direzione = reteTmp->cercaFermata(passaggi.back().codiceFermata)->getNome();
+            //ora prendo il codice percorso, la politica è questa
+            //SE ne esiste già uno con le stesse info, aggiungo la corsa a quello
+            //SE non ne esiste lo creo nuovo
+            //Due percorsi linea sono uguali se appartengono alla stessa linea e hanno gli stessi passaggi con lo stesso capolinea
+            try{
+                std::string codicePercorso = getCodicePercorso(dati.codiceLinea, passaggi, direzione);
+                std::vector<orariPassaggi> orari;
+                orari.reserve(passaggi.size());
+                for (const DatiPassaggio& p : passaggi)
+                orari.push_back(orariPassaggi{p.arrivo, p.partenza});
+                reteTmp->creaCorsaGTFS(dati.codiceLinea, codicePercorso, codiceCorsa, dati.codiceCalendario, orari);
+            }catch(std::exception& e)
+            {
+                throw e;
+            }
+        }
+
+
+        std::string getCodicePercorso(const std::string& codiceLinea, const std::vector<DatiPassaggio>& passaggi, const std::string& direzione)
+        {   
+           auto it = percorsi.find(codiceLinea);
+           if(it == percorsi.end())
+                throw NonEsiste("La linea di codice"+codiceLinea);
+            std::map<std::vector<std::string>, std::string> percorsiLinea = it->second;
+            //ricordiamo che percorsiLinea è una mappa che associa per ogni sequenza di codici fermate un codice percorso corrispondente
+            //allora creo il vettore di codici fermate
+            std::vector<std::string> fermate;
+            fermate.reserve(passaggi.size()); //ovviamente ha max la stessa dimensione di passaggi (dato che passaggio : fermata)
+            for(const DatiPassaggio& d: passaggi)
+            {
+                fermate.push_back(d.codiceFermata);
+            } 
+            auto iter = percorsiLinea.find(fermate);
+            if(iter == percorsiLinea.end())
+            {   
+                //creo un nuovo percorso con codice = coidicelinea + p + numeropercorsi
+                std::string codicePercorso = codiceLinea + "_P" + std::to_string(percorsiLinea.size() + 1);
+                reteTmp->creaPercorsoLineaGTFS(codiceLinea, codicePercorso, fermate); //lo metto nella rete
+                percorsiLinea.emplace(std::move(fermate), codicePercorso); //lo metto fra i percoesi
+                info.numPercorsi++; //aggiungo alle info
+                return codicePercorso;
+            }
+            //se c'è gia, gli torno il codice
+            return iter->second;
+        }
+
+        void svuotaDatiProvvisori()
+        {
+            corse.clear();
+            passaggi.clear();
+            corseProblematiche.clear();
+            percorsi.clear();
+        }
+
+        void verificaImportazione()
+        {
+        for (const std::string& a : reteTmp->verificaImportazione())
+            info.avvisi.push_back(a);
+        }
+
+        bool ImportatoreGTFS::leggiFile(LettoreFileGTFS& lettore, const std::string& cartella, const std::string& nomeFile, bool obbligatorio)
+        {
+            std::string percorso = cartella + "/" + nomeFile;
+
+             if (!std::ifstream(percorso))
+            {
+                if (obbligatorio)
+                    throw ErroreImportazione("Manca il file obbligatorio " + nomeFile);
+                return false;   
+            }
+            lettore.leggi(percorso);   // lancia ErroreImportazione se manca una colonna obbligatoria
+
+            if (lettore.getRigheScartate() > 0)
+                info.avvisi.push_back(nomeFile + ": " + std::to_string(lettore.getRigheScartate()) + " righe scartate su" + std::to_string(lettore.getRigheLette()));
+            for (const std::string& a : lettore.getAvvisi())
+                info.avvisi.push_back(a);
+            return true;
+        }
+        
+            
 };
 #endif

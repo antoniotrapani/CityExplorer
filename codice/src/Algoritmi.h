@@ -4,6 +4,8 @@
 #include <cstddef>
 #include<utility>
 #include<random>
+
+#define POCHI_ELEMENTI 16
 namespace algoritmi
 {
     template <typename valoreVettore, typename confronto>
@@ -50,8 +52,8 @@ namespace algoritmi
 
     template <typename valoreVettore, typename Confronto>
     void randomizedQuickSort(std::vector<valoreVettore>& v, std::size_t inizio, std::size_t fine, Confronto meno, std::mt19937& generatore)
-    {
-        if (fine - inizio <= 16)
+    {   
+        if (fine - inizio <= POCHI_ELEMENTI)
         {
             insertionSort(v, meno);
             return;

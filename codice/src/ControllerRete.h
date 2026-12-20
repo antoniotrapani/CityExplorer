@@ -24,6 +24,7 @@
 #include "VisitatoreGrafo.h"
 #include "OsservatoreGrafo.h"
 #include"ImportatoreGTFS.h"
+#include "VisitatoreImportRete.h"
 
 class ControllerRete
 {
@@ -49,8 +50,14 @@ private:
 	//vede se la linea esiste
 	bool checkLinea(const std::string& codiceLinea);
 
-	// sostituisce la rete
-	void svuotaGTFS();
+	std::vector<std::string> verificaImportazione() const
+	{	
+		VisitatoreImportRete vis;
+		for (const auto& [codice, fermata] : fermate)
+        fermata->accetta(vis);
+		for (const auto& [codice, linea] : linee)
+        linea->accetta(vis);
+	}
 
 
 
@@ -88,6 +95,15 @@ private:
     	return s;
 	}
 
+	void sostituisciRete(ControllerRete& reteNuova)
+	{
+		fermate.swap(reteNuova.fermate);
+		calendari.swap(reteNuova.calendari);
+		linee.swap(reteNuova.linee);
+		std::swap(contatoreFermate, reteNuova.contatoreFermate);
+		notifica();
+	}
+
 public:
 
 	Fermata* cercaFermata(const std::string& codice)const;
@@ -120,8 +136,6 @@ public:
 
     return trovate;
 	}
-
-	//metodi di importazione file GTFS
 
 
 	

@@ -7,11 +7,11 @@
 #include <iostream>
 #include <assert.h>
 
-#include "LettoreCSV.h"
+
 #include "LettoreFileGTFS.h"
 #include "importatoreGTFS.h"
 #include "Posizione.h"
-class LettoreFermate : LettoreFileGTFS
+class LettoreFermate : public LettoreFileGTFS
 {
 	private:
 

@@ -88,6 +88,10 @@ public:
 	const std::size_t getNumeroFermate() const;
 	void accetta(VisitatoreRete& v) const;
 	bool cercaCorsa(const std::string& codiceCorsa) const;
+	const std::size_t getNumeroCorse() const
+	{
+		return corse.size();
+	}
 	
 };
 #endif

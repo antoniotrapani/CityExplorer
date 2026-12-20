@@ -119,3 +119,13 @@ void CityExplorer::aggiungiFermataAPercorso(const std::string& codLinea,const st
 Fermata* CityExplorer::cercaFermata(const std::string& codice){
 	return rete.cercaFermata(codice);
 }
+
+infoImportazione CityExplorer::importaReteSistema(const std::string& nomeCartella){
+	try{
+		ImportatoreGTFS importatore(rete);
+		return importatore.importa(nomeCartella);
+	} catch(std::exception& e)
+	{
+		throw e;
+	}
+}

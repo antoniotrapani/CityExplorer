@@ -20,6 +20,7 @@
 #include "PercorsoLinea.h"
 #include "Btree.h"
 #include "HashPassword.h"
+#include "ImportatoreGTFS.h"
 
 
 enum class TipoUtente {
@@ -40,9 +41,6 @@ private:
 	Btree<std::string ,UtenteRegistrato> utenti; //dagli utenti registrati posso capire quali sono amministratori o no
 	Utente* utenteCorrente;
 
-
-
-	void sostituisciRete(ControllerRete nuovaRete);
 
 	//questo mi serve per vedere se posso eseguire le operazioni amministratore
 	void verificaAmministratore() const
@@ -95,5 +93,7 @@ public:
 			throw e;
 		}
 	}
+
+	infoImportazione importaReteSistema(const std::string& nomeCartella);
 };
 #endif

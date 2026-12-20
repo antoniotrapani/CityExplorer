@@ -7,7 +7,6 @@
 #include <iostream>
 #include <assert.h>
 
-#include "LettoreCSV.h"
 #include "LettoreFileGTFS.h"
 #include"ImportatoreGTFS.h"
 

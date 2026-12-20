@@ -251,6 +251,37 @@ void InterfacciaSistema::creaItinerario()
     {
         std::cout<<"ERRORE NELLA CREAZIONE DELL'ITINERARIO!"<<e.what();
     }
-
 }
+
+void InterfacciaSistema::importaRete()
+{   
+    if(!sistema.validaAmministratore())
+    {
+        std::cout<<"Permesso Negato! Metodo riservato ad un amministratore";
+        return;
+    }
+    int scelta = 0;
+    std::cout<<"Hai un path specifico da cui importare?\n\t1.Per inserire il path assoluto da cui importare;\n\t2.Import dalla cartella di base";
+    std::cin>>scelta;
+    std::string nomeCartella = "dati";
+    if(scelta == 1)
+    {
+        std::cout<<"Inserisci il path assoluto da cui importare";
+        std::getline(std::cin, nomeCartella);
+    }
+    try{
+        infoImportazione info = sistema.importaReteSistema(nomeCartella);
+        std::cout << "Importate " << info.numFermate << " fermate, " << info.numLinee << " linee, " << info.numPercorsi << " percorsi, " << info.numCorse << " corse (" << info.numCorseScartate << " scartate)\n";
+        std::cout<<"------------------------------------------------------------------";
+        std::cout<<"\nAVVISI GENERATI:\n";
+        for (const std::string& a : info.avvisi)
+            std::cout << "  - " << a << "\n";
+    } catch(std::exception& e)
+    {
+        std::cout<<"ERRORE IMPORTAZIONE!"<<e.what();
+    }
+    
+}
+
+
     

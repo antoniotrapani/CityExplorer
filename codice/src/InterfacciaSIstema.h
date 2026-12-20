@@ -34,7 +34,7 @@ private:
     bool ok = false;
     std::string  nomeLuogo;
     std::string nomeFermata;
-    std::vector<Fermata*> ris;
+    std::vector<const Fermata*> ris;
     do{
         std::cout<<msg;
         std::cout<<"Luogo noto o da una fermata? Ne conosci il nome o hai delle coordinate precise?\n\t1. Luogo noto (per nome);\n\t2. Fermata (per nome);\n\t3. Ho delle coordinate (lat, long).";
@@ -93,6 +93,7 @@ public:
 	void creaCorsa();
 	void inserisciFermataAPercorso();
 	void creaItinerario();
+    void importaRete();
 
 	//TODO: funzione per uscire dall'account; devi cambiare utente in un utente ospite
 };

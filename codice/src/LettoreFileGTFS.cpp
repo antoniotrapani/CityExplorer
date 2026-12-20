@@ -6,9 +6,6 @@
 #include "Eccezioni.h"
 #include "ParserCSV.h"
 
-// ---------------------------------------------------------------------------
-// Il metodo template
-// ---------------------------------------------------------------------------
 void LettoreFileGTFS::leggi(const std::string& percorsoFile)
 {
     nomeFile = percorsoFile;
