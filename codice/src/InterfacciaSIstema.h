@@ -94,6 +94,7 @@ public:
 	void inserisciFermataAPercorso();
 	void creaItinerario();
     void importaRete();
+    
 
 	//TODO: funzione per uscire dall'account; devi cambiare utente in un utente ospite
 };

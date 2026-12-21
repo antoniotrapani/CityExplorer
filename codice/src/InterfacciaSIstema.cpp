@@ -247,10 +247,20 @@ void InterfacciaSistema::creaItinerario()
     try{
         Itinerario i = sistema.pianificaItinerario(partenza,arrivo,Orario(orarioPartenza),CriterioOttimizzazione::TEMPO_MINIMO,distMaxPiedi, d);
         std::string msg = i.stampaItinerario();
+        std::cout<<"vuoi esportare l'itinerario in un file di testo GeoJSON?\n\t1. Sì\n\t2.Sto bene così grazie";
+        int scelta;
+        std::cin>>scelta;
+        if(scelta==1){
+            std::cout<<"Indica il nome del file da salvare";
+            std::string buffer;
+            std::getline(std::cin,buffer);
+            sistema.esportaItinerario(i,buffer);
+        }
     } catch(std::exception& e)
     {
         std::cout<<"ERRORE NELLA CREAZIONE DELL'ITINERARIO!"<<e.what();
     }
+
 }
 
 void InterfacciaSistema::importaRete()

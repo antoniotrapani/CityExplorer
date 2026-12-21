@@ -20,6 +20,18 @@ const Orario& TrattaMezzo::getOrarioFine() const{
 
 }
 
+const Posizione & TrattaMezzo::getPosizioneFine()const{
+	return fermataDiscesa.pos;
+}
+
+const Posizione& TrattaMezzo::getPosizioneInizio()const{
+	return fermataSalita.pos;
+}
+
+void TrattaMezzo::accetta(VisitatoreTratte& v)const{
+	v.visita(*this);
+}
+
 std::string TrattaMezzo::stampaTratta() const{
 	infoCorsa c = getCorsa();
 	infoFermata f1 = getFermataSalita();

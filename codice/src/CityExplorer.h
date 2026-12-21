@@ -21,6 +21,10 @@
 #include "Btree.h"
 #include "HashPassword.h"
 #include "ImportatoreGTFS.h"
+#include "Luogo.h"
+#include "ArchivioSistema.h"
+#include "UtenteOspite.h"
+#include"EsportatoreGJson.h"
 
 
 enum class TipoUtente {
@@ -35,11 +39,13 @@ private:
 
 	CityExplorer();
 	/* costruttore privato per il singleton*/
-	std::string nomeCittà;
 	ControllerRete rete;
 	Planner planner;
 	Btree<std::string ,UtenteRegistrato> utenti; //dagli utenti registrati posso capire quali sono amministratori o no
+	UtenteOspite ospite;
 	Utente* utenteCorrente;
+	Btree<std::string,Luogo>luoghi;
+	bool inizializzato=false;
 
 
 	//questo mi serve per vedere se posso eseguire le operazioni amministratore
@@ -49,10 +55,14 @@ private:
 			throw PermessoNegato();
 	}
 
+	
+	void inserisciLuogo();
+	void inserisciUtenteInizio();
+
 public:
 
-
-
+	void inizializza(const std::string& nomeCartella);
+	static CityExplorer& CityExplorer::getInstance();
 	//impedisco la copia e l'assegnazione perché è singleton
 	CityExplorer(const CityExplorer &)= delete;	
 	CityExplorer& operator=(const CityExplorer&)= delete;
@@ -64,7 +74,6 @@ public:
 	
 	const Itinerario& pianificaItinerario(const Posizione &partenza,const Posizione &arrivo,const Orario &orarioPartenza, const CriterioOttimizzazione &criterio,const int distanzaMaxPiedi, const Data& d);
 	
-	void esportaItinerario(Itinerario it);
 
 	//chiama il move
 	bool validaAmministratore();
@@ -95,5 +104,8 @@ public:
 	}
 
 	infoImportazione importaReteSistema(const std::string& nomeCartella);
+
+	void esportaItinerario(const Itinerario& it,const std::string& nomeFileDestinazione);
+
 };
 #endif

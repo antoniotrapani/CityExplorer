@@ -26,6 +26,7 @@ public:
 	const std::string& getNome() const;
 	const std::string& getCognome() const;
 	const std::string& getEmail() const;
+	const std::string & getPasswordHash() const;
 	bool autentica(const std::string& password) const;
 	RichiestaViaggio& creaRichiesta(const Posizione& partenza,const Posizione& arrivo,const Orario & orarioPartenza,const CriterioOttimizzazione & criterio,const  int distanzaMaxPiedi, const Data& data);
 	bool registrato() const override { return true; }

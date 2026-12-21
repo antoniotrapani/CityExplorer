@@ -37,5 +37,8 @@ public:
 	const std::string getCodiceCorsa() const override{return nullptr;};
 	const bool verificaTrattaMezzo() override{return false;};
 	std::string stampaTratta() const override;
+	const Posizione& TrattaAPiedi::getPosizioneFine()const;
+	const Posizione& TrattaAPiedi::getPosizioneInizio()const;
+	void accetta(VisitatoreTratte& v)const override;
 };
 #endif

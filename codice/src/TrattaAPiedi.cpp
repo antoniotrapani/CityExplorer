@@ -30,6 +30,14 @@ const Orario& TrattaAPiedi::getOrarioFine() const{
 
 }
 
+const Posizione& TrattaAPiedi::getPosizioneFine()const{
+	return arrivo;
+}
+
+const Posizione& TrattaAPiedi::getPosizioneInizio()const{
+	return partenza;
+}
+
 const int TrattaAPiedi::getDurata()const{
 	return orarioFine-orarioInizio;
 }
@@ -38,18 +46,9 @@ const int TrattaAPiedi::getDistanzaAPiedi()const{
 	return distanza;
 }
 
-
-/*
-List<Posizione> TrattaAPiedi::geometria()
-{
-	return 0;
+void TrattaAPiedi::accetta(VisitatoreTratte& v)const{
+	v.visita(*this);
 }
-
-List<Proprieta> TrattaAPiedi::proprieta()
-{
-	return 0;
-}	
-*/
 
 std::string TrattaAPiedi::stampaTratta() const {
 	 std::ostringstream out;

@@ -26,3 +26,14 @@ std::string Itinerario::stampaItinerario()
 	msg = msg + " PER UN TOTALE DI " + std::to_string(durata) + " MINUTI";
 	return msg;
 }
+
+const std::vector<std::unique_ptr<Tratta>>& Itinerario::getTratte()const{
+	return tratte;
+}
+
+
+void Itinerario::accetta(VisitatoreTratte& v)const{
+	for(const auto& tratta: tratte){
+		tratta->accetta(v);
+	}
+}

@@ -22,6 +22,10 @@ const std::string& UtenteRegistrato::getEmail() const {
 	return email;
 }
 
+const std::string & UtenteRegistrato::getPasswordHash() const{
+	return passwordHash;
+}
+
 bool UtenteRegistrato::autentica(const std::string& password) const
 {
 	return calcolaHash(password) == UtenteRegistrato::passwordHash;

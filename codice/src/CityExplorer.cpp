@@ -7,7 +7,21 @@
 #include "CityExplorer.h"
 
 
+CityExplorer::CityExplorer(): rete(), planner(rete),utenti(5),ospite(),utenteCorrente(&ospite),luoghi(5){};
 
+void CityExplorer::inizializza(const std::string& nomeCartella){
+	if(inizializzato==true){
+		throw ErroreLogico("sistema già inizializzato");
+	}
+
+	ArchivioSistema::importaUtenti(nomeCartella,utenti);
+	ArchivioSistema::importaLuoghi(nomeCartella,luoghi);
+
+	ImportatoreGTFS imp(rete);
+	imp.importa(nomeCartella+"/gtfs");
+	inizializzato=true;
+
+}
 //metodo per il singleton
 CityExplorer& CityExplorer::getInstance() {
     static CityExplorer instance; 
@@ -128,4 +142,14 @@ infoImportazione CityExplorer::importaReteSistema(const std::string& nomeCartell
 	{
 		throw e;
 	}
+}
+
+void CityExplorer::esportaItinerario(const Itinerario& it,const std::string& nomeFileDestinazione){
+	EsportatoreGJson esportatore;
+	std::string testoEsportazione=esportatore.esporta(it);
+	std::ofstream file("DatiEsportazione/"+nomeFileDestinazione);
+	if(!file){
+		throw NonEsiste("impossibile scrivere nel file"+nomeFileDestinazione);
+	}	
+	file<<testoEsportazione;
 }

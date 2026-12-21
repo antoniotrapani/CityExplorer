@@ -8,7 +8,6 @@
 #include <assert.h>
 
 #include "LettoreFileGTFS.h"
-#include "Contesto.h"
 #include "ImportatoreGTFS.h"
 #include "TipoMezzo.h"
 

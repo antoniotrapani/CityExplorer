@@ -31,6 +31,7 @@ public:
 	const infoCorsa & getCorsa() const {return corsa;};
 	const infoFermata & getFermataSalita() const;
 	const infoFermata & getFermataDiscesa() const;
+	void accetta(VisitatoreTratte& v)const override;
 
 	/*
 	List<Posizione> geometria();
@@ -40,6 +41,8 @@ public:
 	const int getDistanzaAPiedi()const override{return 0;};
 	const std::string getCodiceCorsa() const override{return corsa.codiceCorsa;};
 	std::string stampaTratta() const override;
+	const Posizione& getPosizioneInizio()const;
+	const Posizione& getPosizioneFine()const;
 
 };
 #endif

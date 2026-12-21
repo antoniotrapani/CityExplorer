@@ -12,6 +12,15 @@ Posizione::Posizione(double lat, double lon){
     Posizione::longitudine=lon;
 }
 
+const double Posizione::getLatitudine()const{
+    return latitudine;
+}
+
+
+const double Posizione::getLongitudine()const{
+    return longitudine;
+}
+
 double Posizione::calcolaDistanza(const Posizione & pos){
     //uso la formula di haversine
     constexpr double R=6371000.0;

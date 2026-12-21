@@ -20,5 +20,7 @@ public:
 	Posizione(double lat,double lon);
 	double calcolaDistanza(const Posizione & pos);
 	int distanzaMinuti(const Posizione& pos);
+	const double getLatitudine()const;
+	const double getLongitudine() const;
 };
 #endif
